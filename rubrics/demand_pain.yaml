@@ -1,0 +1,31 @@
+dimension: demand_pain
+version: 1
+scale: 0-5            # higher is better for the student
+question: How strong, recurring and independently reported is the problem?
+anchors:
+  5: "Five or more independent sources on 2+ platforms describe the same recurring problem, with people asking for a fix, and the niche grew over the last 6 months."
+  4: "Four or more sources on 2+ platforms, including at least one direct request or complaint."
+  3: "Three sources show the problem, but no clear growth or few direct complaints."
+  2: "Two sources mention the problem, or several sources only describe products in the area."
+  1: "A single weak or old mention."
+  0: "No evidence of the problem."
+features: [n_sources, n_platforms, complaint_count, engagement, trend_growth, recent_share]
+output_schema: {score: "0-5 in steps of 0.5", confidence: "0-1", evidence_ids: "ids from EVIDENCE only", reason: "one or two sentences citing the ids"}
+rules:                 # used by the rubric engine (M10 fallback and label drafts); first match wins
+  - {score: 5, when: "n_sources >= 5 and n_platforms >= 2 and complaint_count >= 2 and trend_growth > 0.15"}
+  - {score: 4, when: "n_sources >= 4 and n_platforms >= 2 and complaint_count >= 1"}
+  - {score: 3, when: "n_sources >= 3"}
+  - {score: 2, when: "n_sources >= 2"}
+  - {score: 1, when: "n_sources >= 1"}
+  - {score: 0, when: "True"}
+adjust:
+  - {delta: 0.5, when: "engagement >= 14 and n_sources >= 2"}
+  - {delta: -0.5, when: "recent_share < 0.25 and n_sources >= 2"}
+confidence: "min(0.9, 0.3 + 0.08 * min(n_sources, 5) + 0.06 * min(n_platforms, 3) + 0.04 * min(complaint_count, 3))"
+examples:
+  - {level: 5, input: "Offline-first invoice tracker for freelancers; 6 Ask HN/Show HN/GitHub items about lost or late invoices, niche growth +40%", expected: {score: 5, evidence_ids: ["card_a#c0", "card_b#c0", "card_c#c1"]}}
+  - {level: 4, input: "Shared grocery planner; 4 sources on HN and YC, one complaint thread", expected: {score: 4, evidence_ids: ["card_d#c0", "card_e#c0"]}}
+  - {level: 3, input: "Course-timetable clash checker; 3 sources, no growth", expected: {score: 3, evidence_ids: ["card_f#c0"]}}
+  - {level: 2, input: "Plant watering reminder; 2 product listings, no complaints", expected: {score: 2, evidence_ids: ["card_g#c0"]}}
+  - {level: 1, input: "Fax-to-email bridge; one 2019 post", expected: {score: 1, evidence_ids: ["card_h#c0"]}}
+  - {level: 0, input: "An app that rates socks; nothing found", expected: {score: 0, evidence_ids: []}}

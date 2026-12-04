@@ -1,0 +1,31 @@
+dimension: feasibility
+version: 1
+scale: 0-5            # 5 = fits this student's hours, skills and compute with margin
+question: Can this student build a credible first version in the time they have?
+anchors:
+  5: "Available hours are at least twice the estimated effort, skills match and no special compute is needed."
+  4: "Hours are 1.5x the estimate or more with matching skills."
+  3: "Hours cover the estimate with a 20 % margin."
+  2: "Hours just cover the estimate, or skills or compute are a stretch."
+  1: "The estimate is above the available hours, or a key skill is missing."
+  0: "Far beyond the student's hours, skills or compute."
+features: [est_effort_hours, available_hours, hours_ratio, skill_match, compute_gap]
+output_schema: {score: "0-5 in steps of 0.5", confidence: "0-1", evidence_ids: "comparable builds", reason: "hours vs estimate, skills, compute"}
+rules:
+  - {score: 5, when: "hours_ratio >= 2.0"}
+  - {score: 4, when: "hours_ratio >= 1.5"}
+  - {score: 3, when: "hours_ratio >= 1.2"}
+  - {score: 2, when: "hours_ratio >= 1.0"}
+  - {score: 1, when: "hours_ratio >= 0.75"}
+  - {score: 0, when: "True"}
+adjust:
+  - {delta: -0.5, when: "skill_match < 0.5"}
+  - {delta: -1.0, when: "compute_gap >= 1"}
+confidence: "0.8 if n_candidates >= 1 else 0.6"
+examples:
+  - {level: 5, input: "Browser extension, 3 features, 2 students x 10 h x 12 weeks, React skills", expected: {score: 5, evidence_ids: ["card_aa#c0"]}}
+  - {level: 4, input: "Web app with auth and charts, 1.6x margin", expected: {score: 4, evidence_ids: ["card_ab#c0"]}}
+  - {level: 3, input: "Marketplace MVP, 1.25x margin", expected: {score: 3, evidence_ids: ["card_ac#c0"]}}
+  - {level: 2, input: "Mobile + web app, hours just enough, no mobile skills", expected: {score: 2, evidence_ids: ["card_ad#c0"]}}
+  - {level: 1, input: "Real-time multiplayer game, 0.8x", expected: {score: 1, evidence_ids: ["card_ae#c0"]}}
+  - {level: 0, input: "Train a foundation model on a laptop in 20 hours", expected: {score: 0, evidence_ids: ["card_af#c0"]}}

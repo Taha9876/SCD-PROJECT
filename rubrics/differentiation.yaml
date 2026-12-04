@@ -1,0 +1,30 @@
+dimension: differentiation
+version: 1
+scale: 0-5            # 5 = a clear gap existing products do not address
+question: Does the idea address something the nearest existing products do not?
+anchors:
+  5: "Clearly different from every close product and it fills a documented gap (problem posts no product answers)."
+  4: "Different from the nearest products and either fills a documented gap or most of its features are not covered."
+  3: "Some real difference: a part of the features or users is not covered by the nearest products."
+  2: "Mostly the same as an existing product with small changes."
+  1: "A near copy with a cosmetic twist."
+  0: "A renamed copy of an existing product."
+features: [top_similarity, gap_matches, uncovered_share]
+output_schema: {score: "0-5 in steps of 0.5", confidence: "0-1", evidence_ids: "gap and competitor ids", reason: "what is different, citing ids"}
+rules:
+  - {score: 0, when: "top_similarity >= 0.92"}
+  - {score: 5, when: "top_similarity < 0.55 and gap_matches >= 1 and uncovered_share >= 0.6"}
+  - {score: 4, when: "top_similarity < 0.65 and (gap_matches >= 1 or uncovered_share >= 0.55)"}
+  - {score: 3, when: "top_similarity < 0.75 and uncovered_share >= 0.35"}
+  - {score: 2, when: "top_similarity < 0.84"}
+  - {score: 1, when: "True"}
+adjust:
+  - {delta: 0.5, when: "gap_matches >= 2 and top_similarity < 0.84"}
+confidence: "min(0.85, 0.45 + 0.1 * min(gap_matches, 2) + 0.2 * (1 if n_candidates >= 3 else 0))"
+examples:
+  - {level: 5, input: "Invoice tracker that works offline; HN posts ask for offline mode, no product has it", expected: {score: 5, evidence_ids: ["card_u#c0", "card_v#c0"]}}
+  - {level: 4, input: "Study planner for dyslexic students; gap posts exist, nearest product is generic", expected: {score: 4, evidence_ids: ["card_w#c0"]}}
+  - {level: 3, input: "Recipe app with a pantry scanner others lack", expected: {score: 3, evidence_ids: ["card_x#c0"]}}
+  - {level: 2, input: "Todo app with dark mode", expected: {score: 2, evidence_ids: ["card_y#c0"]}}
+  - {level: 1, input: "Link shortener with a different logo", expected: {score: 1, evidence_ids: ["card_z#c0"]}}
+  - {level: 0, input: "Notion, renamed", expected: {score: 0, evidence_ids: ["card_notion#c0"]}}

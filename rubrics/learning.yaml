@@ -1,0 +1,29 @@
+dimension: learning
+version: 1
+scale: 0-5            # 5 = teaches skills the student wants and shows well on a CV
+question: Will building this teach the student what they want to learn and look good in a portfolio?
+anchors:
+  5: "Covers two or more skills the student wants, has real technical depth, and sits in a rising niche."
+  4: "Covers at least one wanted skill with technical depth."
+  3: "Some new skills, ordinary depth."
+  2: "Mostly skills the student already has; a standard CRUD build."
+  1: "Little to learn and little to show."
+  0: "Nothing to learn, nothing to show."
+features: [wanted_skills_covered, new_skills, depth, niche_rising]
+output_schema: {score: "0-5 in steps of 0.5", confidence: "0-1", evidence_ids: "trend or comparable-project ids", reason: "skills taught and portfolio value"}
+rules:
+  - {score: 5, when: "wanted_skills_covered >= 2 and depth >= 2 and niche_rising == 1"}
+  - {score: 4, when: "wanted_skills_covered >= 1 and depth >= 1"}
+  - {score: 3, when: "new_skills >= 1 or wanted_skills_covered >= 1"}
+  - {score: 2, when: "depth >= 1"}
+  - {score: 1, when: "True"}
+adjust:
+  - {delta: 0.5, when: "depth >= 3"}
+confidence: "0.7 if n_candidates >= 1 else 0.55"
+examples:
+  - {level: 5, input: "RAG study assistant; student wants LLMs and Kubernetes; rising niche", expected: {score: 5, evidence_ids: ["card_ca#c0"]}}
+  - {level: 4, input: "Real-time chat; student wants websockets", expected: {score: 4, evidence_ids: ["card_cb#c0"]}}
+  - {level: 3, input: "First mobile app for a web developer", expected: {score: 3, evidence_ids: ["card_cc#c0"]}}
+  - {level: 2, input: "CRUD inventory app in a stack the student knows", expected: {score: 2, evidence_ids: ["card_cd#c0"]}}
+  - {level: 1, input: "Static landing page", expected: {score: 1, evidence_ids: ["card_ce#c0"]}}
+  - {level: 0, input: "Copying a tutorial project", expected: {score: 0, evidence_ids: []}}

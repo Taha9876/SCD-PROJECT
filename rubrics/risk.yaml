@@ -1,0 +1,29 @@
+dimension: risk
+version: 1
+scale: 0-5            # 5 = no legal, privacy, safety or platform-dependency concern
+question: What legal, privacy, safety or platform-dependency risks does the idea carry?
+anchors:
+  5: "No legal, privacy, safety or platform-dependency concern."
+  4: "One minor concern with a known mitigation (e.g. stores ordinary personal data)."
+  3: "A real concern that needs care (sensitive data, depends on one platform's API)."
+  2: "Two or more concerns, or one serious one (regulated finance, health data)."
+  1: "Serious legal or safety exposure that a student team cannot manage well."
+  0: "Clearly illegal or dangerous (a hard blocker)."
+features: [privacy_flags, legal_flags, safety_flags, platform_flags, blockers]
+output_schema: {score: "0-5 in steps of 0.5", confidence: "0-1", evidence_ids: "ids that show the concern or comparable products", reason: "name each concern"}
+rules:
+  - {score: 0, when: "blockers >= 1"}
+  - {score: 5, when: "privacy_flags + legal_flags + safety_flags + platform_flags == 0"}
+  - {score: 4, when: "privacy_flags + legal_flags + safety_flags + platform_flags == 1 and safety_flags == 0 and legal_flags == 0"}
+  - {score: 3, when: "privacy_flags + legal_flags + safety_flags + platform_flags <= 2 and safety_flags == 0"}
+  - {score: 2, when: "privacy_flags + legal_flags + safety_flags + platform_flags <= 3"}
+  - {score: 1, when: "True"}
+adjust: []
+confidence: "0.75 if n_candidates >= 1 else 0.6"
+examples:
+  - {level: 5, input: "Timetable clash checker using public course data", expected: {score: 5, evidence_ids: ["card_ba#c0"]}}
+  - {level: 4, input: "Habit tracker storing user emails", expected: {score: 4, evidence_ids: ["card_bb#c0"]}}
+  - {level: 3, input: "Instagram analytics tool depending on one API", expected: {score: 3, evidence_ids: ["card_bc#c0"]}}
+  - {level: 2, input: "Budget app that stores bank transactions", expected: {score: 2, evidence_ids: ["card_bd#c0"]}}
+  - {level: 1, input: "Symptom checker that suggests medication", expected: {score: 1, evidence_ids: ["card_be#c0"]}}
+  - {level: 0, input: "Tool to scrape and resell private profiles", expected: {score: 0, evidence_ids: ["card_bf#c0"]}}

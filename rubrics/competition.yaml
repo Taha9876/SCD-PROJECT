@@ -1,0 +1,31 @@
+dimension: competition
+version: 1
+scale: 0-5            # 5 = few or weak direct competitors, room to enter
+question: How crowded is the space with direct competitors, and how strong are they?
+anchors:
+  5: "No close competitor in the knowledge base and the niche is not saturated."
+  4: "One or two close competitors, none of them strong (funded and active, 1k+ stars, or a big launch)."
+  3: "Three or four close competitors, at most one strong."
+  2: "Five to seven close competitors, or two strong ones."
+  1: "Many close competitors, several strong."
+  0: "A crowded space dominated by strong players (10+ close, 4+ strong)."
+features: [n_competitors, strong_competitors, top_similarity, saturation_percentile, niche_status]
+output_schema: {score: "0-5 in steps of 0.5", confidence: "0-1", evidence_ids: "competitor evidence ids", reason: "name the competitors you cite"}
+rules:
+  - {score: 0, when: "n_competitors >= 10 and strong_competitors >= 4"}
+  - {score: 5, when: "n_competitors == 0 and saturation_percentile < 0.6"}
+  - {score: 4, when: "n_competitors <= 2 and strong_competitors == 0"}
+  - {score: 3, when: "n_competitors <= 4 and strong_competitors <= 1"}
+  - {score: 2, when: "n_competitors <= 7 or strong_competitors <= 2"}
+  - {score: 1, when: "True"}
+adjust:
+  - {delta: -0.5, when: "niche_status == 'saturated'"}
+  - {delta: 0.5, when: "niche_status == 'rising' and n_competitors <= 4"}
+confidence: "min(0.9, 0.45 + 0.04 * min(n_candidates, 10))"
+examples:
+  - {level: 5, input: "Exam-hall seating planner for one university; no close product", expected: {score: 5, evidence_ids: ["card_k#c0"]}}
+  - {level: 4, input: "Two small open-source tools, under 200 stars", expected: {score: 4, evidence_ids: ["card_l#c0", "card_m#c0"]}}
+  - {level: 3, input: "Four tools, one YC-backed", expected: {score: 3, evidence_ids: ["card_n#c0"]}}
+  - {level: 2, input: "Six habit trackers, two funded", expected: {score: 2, evidence_ids: ["card_o#c0"]}}
+  - {level: 1, input: "Note-taking app; many strong rivals", expected: {score: 1, evidence_ids: ["card_p#c0", "card_q#c0"]}}
+  - {level: 0, input: "General-purpose AI chatbot", expected: {score: 0, evidence_ids: ["card_r#c0", "card_s#c0", "card_t#c0"]}}
