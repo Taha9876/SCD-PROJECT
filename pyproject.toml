@@ -1,0 +1,59 @@
+[project]
+name = "ideagate"
+version = "1.0.0"
+description = "Idea Generator with Go / No-Go: multi-agent idea discovery and validation (CS4032)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+# One run covers every module. importlib mode lets each service keep its own
+# tests/ folder without the folders colliding as a single "tests" package.
+addopts = "-q --strict-markers --import-mode=importlib"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = [
+  "libs/common",
+  "services/gateway",
+  "services/profile",
+  "services/orchestrator",
+  "services/scouts",
+  "services/tools",
+  "services/kb",
+  "services/analyst",
+  "services/ideation",
+  "services/validators",
+  "services/scorer",
+  "services/verdict",
+  "services/critic",
+  "services/agentops",
+  "jobs/ingestion",
+  "jobs/evaluation",
+  "jobs/finetune",
+]
+testpaths = ["libs", "services", "jobs", "eval"]
+markers = [
+  "retrieval: retrieval quality gate (needs the card snapshot)",
+  "slow: end-to-end tests that build a knowledge base",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["services/ui", "**/alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM"]
+ignore = ["B008", "E501", "SIM108"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+  "ideagate_common", "gateway", "profile_svc", "orchestrator", "scouts", "toollayer", "kb",
+  "analyst", "ideation", "validators", "scorer", "verdict", "critic", "agentops",
+  "ingestion", "evaluation",
+]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_configs = true
+explicit_package_bases = true
+mypy_path = "libs/common:services/gateway:services/profile:services/orchestrator:services/scouts:services/tools:services/kb:services/analyst:services/ideation:services/validators:services/scorer:services/verdict:services/critic:services/agentops:jobs/ingestion:jobs/evaluation"

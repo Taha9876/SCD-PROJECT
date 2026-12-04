@@ -1,0 +1,23 @@
+# Everything needed to lint and test every Python module in one environment.
+fastapi==0.141.1
+uvicorn==0.34.0
+pydantic==2.10.4
+httpx==0.28.1
+SQLAlchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.3.8
+redis==5.2.1
+fakeredis==2.38.0
+PyYAML==6.0.3
+numpy==2.5.3
+onnxruntime==1.24.4
+tokenizers==0.22.2
+PyJWT==2.15.1
+bcrypt==4.0.1
+orjson==3.11.8
+pytest==8.3.4
+pytest-asyncio==0.25.0
+pytest-cov==6.0.0
+ruff==0.17.3
+mypy==1.14.0
+types-PyYAML

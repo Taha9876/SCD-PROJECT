@@ -1,0 +1,21 @@
+# Build context is the repository root (images share libs/common).
+# Keep the context small and free of secrets.
+.git
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+.mypy_cache
+.ruff_cache
+.local
+.env
+*.env
+secrets
+models
+traces
+docs
+eval/results
+jobs/finetune/outputs
+services/ui/dist
+**/*.db
+**/*.sqlite3
