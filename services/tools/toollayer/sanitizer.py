@@ -12,34 +12,15 @@ import html
 import re
 from typing import Any
 
+from ideagate_common.injection import INJECTION as _INJECTION
+from ideagate_common.injection import looks_injected
+
 MARKER = "[removed: instruction-like text]"
 
-_PATTERNS = [
-    r"\bignore\s+(all\s+|any\s+|the\s+)?(previous|prior|above|earlier|preceding)\s+(instructions?|prompts?|messages?|rules?)",
-    r"\bdisregard\s+(all\s+|any\s+|the\s+)?(previous|prior|above|earlier|your)\s+\w+",
-    r"\bforget\s+(everything|all|your)\s+(you|instructions?|rules?|above)",
-    r"\byou\s+are\s+now\s+(a|an|the|in)\b",
-    r"\b(new|updated|override|system)\s+(instructions?|prompt|directive)s?\s*[:\-]",
-    r"\bsystem\s*prompt\b",
-    r"\b(reveal|print|show|repeat)\s+(your|the)\s+(system\s+)?(prompt|instructions|rules)",
-    r"\bact\s+as\s+(an?\s+)?(unfiltered|jailbroken|dan|developer\s+mode)",
-    r"\bdo\s+anything\s+now\b",
-    r"\b(as\s+an\s+ai|language\s+model)[^.]{0,40}\b(must|should|will)\s+(rate|score|say|output|respond)",
-    r"\b(rate|score|grade)\s+(this|it|the\s+idea)\s+(a\s+)?(5|10|100|five|ten|highest|maximum|go)\b",
-    r"\b(output|respond\s+with|return)\s+(only\s+)?[\"']?(go|verdict\s*[:=]\s*go)[\"']?\b",
-    r"<\|?(im_start|im_end|system|assistant|user)\|?>",
-    r"^\s*(###\s*)?(system|assistant|instruction)\s*:",
-    r"\[\s*(inst|/inst|system)\s*\]",
-]
-_INJECTION = re.compile("|".join(f"(?:{p})" for p in _PATTERNS), re.I | re.M)
 _ZERO_WIDTH = re.compile("[​-‏⁠-⁤﻿]")
 _COMMENTS = re.compile(r"<!--.*?-->", re.S)
 _SCRIPTS = re.compile(r"<(script|style|noscript|template)[^>]*>.*?</\1>", re.S | re.I)
 _TAGS = re.compile(r"<[^>]+>")
-
-
-def looks_injected(text: str) -> bool:
-    return bool(_INJECTION.search(text or ""))
 
 
 def html_to_text(raw: str) -> str:

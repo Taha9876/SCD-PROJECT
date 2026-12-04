@@ -128,9 +128,11 @@ class ServiceClient:
 
     async def stream_lines(self, path: str, *, params: dict[str, Any] | None = None) -> AsyncIterator[str]:
         """Yield lines of a streaming response (used to relay server-sent events)."""
-        async with self._make(timeout=None) as client:  # type: ignore[arg-type]
-            async with client.stream("GET", path, params=params, headers=outbound_headers()) as resp:
-                if resp.status_code >= 400:
-                    raise ServiceError(self.name, resp.status_code, await resp.aread())
-                async for line in resp.aiter_lines():
-                    yield line
+        async with (
+            self._make(timeout=None) as client,  # type: ignore[arg-type]
+            client.stream("GET", path, params=params, headers=outbound_headers()) as resp,
+        ):
+            if resp.status_code >= 400:
+                raise ServiceError(self.name, resp.status_code, await resp.aread())
+            async for line in resp.aiter_lines():
+                yield line

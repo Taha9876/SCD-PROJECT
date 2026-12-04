@@ -7,12 +7,7 @@ import re
 import unicodedata
 
 STOPWORDS = frozenset(
-    """a an and are as at be been but by can could do does for from has have how i if in into is it its
-    just like me more most my no not of on or our out so some such than that the their them then there
-    these they this to too up us use used using via was we were what when where which who why will with
-    would you your yours about any all also am been being both each few get got had he her here hers him
-    his into me mine much must nor off once only other ours over own same she should until very while
-    whom yet show ask hn tell launch new app tool tools""".split()
+    ["a", "an", "and", "are", "as", "at", "be", "been", "but", "by", "can", "could", "do", "does", "for", "from", "has", "have", "how", "i", "if", "in", "into", "is", "it", "its", "just", "like", "me", "more", "most", "my", "no", "not", "of", "on", "or", "our", "out", "so", "some", "such", "than", "that", "the", "their", "them", "then", "there", "these", "they", "this", "to", "too", "up", "us", "use", "used", "using", "via", "was", "we", "were", "what", "when", "where", "which", "who", "why", "will", "with", "would", "you", "your", "yours", "about", "any", "all", "also", "am", "been", "being", "both", "each", "few", "get", "got", "had", "he", "her", "here", "hers", "him", "his", "into", "me", "mine", "much", "must", "nor", "off", "once", "only", "other", "ours", "over", "own", "same", "she", "should", "until", "very", "while", "whom", "yet", "show", "ask", "hn", "tell", "launch", "new", "app", "tool", "tools"]
 )
 
 _TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9+#.\-]*[a-z0-9+#]|[a-z0-9]")
