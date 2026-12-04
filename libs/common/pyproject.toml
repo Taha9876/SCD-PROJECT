@@ -1,0 +1,9 @@
+[project]
+name = "ideagate-common"
+version = "1.0.0"
+description = "Shared schemas, service scaffolding, tracing and clients for IdeaGate modules"
+requires-python = ">=3.12"
+dependencies = ["fastapi", "pydantic>=2", "httpx", "PyYAML", "numpy"]
+
+[tool.setuptools]
+packages = ["ideagate_common"]
