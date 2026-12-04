@@ -262,6 +262,7 @@ class KBIndex:
             published_at=published,
             score=round(score, 4),
             flags=["instruction-like"] if looks_injected(text) else [],
+            signals={k: float(v) for k, v in (meta.get("signals") or {}).items() if isinstance(v, int | float)},
         )
 
     def evidence_by_id(self, evidence_id: str) -> EvidenceItem | None:

@@ -133,7 +133,7 @@ class Scorer:
 
     async def score(self, req: ScoreRequest) -> DimensionScore:
         engine = score_with_engine(req)
-        if engine.abstained:
+        if engine.abstained or req.engine_only:
             return engine
         rubric_id = load_rubric(req.dimension.value)["id"]
         for backend in self.backends:

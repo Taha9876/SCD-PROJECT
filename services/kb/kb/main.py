@@ -51,7 +51,7 @@ async def reload_index(force: bool = False) -> bool:
         factory = session_factory()
         with factory() as session:
             version = get_meta(session, "index_version", "empty")
-        if not force and version == state.index.version and state.index.size:
+        if not force and version == state.index.version:
             return False
 
         def _build() -> KBIndex:

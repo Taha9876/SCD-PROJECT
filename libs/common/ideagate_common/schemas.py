@@ -166,6 +166,7 @@ class EvidenceItem(Loose):
     published_at: datetime | None = None
     score: float = 0.0
     flags: list[str] = Field(default_factory=list)
+    signals: dict[str, float] = Field(default_factory=dict)
 
 
 class ScoreAdjustment(Loose):
@@ -327,6 +328,7 @@ class ScoreRequest(Loose):
     profile: StudentProfile | None = None
     evidence: list[EvidenceItem] = Field(default_factory=list)
     features: dict[str, Any] = Field(default_factory=dict)
+    engine_only: bool = False  # skip model backends (cheap previews, label drafts)
 
 
 class VerdictRequest(Loose):
