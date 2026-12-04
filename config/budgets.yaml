@@ -1,0 +1,30 @@
+# Per-run caps enforced by M3 (orchestrator) and M5 (tool layer).
+# Over the soft cap the orchestrator stops and asks the user; over the hard
+# cap M5 refuses further model calls for that run.
+version: b1
+run:
+  max_cost_usd: 0.02
+  hard_cost_usd: 0.20
+  max_tokens: 80000
+  max_pages: 40
+  max_steps: 400
+  step_timeout_seconds: 45
+  max_debate_rounds: 3
+
+deep_search:
+  # On-demand scouting for one idea: live search on each source.
+  pages: 12
+  est_tokens: 6000
+  page_cost_usd: 0.002   # notional: no API fee, but crawling is not free (compute, rate limits)
+
+# USD per 1M tokens: [input, output]
+pricing:
+  default: [0.15, 0.60]
+  offline: [0.0, 0.0]
+  rubric-engine: [0.0, 0.0]
+  scorer-lora: [0.0, 0.0]
+  gpt-4o-mini: [0.15, 0.60]
+  llama-3.1-8b-instant: [0.05, 0.08]
+  llama-3.3-70b-versatile: [0.59, 0.79]
+  gemini-2.0-flash: [0.10, 0.40]
+  claude-haiku-4-5: [1.00, 5.00]

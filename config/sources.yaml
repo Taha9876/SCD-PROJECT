@@ -1,0 +1,23 @@
+# M5 Tool Layer policy: the only way out of the cluster.
+# Anything not listed here is refused. Rates are per domain, per M5 pod.
+version: s1
+user_agent: "IdeaGate/1.0 (non-commercial student research project; respects robots.txt)"
+default_rate_per_minute: 20
+cache_ttl_seconds: 21600       # 6 h; scouts re-run on a schedule, not in a loop
+max_retries: 2
+timeout_seconds: 30
+
+domains:
+  hn.algolia.com:              {rate_per_minute: 60, kind: api, note: "HN Search API (official, documented on news.ycombinator.com)"}
+  hacker-news.firebaseio.com:  {rate_per_minute: 120, kind: api, note: "HN Firebase API"}
+  api.github.com:              {rate_per_minute: 9, kind: api, token_env: GITHUB_TOKEN, note: "GitHub REST; search allows 10/min without a token"}
+  yc-oss.github.io:            {rate_per_minute: 10, kind: api, note: "Open YC directory dataset (yc-oss/api), rebuilt daily"}
+  api.producthunt.com:         {rate_per_minute: 10, kind: api, token_env: PRODUCTHUNT_TOKEN, note: "optional, needs a key"}
+
+# Hosts the LLM proxy may call. Keys come from the llm-keys Secret.
+llm_hosts:
+  - api.openai.com
+  - api.groq.com
+  - openrouter.ai
+  - generativelanguage.googleapis.com
+  - api.anthropic.com
