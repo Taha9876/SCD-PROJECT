@@ -26,9 +26,17 @@ def normalize(text: str) -> str:
 def _stem(token: str) -> str:
     # Light suffix stripping: enough to join "invoices"/"invoice" and
     # "tracking"/"track" without a stemming library.
-    for suffix, min_len in (("ies", 5), ("ing", 6), ("ers", 5), ("ed", 5), ("es", 5), ("s", 4)):
-        if token.endswith(suffix) and len(token) >= min_len:
-            return token[: -len(suffix)] + ("y" if suffix == "ies" else "")
+    n = len(token)
+    if token.endswith("ies") and n >= 5:
+        return token[:-3] + "y"
+    if token.endswith(("sses", "shes", "ches", "xes", "zes")) and n >= 5:
+        return token[:-2]
+    if token.endswith("ing") and n >= 6:
+        return token[:-3]
+    if token.endswith("ed") and n >= 5 and not token.endswith("eed"):
+        return token[:-2]
+    if token.endswith("s") and not token.endswith(("ss", "us", "is")) and n >= 4:
+        return token[:-1]
     return token
 
 
