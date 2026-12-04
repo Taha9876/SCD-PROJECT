@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IdeaGate · AgenticOps</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f4f7fb; --surface-1: #ffffff; --border: #e2e8f0; --grid: #edf1f6;
+    --text-primary: #14213d; --text-secondary: #5b6577;
+    --series-1: #257de0; --series-1-soft: #cce3fd;
+    --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d; --neutral: #8a94a6;
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --page: #111418; --surface-1: #191919; --border: #2c3138; --grid: #24282e;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced; --series-1-soft: #1b3a5e; --neutral: #6c7583;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh; padding: 28px clamp(16px, 4vw, 48px); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  h1 small { color: var(--text-secondary); font-weight: 500; font-size: 13px; margin-left: 8px; }
+  h2 { font-size: 14px; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 14px; }
+  button { font: inherit; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+           border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .tile .label { color: var(--text-secondary); font-size: 12.5px; }
+  .tile .value { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .note { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+  svg text { fill: var(--text-secondary); font-size: 11.5px; }
+  .tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+         border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; font-size: 12px;
+         box-shadow: 0 6px 18px rgba(0,0,0,.12); display: none; z-index: 5; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .alerts li { margin: 4px 0; }
+  .empty { color: var(--text-secondary); font-size: 13px; padding: 24px 0; text-align: center; }
+  details summary { cursor: pointer; color: var(--text-secondary); font-size: 12.5px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>AgenticOps <small>what the agents did, what they cost, and whether they are getting worse</small></h1>
+    <div><button id="refresh">Refresh</button> <button id="theme">Dark</button></div>
+  </header>
+  <section class="tiles" id="tiles"></section>
+  <section class="grid">
+    <div class="card"><h2>Mean latency per agent</h2><p class="sub">Milliseconds per step, from trace records</p><div id="latency"></div></div>
+    <div class="card"><h2>Cost per run</h2><p class="sub">USD per run, oldest to newest (last 40 runs)</p><div id="runs"></div></div>
+    <div class="card"><h2>Verdicts computed</h2><p class="sub">By label, from the Verdict Engine</p><div id="verdicts"></div></div>
+    <div class="card"><h2>Drift report</h2><p class="sub" id="drift-sub">After each ingestion</p><div id="drift"></div></div>
+  </section>
+  <div class="tip" id="tip"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const tip = $("tip");
+const fmtUsd = (v) => v < 0.01 ? `$${v.toFixed(4)}` : `$${v.toFixed(3)}`;
+const STATUS = { "GO": ["--good", "✓"], "PIVOT": ["--warning", "↻"], "NO-GO": ["--critical", "✕"], "INSUFFICIENT_EVIDENCE": ["--neutral", "?"] };
+
+function el(tag, attrs = {}, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function hover(node, html) {
+  node.addEventListener("mousemove", (e) => { tip.innerHTML = html; tip.style.display = "block";
+    tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; });
+  node.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+}
+function roundedBar(x, y, w, h, r, horizontal) {
+  // 4px rounded data end, square at the baseline
+  r = Math.min(r, horizontal ? h / 2 : w / 2, horizontal ? w : h);
+  if (horizontal) return `M${x},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h - r} Q${x + w},${y + h} ${x + w - r},${y + h} H${x} Z`;
+  return `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`;
+}
+function hbars(target, rows, valueFmt, colorVar = "--series-1") {
+  target.innerHTML = "";
+  if (!rows.length) { target.innerHTML = '<div class="empty">No data yet. Run a Discover or Validate.</div>'; return; }
+  const W = target.clientWidth || 460, rowH = 24, labelW = 150, H = rows.length * rowH + 8;
+  const svg = el("svg", { width: W, height: H, role: "img" }, target);
+  const max = Math.max(...rows.map(r => r.value)) || 1;
+  rows.forEach((r, i) => {
+    const y = i * rowH + 4, w = Math.max(2, (W - labelW - 70) * r.value / max);
+    el("text", { x: labelW - 8, y: y + 15, "text-anchor": "end" }, svg).textContent = r.label.slice(0, 22);
+    const bar = el("path", { d: roundedBar(labelW, y + 3, w, rowH - 8, 4, true), fill: `var(${r.color || colorVar})` }, svg);
+    if (i < 6) el("text", { x: labelW + w + 6, y: y + 15 }, svg).textContent = valueFmt(r.value);
+    const hit = el("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }, svg);
+    hover(hit, `<b>${r.label}</b><br>${valueFmt(r.value)}${r.extra ? "<br>" + r.extra : ""}`);
+  });
+  const t = document.createElement("details");
+  t.innerHTML = `<summary>Table view</summary><table><tr><th>Label</th><th class="num">Value</th></tr>${rows.map(r => `<tr><td>${r.label}</td><td class="num">${valueFmt(r.value)}</td></tr>`).join("")}</table>`;
+  target.appendChild(t);
+}
+function columns(target, rows) {
+  target.innerHTML = "";
+  if (!rows.length) { target.innerHTML = '<div class="empty">No runs traced yet.</div>'; return; }
+  const W = target.clientWidth || 460, H = 190, pad = { l: 48, b: 22, t: 8, r: 8 };
+  const svg = el("svg", { width: W, height: H, role: "img" }, target);
+  const max = Math.max(...rows.map(r => r.cost_usd), 0.0001);
+  const ih = H - pad.b - pad.t, iw = W - pad.l - pad.r, bw = Math.max(3, iw / rows.length - 2);
+  [0, 0.5, 1].forEach(f => {
+    const y = pad.t + ih * (1 - f);
+    el("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: "var(--grid)" }, svg);
+    el("text", { x: pad.l - 6, y: y + 4, "text-anchor": "end" }, svg).textContent = fmtUsd(max * f);
+  });
+  rows.forEach((r, i) => {
+    const h = Math.max(1, ih * r.cost_usd / max), x = pad.l + i * (iw / rows.length) + 1, y = pad.t + ih - h;
+    const bar = el("path", { d: roundedBar(x, y, bw, h, 4, false), fill: "var(--series-1)" }, svg);
+    const hit = el("rect", { x: x - 1, y: pad.t, width: bw + 2, height: ih, fill: "transparent" }, svg);
+    hover(hit, `<b>${r.run_id}</b><br>${r.kind || "run"} · ${fmtUsd(r.cost_usd)}<br>${r.steps} steps${r.errors ? ` · ${r.errors} errors` : ""}`);
+  });
+  el("text", { x: pad.l, y: H - 6 }, svg).textContent = "oldest";
+  el("text", { x: W - pad.r, y: H - 6, "text-anchor": "end" }, svg).textContent = "newest";
+}
+function tiles(d) {
+  const items = [
+    ["Cost per verdict", fmtUsd(d.cost_per_verdict), "mean over traced runs"],
+    ["Cache hit rate", `${Math.round(d.cache.hit_rate * 100)}%`, `${d.cache.hits} hits / ${d.cache.misses} misses`],
+    ["Scorer fallbacks", d.fallbacks, "model output invalid or unavailable"],
+    ["Approvals", `${d.approvals.approved} / ${d.approvals.declined}`, "approved / declined"],
+    ["Blocked injections", d.blocked_injections, "stripped by M5 or flagged by M12"],
+  ];
+  $("tiles").innerHTML = items.map(([l, v, n]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
+}
+function driftView(r) {
+  const box = $("drift");
+  if (!r) { box.innerHTML = '<div class="empty">No drift report yet (runs after each ingestion).</div>'; return; }
+  $("drift-sub").textContent = `Generated ${r.generated_at.slice(0, 16).replace("T", " ")} · index ${r.index_version || "n/a"}`;
+  const ok = r.status === "ok";
+  const sources = Object.entries(r.freshness || {}).map(([s, f]) =>
+    `<tr><td>${s}</td><td class="num">${f.cards}</td><td class="num">${f.hours_since_fetch} h</td><td>${f.stale ? "⚠ stale" : "✓ fresh"}</td></tr>`).join("");
+  box.innerHTML = `<p><span class="status"><span class="dot" style="background:var(${ok ? "--good" : "--warning"})"></span>${ok ? "✓ No drift alerts" : "⚠ Needs attention"}</span></p>
+    ${r.alerts.length ? `<ul class="alerts">${r.alerts.map(a => `<li>${a}</li>`).join("")}</ul>` : ""}
+    <table><tr><th>Source</th><th class="num">Cards</th><th class="num">Since fetch</th><th>Freshness</th></tr>${sources}</table>
+    <p class="sub" style="margin-top:10px">Niches: ${r.coverage.niches} · verdict shift PSI ${r.verdicts.psi} over ${r.verdicts.window_days}-day windows</p>`;
+}
+async function load() {
+  const d = await (await fetch("dashboard/data")).json();
+  tiles(d);
+  hbars($("latency"), d.per_agent.map(a => ({ label: a.agent, value: a.mean_latency_ms, extra: `${a.steps} steps · ${fmtUsd(a.cost_usd)}` })), v => `${Math.round(v)} ms`);
+  columns($("runs"), d.runs);
+  hbars($("verdicts"), Object.entries(d.verdicts || {}).map(([k, v]) => ({ label: `${(STATUS[k] || ["", ""])[1]} ${k}`, value: v, color: (STATUS[k] || ["--neutral"])[0] })), v => `${v}`);
+  driftView(d.drift);
+}
+$("refresh").onclick = load;
+$("theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("theme").textContent = dark ? "Light" : "Dark";
+  load();
+};
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>

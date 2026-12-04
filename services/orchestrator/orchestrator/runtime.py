@@ -144,7 +144,7 @@ class Ctx:
 
     def __init__(self, run: Run) -> None:
         self.run = run
-        self.tracer = Tracer("orchestrator", "supervisor", clip_chars=16000)
+        self.tracer = Tracer("orchestrator", "supervisor", clip_chars=400_000)
         self._replay_pos: dict[str, int] = {}
 
     # ------------------------------------------------------------ events
@@ -280,6 +280,9 @@ async def execute(run: Run, workflow: Workflow) -> None:
     ctx.emit("run", status="started", kind=run.kind)
     await ctx.safe_call("profile", "PUT", f"/runs/{run.id}", {"user_id": run.user_id, "kind": run.kind,
                                                                "status": "running"}, agent="supervisor")
+    if run.replay is None:  # M13 keeps the input so the run can be replayed later
+        await ctx.safe_call("agentops", "PUT", f"/runs/{run.id}/meta", {"kind": run.kind, "input": run.input,
+                                                                         "user_id": run.user_id}, agent="supervisor")
     try:
         run.result = await workflow(ctx)
         run.status = "done"
