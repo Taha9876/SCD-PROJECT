@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+
+# Node
+node_modules/
+services/ui/dist/
+*.tsbuildinfo
+
+# Secrets: only .env.example is committed
+.env
+*.env
+!.env.example
+secrets/
+
+# Local runtime state
+.local/
+*.db
+*.sqlite3
+traces/
+models/
+*.gguf
+*.safetensors
+*.onnx
+jobs/finetune/outputs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
