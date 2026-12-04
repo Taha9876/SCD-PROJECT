@@ -90,6 +90,18 @@ class CardSource(Base):
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class CardAlias(Base):
+    """Every product URL a card is known by (homepage, repo, launch post target).
+
+    Lets an item from a second platform find the card it belongs to, whichever
+    platform was ingested first.
+    """
+
+    __tablename__ = "card_aliases"
+    alias: Mapped[str] = mapped_column(String(500), primary_key=True)
+    card_id: Mapped[str] = mapped_column(String(40), ForeignKey("cards.id", ondelete="CASCADE"), index=True)
+
+
 class Chunk(Base):
     __tablename__ = "chunks"
     chunk_id: Mapped[str] = mapped_column(String(60), primary_key=True)  # "<card id>#c<n>"

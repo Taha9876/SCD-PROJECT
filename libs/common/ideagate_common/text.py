@@ -88,16 +88,37 @@ def stable_id(prefix: str, *parts: str, length: int = 10) -> str:
     return f"{prefix}_{digest[:length]}"
 
 
+_TRACKING = re.compile(r"^(utm_.*|ref|source|via|fbclid|gclid|mc_cid|mc_eid)$")
+SHARED_HOSTS = frozenset({
+    "github.com", "gitlab.com", "youtube.com", "youtu.be", "apps.apple.com", "play.google.com", "twitter.com",
+    "x.com", "medium.com", "substack.com", "news.ycombinator.com", "linkedin.com", "reddit.com",
+    "producthunt.com", "docs.google.com", "drive.google.com", "chrome.google.com", "chromewebstore.google.com",
+    "ycombinator.com", "notion.so", "loom.com", "vimeo.com",
+})
+
+
 def canonical_url(url: str) -> str:
-    url = (url or "").strip().lower()
-    url = re.sub(r"^https?://", "", url)
-    url = re.sub(r"^www\.", "", url)
-    url = url.split("#", 1)[0].split("?", 1)[0]
-    return url.rstrip("/")
+    """Lower-case host and path, no scheme or www, no fragment, tracking params removed."""
+    url = (url or "").strip()
+    url = re.sub(r"^https?://", "", url, flags=re.I)
+    url = re.sub(r"^www\.", "", url, flags=re.I)
+    url = url.split("#", 1)[0]
+    path, _, query = url.partition("?")
+    path = path.lower().rstrip("/")
+    params = sorted(
+        p for p in query.split("&") if p and "=" in p and not _TRACKING.match(p.split("=", 1)[0].lower())
+    )
+    return path + ("?" + "&".join(params) if params else "")
+
+
+def is_specific_url(canon: str) -> bool:
+    """False for a bare shared host such as "github.com" that many products link to."""
+    host, _, rest = canon.partition("/")
+    return bool(canon) and (host not in SHARED_HOSTS or bool(rest))
 
 
 def domain_of(url: str) -> str:
-    return canonical_url(url).split("/", 1)[0]
+    return canonical_url(url).split("?", 1)[0].split("/", 1)[0]
 
 
 def normalize_name(name: str) -> str:

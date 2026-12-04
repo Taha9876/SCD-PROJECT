@@ -1,0 +1,75 @@
+"""Ingestion job entry point (Kubernetes CronJob and Job).
+
+    python -m ingestion init-db
+    python -m ingestion run [--source hackernews|github|ycombinator] [--limit N] [--reembed]
+    python -m ingestion snapshot-import data/snapshot/raw_items.jsonl.gz
+    python -m ingestion snapshot-export data/snapshot/raw_items.jsonl.gz
+    python -m ingestion freshness [--notify]
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+from ideagate_common.app import configure_logging
+from ideagate_common.http import ServiceClient, ServiceError, is_configured
+from ideagate_common.kbdb import init_db, session_factory
+
+from .freshness import freshness_report
+from .pipeline import ingest
+from .snapshot import export_raw, import_raw
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="ingestion")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init-db")
+    run = sub.add_parser("run")
+    run.add_argument("--source")
+    run.add_argument("--limit", type=int)
+    run.add_argument("--reembed", action="store_true")
+    imp = sub.add_parser("snapshot-import")
+    imp.add_argument("path", type=Path)
+    exp = sub.add_parser("snapshot-export")
+    exp.add_argument("path", type=Path)
+    fresh = sub.add_parser("freshness")
+    fresh.add_argument("--notify", action="store_true", help="ask M7 to recompute niches and M13 for a drift report")
+    args = parser.parse_args(argv)
+    configure_logging("ingestion")
+
+    init_db()
+    factory = session_factory()
+    if args.cmd == "init-db":
+        print("ok")
+    elif args.cmd == "run":
+        report = ingest(factory, source=args.source, limit=args.limit, reembed_all=args.reembed)
+        print(json.dumps(report.as_dict(), indent=1, default=str))
+    elif args.cmd == "snapshot-import":
+        print(json.dumps(import_raw(factory, args.path)))
+    elif args.cmd == "snapshot-export":
+        print(json.dumps({"exported": export_raw(factory, args.path)}))
+    elif args.cmd == "freshness":
+        with factory() as session:
+            report = freshness_report(session)
+        print(json.dumps(report, indent=1, default=str))
+        if args.notify:
+            asyncio.run(_notify(report))
+    return 0
+
+
+async def _notify(report: dict) -> None:
+    for service, path, body in (("analyst", "/recompute", {}), ("agentops", "/drift/run", {"freshness": report})):
+        if not is_configured(service):
+            continue
+        try:
+            await ServiceClient(service, timeout=300, retries=1).post(path, json=body)
+        except ServiceError as exc:
+            print(f"warning: {service}{path} failed: {exc}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
