@@ -1,0 +1,40 @@
+# M11 Verdict Engine rules. Mounted on the cluster as the verdict-config
+# ConfigMap; a change here is a new engine config version (recorded on every
+# verdict) and needs a new evaluation run (guide Section 10).
+engine_version: m11@v1
+weights_version: w1
+
+# Weights per goal; each row adds to 100 (description 5.3 starting presets).
+presets:
+  startup:        {demand_pain: 25, competition: 20, differentiation: 20, feasibility: 15, risk: 15, learning: 5}
+  portfolio:      {demand_pain: 15, competition: 15, differentiation: 15, feasibility: 25, risk: 10, learning: 20}
+  course_project: {demand_pain: 10, competition: 10, differentiation: 15, feasibility: 35, risk: 10, learning: 20}
+
+thresholds:
+  T_go: 70
+  T_no: 50
+  floor: 1.5          # applies to the first five dimensions
+
+confidence:
+  mean_weight: 0.7    # 0.7 x mean dimension confidence
+  sources_weight: 0.3 # + 0.3 x min(1, sources / sources_full)
+  sources_full: 5
+  min_confidence: 0.5 # below this the engine abstains (INSUFFICIENT_EVIDENCE)
+
+gates:
+  evidence:    {min_sources: 3, min_platforms: 2}
+  feasibility: {max_effort_ratio: 1.0}   # estimated hours / available hours
+  duplicate:   {min_differentiation: 3.0}
+
+challenge:
+  score_step: 0.5       # each accepted objection lowers its score by 0.5
+  max_score_drop: 1.0   # at most 1.0 per dimension
+  confidence_step: 0.1
+
+sensitivity:
+  weight_shift: 0.20    # each weight +/- 20 %, difference shared in proportion
+  score_shift: 1.0      # least confident score +/- 1
+
+whatif:
+  step: 0.5
+  max_delta: 2.5
