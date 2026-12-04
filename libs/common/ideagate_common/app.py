@@ -58,7 +58,7 @@ def configure_logging(service: str) -> None:
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(JsonFormatter(service))
     root.handlers = [handler]
-    root.setLevel(os.environ.get("LOG_LEVEL", "INFO").upper())
+    root.setLevel(os.environ.get("LOG_LEVEL", "INFO").strip().upper() or "INFO")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     root._ideagate_configured = True  # type: ignore[attr-defined]
 
