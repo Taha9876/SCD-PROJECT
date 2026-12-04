@@ -138,13 +138,14 @@ class VerdictService:
         self.ideas = IdeaRepo(s)
         self.repo = VerdictRepo(s)
 
-    def store(self, idea_id: str, version: int, verdict: Verdict, stage: str = "final") -> int:
+    def store(self, idea_id: str, version: int, verdict: Verdict, stage: str = "final",
+              card: dict[str, Any] | None = None) -> int:
         v = self.ideas.version(idea_id, version)
         if v is None:
             raise NotFound("unknown idea version")
         row = VerdictRow(version_id=v.id, run_id=verdict.run_id, stage=stage, verdict=verdict.verdict.value,
                          stability=verdict.stability.value, score=verdict.score, confidence=verdict.confidence,
-                         body=verdict.model_dump(mode="json"))
+                         body={**verdict.model_dump(mode="json"), "card": card or {}, "stage": stage})
         scores = [DimensionScoreRow(dimension=s.dimension.value, score=s.score, conf=s.confidence,
                                     evidence=s.evidence_ids) for s in verdict.scores]
         return self.repo.add(row, scores).id

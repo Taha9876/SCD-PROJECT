@@ -136,12 +136,13 @@ class StoreVerdict(BaseModel):
     version: int
     verdict: Verdict
     stage: str = "final"
+    card: dict[str, Any] = Field(default_factory=dict)  # evidence, objections, proposals shown on the card
 
 
 @router.post("/verdicts", status_code=201)
 def store_verdict(body: StoreVerdict, s: Session = Depends(get_session)) -> dict[str, int]:
     try:
-        return {"verdict_id": VerdictService(s).store(body.idea_id, body.version, body.verdict, body.stage)}
+        return {"verdict_id": VerdictService(s).store(body.idea_id, body.version, body.verdict, body.stage, body.card)}
     except NotFound as exc:
         raise _http(exc) from exc
 

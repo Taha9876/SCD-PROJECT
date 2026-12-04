@@ -129,6 +129,7 @@ async def config_endpoint() -> dict[str, Any]:
     return {
         "engine_version": cfg.engine_version,
         "config_hash": cfg.config_hash,
+        "rubric_set": _rubric_set(),
         "weights_version": cfg.weights_version,
         "presets": cfg.presets,
         "thresholds": cfg.thresholds,

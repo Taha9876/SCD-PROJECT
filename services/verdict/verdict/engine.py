@@ -471,6 +471,8 @@ def evaluate(
             "profile_weights": "override" if weights_override else f"{cfg.weights_version}:{profile.goal.value}",
             "profile": str(profile.version),
         },
+        gate_inputs=gi,
+        profile=profile,
     )
 
 

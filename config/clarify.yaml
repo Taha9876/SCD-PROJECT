@@ -1,0 +1,27 @@
+# Clarifying questions (U5). The orchestrator asks one only if its answers
+# lead to different verdicts (checked with cheap engine-only previews).
+version: q1
+max_questions: 2
+questions:
+  - key: scope
+    text: "How big is the first version you plan to build?"
+    affects: [feasibility]
+    skip_if_text: ["mvp", "prototype", "minimum viable", "first version"]
+    options:
+      - {value: "mvp", label: "A small MVP with the 2-3 core features"}
+      - {value: "full", label: "Everything described, polished"}
+  - key: data
+    text: "Will it store personal or sensitive data (health, money, children's data)?"
+    affects: [risk]
+    skip_if_text: []
+    options:
+      - {value: "none", label: "No user data beyond an account"}
+      - {value: "personal", label: "Ordinary personal data (names, emails)"}
+      - {value: "sensitive", label: "Sensitive data (health, finance, minors)"}
+  - key: platform
+    text: "Does it depend on one platform's API (for example Instagram, Shopify or WhatsApp)?"
+    affects: [risk]
+    skip_if_text: []
+    options:
+      - {value: "no", label: "No"}
+      - {value: "yes", label: "Yes"}

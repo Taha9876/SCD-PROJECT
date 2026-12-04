@@ -248,6 +248,9 @@ class Verdict(Loose):
     reasons: list[str] = Field(default_factory=list)
     missing: list[str] = Field(default_factory=list)
     versions: dict[str, str] = Field(default_factory=dict)
+    # Inputs kept with the verdict so a challenge can recompute it later.
+    gate_inputs: GateInputs | None = None
+    profile: StudentProfile | None = None
 
 
 TraceKind = Literal["tool_call", "llm_call", "decision", "agent_step", "event"]

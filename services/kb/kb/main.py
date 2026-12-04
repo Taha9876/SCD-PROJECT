@@ -245,6 +245,11 @@ async def stats() -> dict[str, Any]:
     return report
 
 
+@app.get("/version")
+async def version() -> dict[str, Any]:
+    return {"index_version": state.index.version, "chunks": state.index.size, "embedder": get_embedder().name}
+
+
 @app.post("/reload")
 async def reload() -> dict[str, Any]:
     changed = await reload_index(force=True)
