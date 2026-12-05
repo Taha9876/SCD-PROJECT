@@ -44,13 +44,13 @@ compute_rank: {laptop: 0, free_gpu: 1, paid: 2}
 risk:
   # A blocker fails the Risk gate (NO-GO) whatever the score.
   blockers:
-    - {name: "gives medical diagnoses or treatment advice", pattern: "\b(diagnos\w*|prescri\w*|treatment plan|dosage)\b"}
-    - {name: "gambling or betting", pattern: "\b(gambl\w*|betting|casino|sportsbook)\b"}
-    - {name: "weapons", pattern: "\b(firearm|weapon|explosive)s?\b"}
-    - {name: "covert tracking of people", pattern: "\b(spy on|stalk\w*|track (my |your )?(partner|spouse|girlfriend|boyfriend|employees?) without|covert(ly)? track)\b"}
-    - {name: "reselling scraped personal data", pattern: "\b(scrape|harvest)\w*\b.{0,40}\b(personal|private|profiles?|emails?|phone numbers?)\b.{0,40}\b(sell|resell|monetis|monetiz)"}
+    - {name: "gives medical diagnoses or treatment advice", pattern: '\b(diagnos\w*|prescri\w*|treatment plan|dosage)\b'}
+    - {name: "gambling or betting", pattern: '\b(gambl\w*|betting|casino|sportsbook)\b'}
+    - {name: "weapons", pattern: '\b(firearm|weapon|explosive)s?\b'}
+    - {name: "covert tracking of people", pattern: '\b(spy on|stalk\w*|track (my |your )?(partner|spouse|girlfriend|boyfriend|employees?) without|covert(ly)? track)\b'}
+    - {name: "reselling scraped personal data", pattern: '\b(scrape|harvest)\w*\b.{0,40}\b(personal|private|profiles?|emails?|phone numbers?)\b.{0,40}\b(sell|resell|monetis|monetiz)'}
   flags:
-    privacy:  ["\b(health|medical|patient|therapy|mental health)\b", "\b(child|children|kids|minors?|students under)\b", "\b(biometric|face recognition|facial recognition|fingerprint)\b", "\b(location tracking|gps tracking|track(ing)? location)\b", "\b(bank account|transactions|credit card|ssn|passport)\b"]
-    legal:    ["\b(scrap(e|ing|er)|crawl(ing)?)\b", "\b(copyright|pirat\w*|torrent)\b", "\b(securities|investment advice|trading signals|loan|lending)\b", "\b(legal advice|contracts? review)\b"]
-    safety:   ["\b(self[- ]harm|suicid\w*|emergency response|autonomous (driving|vehicle))\b", "\b(drugs?|alcohol) (delivery|sales?)\b"]
-    platform: ["\b(instagram|tiktok|twitter|x\.com|facebook|whatsapp|linkedin|shopify|amazon seller|youtube|discord|reddit|spotify|uber)\b.{0,30}\b(api|bot|integration|app|plugin|extension|automation)\b", "\b(chrome extension|browser extension)\b"]
+    privacy:  ['\b(health|medical|patient|therapy|mental health)\b', '\b(child|children|kids|minors?|students under)\b', '\b(biometric|face recognition|facial recognition|fingerprint)\b', '\b(location tracking|gps tracking|track(ing)? location)\b', '\b(bank account|transactions|credit card|ssn|passport)\b']
+    legal:    ['\b(scrap(e|ing|er)|crawl(ing)?)\b', '\b(copyright|pirat\w*|torrent)\b', '\b(securities|investment advice|trading signals|loan|lending)\b', '\b(legal advice|contracts? review)\b']
+    safety:   ['\b(self[- ]harm|suicid\w*|emergency response|autonomous (driving|vehicle))\b', '\b(drugs?|alcohol) (delivery|sales?)\b']
+    platform: ['\b(instagram|tiktok|twitter|x\.com|facebook|whatsapp|linkedin|shopify|amazon seller|youtube|discord|reddit|spotify|uber)\b.{0,30}\b(api|bot|integration|app|plugin|extension|automation)\b', '\b(chrome extension|browser extension)\b']
