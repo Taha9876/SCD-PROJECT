@@ -1,0 +1,28 @@
+# One-off: load the card snapshot into an empty knowledge base, then build niches.
+#   kubectl apply -n idea-validator -f k8s/jobs/kb-bootstrap.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kb-bootstrap
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata: {labels: {app: kb-bootstrap, ideagate/tier: job, ideagate/egress: internal}}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: bootstrap
+        image: ideagate/ingestion
+        command: ["sh", "-c", "python -m ingestion snapshot-import data/snapshot/raw_items.jsonl.gz && python -m ingestion run && python -m ingestion freshness --notify"]
+        envFrom: [{configMapRef: {name: ideagate-env}}]
+        env:
+        - {name: ORT_THREADS, value: "4"}
+        - name: KB_DATABASE_URL
+          valueFrom: {secretKeyRef: {name: ideagate-secrets, key: kb-database-url}}
+        resources: {requests: {cpu: 500m, memory: 768Mi}, limits: {cpu: "4", memory: 2Gi}}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]

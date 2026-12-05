@@ -1,0 +1,133 @@
+# Scheduled scouting and ingestion (CronJobs) and one-off Jobs.
+# Scouts reach the internet only through M5; their own pods have no route out.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-hn
+spec:
+  schedule: "0 */6 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      template:
+        metadata: {labels: {app: scout, ideagate/tier: job, ideagate/egress: internal}}
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+          containers:
+          - name: scout
+            image: ideagate/scouts
+            command: ["python", "-m", "scouts.cli", "--source", "hn"]
+            envFrom: [{configMapRef: {name: ideagate-env}}]
+            resources: {requests: {cpu: 20m, memory: 96Mi}, limits: {cpu: 500m, memory: 256Mi}}
+            securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-github
+spec:
+  schedule: "15 3 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      template:
+        metadata: {labels: {app: scout, ideagate/tier: job, ideagate/egress: internal}}
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+          containers:
+          - name: scout
+            image: ideagate/scouts
+            command: ["python", "-m", "scouts.cli", "--source", "github"]
+            envFrom: [{configMapRef: {name: ideagate-env}}]
+            resources: {requests: {cpu: 20m, memory: 96Mi}, limits: {cpu: 500m, memory: 256Mi}}
+            securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-yc
+spec:
+  schedule: "30 3 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      template:
+        metadata: {labels: {app: scout, ideagate/tier: job, ideagate/egress: internal}}
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+          containers:
+          - name: scout
+            image: ideagate/scouts
+            command: ["python", "-m", "scouts.cli", "--source", "yc"]
+            envFrom: [{configMapRef: {name: ideagate-env}}]
+            resources: {requests: {cpu: 20m, memory: 128Mi}, limits: {cpu: 500m, memory: 384Mi}}
+            securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+# After the scouts: cards, chunks, embeddings; then freshness, niches and a drift report.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ingestion
+spec:
+  schedule: "45 */6 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 3600
+      template:
+        metadata: {labels: {app: ingestion, ideagate/tier: job, ideagate/egress: internal}}
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+          containers:
+          - name: ingestion
+            image: ideagate/ingestion
+            command: ["sh", "-c", "python -m ingestion run && python -m ingestion freshness --notify"]
+            envFrom: [{configMapRef: {name: ideagate-env}}]
+            env:
+            - name: KB_DATABASE_URL
+              valueFrom: {secretKeyRef: {name: ideagate-secrets, key: kb-database-url}}
+            resources: {requests: {cpu: 250m, memory: 512Mi}, limits: {cpu: "2", memory: 1536Mi}}
+            securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+            volumeMounts: [{name: tmp, mountPath: /tmp}]
+          volumes: [{name: tmp, emptyDir: {}}]
+---
+# Database migrations for M2 (run before rolling out a new profile image).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata: {labels: {app: migrate, ideagate/tier: job, ideagate/egress: internal}}
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: migrate
+        image: ideagate/profile
+        command: ["alembic", "upgrade", "head"]
+        env:
+        - name: DATABASE_URL
+          valueFrom: {secretKeyRef: {name: ideagate-secrets, key: app-database-url}}
+        resources: {requests: {cpu: 20m, memory: 96Mi}, limits: {cpu: 500m, memory: 256Mi}}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}

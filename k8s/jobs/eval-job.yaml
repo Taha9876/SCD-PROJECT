@@ -1,0 +1,24 @@
+# Evaluation harness as a Kubernetes Job (Jenkins applies it nightly, then
+# scripts/check_eval.sh reads its log and fails the pipeline if agreement dropped).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: eval
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata: {labels: {app: eval, ideagate/tier: job, ideagate/egress: internal}}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: eval
+        image: ideagate/evaluation
+        args: ["run", "--base-url", "http://gateway:8000", "--baseline", "eval/baseline.json", "--out", "/tmp/results"]
+        envFrom: [{configMapRef: {name: ideagate-env}}]
+        resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {cpu: 500m, memory: 384Mi}}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
