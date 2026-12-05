@@ -8,6 +8,7 @@ import asyncio
 from typing import Any
 
 from ideagate_common.http import ServiceClient
+from ideagate_common.relevance import competitor_floor, relevance_floor
 from ideagate_common.schemas import (
     CardKind,
     Dimension,
@@ -22,11 +23,6 @@ from ideagate_common.tracing import Tracer
 from . import features as F
 
 tracer = Tracer("validators")
-
-
-def relevance_floor(reranker: str) -> float:
-    # cross-encoder logits are centred on 0; the lexical fallback scores 0..1.5
-    return -1.0 if reranker.startswith("ms-marco") else 0.35
 
 
 class Context:
@@ -55,13 +51,15 @@ class Context:
             self._similar = asyncio.ensure_future(go())
         return await self._similar
 
-    async def search(self, query: str, kinds: list[CardKind], top_k: int = 8, niches: list[str] | None = None) -> list[EvidenceItem]:
+    async def search(self, query: str, kinds: list[CardKind], top_k: int = 8, niches: list[str] | None = None,
+                     floor: str = "relevance") -> list[EvidenceItem]:
         body = await self.kb.post("/search", json={
             "query": query[:900], "top_k": top_k,
             "filters": {"kinds": [k.value for k in kinds], "niches": niches or []},
         })
-        floor = relevance_floor(body.get("reranker", ""))
-        return [EvidenceItem(**i) for i in body["items"] if i["score"] >= floor and "instruction-like" not in i.get("flags", [])]
+        reranker = body.get("reranker", "")
+        cut = competitor_floor(reranker) if floor == "competitor" else relevance_floor(reranker)
+        return [EvidenceItem(**i) for i in body["items"] if i["score"] >= cut and "instruction-like" not in i.get("flags", [])]
 
     async def evidence(self, ids: list[str]) -> list[EvidenceItem]:
         ids = list(dict.fromkeys(i for i in ids if i))
@@ -106,14 +104,17 @@ class CompetitionScorer:
     dimensions = [Dimension.COMPETITION, Dimension.DIFFERENTIATION]
 
     async def run(self, c: Context) -> dict[str, Any]:
-        similar, ctx = await asyncio.gather(c.similar(), c.idea_context())
+        similar, ctx, searched = await asyncio.gather(
+            c.similar(), c.idea_context(),
+            c.search(c.idea.as_text(), [CardKind.PRODUCT, CardKind.REPO], top_k=12, floor="competitor"))
         niche = c.primary_niche(ctx)
-        comp = F.competition(similar, niche)
+        comp = F.competition(similar, niche, searched)
         diff = F.differentiation(c.idea, similar, ctx.get("gaps", []))
-        comp_ev = await c.evidence([s["evidence_id"] for s in similar[:6]])
+        comp_ev = searched[:6] + [e for e in await c.evidence([s["evidence_id"] for s in similar[:4]])
+                                  if e.card_id not in {x.card_id for x in searched}]
         gap_ids = [i for g in ctx.get("gaps", [])[:3] for i in g.get("evidence_ids", [])[:2]]
         diff_ev = await c.evidence(gap_ids + [s["evidence_id"] for s in similar[:2]])
-        comp["cite_ids"] = [s["evidence_id"] for s in similar[: max(2, min(4, comp["n_competitors"]))]]
+        comp["cite_ids"] = [e.evidence_id for e in comp_ev[: max(2, min(4, comp["n_competitors"]))]]
         diff["cite_ids"] = (gap_ids[:2] + [s["evidence_id"] for s in similar[:1]])
         comp_score, diff_score = await asyncio.gather(
             c.score(Dimension.COMPETITION, comp_ev, comp),
@@ -131,6 +132,8 @@ class FeasibilityScorer:
     async def run(self, c: Context) -> dict[str, Any]:
         comparable, ctx = await asyncio.gather(
             c.search(c.idea.as_text(), [CardKind.REPO, CardKind.PRODUCT], top_k=4), c.idea_context())
+        if not comparable:  # the nearest existing products still show the scope of a comparable build
+            comparable = await c.evidence([s["evidence_id"] for s in (await c.similar())[:3]])
         niche = c.primary_niche(ctx) or {}
         eff = F.effort(c.idea, c.profile)
         learn = F.learning(c.idea, c.profile, niche.get("status"))

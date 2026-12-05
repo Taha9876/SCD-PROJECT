@@ -196,9 +196,18 @@ def is_strong(item: dict[str, Any]) -> bool:
             or s.get("top_company", 0) >= t["top_company"] or s.get("team_size", 0) >= t["team_size"])
 
 
-def competition(similar: list[dict[str, Any]], niche: dict[str, Any] | None) -> dict[str, Any]:
+def competition(similar: list[dict[str, Any]], niche: dict[str, Any] | None,
+                searched: list[EvidenceItem] | None = None) -> dict[str, Any]:
+    """Close competitors: products very similar to the idea (cosine) or ranked highly
+    relevant by the cross-encoder; counted once per card."""
     threshold = cfg()["retrieval"]["competitor_similarity"]
     close = [s for s in similar if s["similarity"] >= threshold]
+    seen = {s["card_id"] for s in close}
+    for e in searched or []:
+        if e.card_id not in seen:
+            seen.add(e.card_id)
+            close.append({"card_id": e.card_id, "name": e.card_name, "source": e.source, "signals": e.signals,
+                          "similarity": 0.0, "evidence_id": e.evidence_id})
     strong = [s for s in close if is_strong(s)]
     return {
         "n_competitors": len(close),
@@ -207,7 +216,7 @@ def competition(similar: list[dict[str, Any]], niche: dict[str, Any] | None) -> 
         "saturation_percentile": float((niche or {}).get("saturation_percentile", 0.0)),
         "niche_status": (niche or {}).get("status", "unknown"),
         "competitor_names": [s["name"] for s in close[:5]],
-        "n_candidates": len(similar),
+        "n_candidates": len(similar) + len(searched or []),
     }
 
 
