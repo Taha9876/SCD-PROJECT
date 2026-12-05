@@ -47,9 +47,20 @@ def _niche_rows(session: Any) -> list[Niche]:
 
 
 def _series(session: Any, niche_id: str) -> list[dict[str, Any]]:
+    if "all" not in TOTALS:
+        TOTALS["all"] = _totals(session)
     rows = {s.month: s for s in session.scalars(select(NicheStat).where(NicheStat.niche_id == niche_id))}
     return [{"month": m, "launches": rows[m].launches if m in rows else 0,
              "mentions": rows[m].mentions if m in rows else 0} for m in last_months()]
+
+
+def _totals(session: Any) -> list[float]:
+    rows = dict(session.execute(select(NicheStat.month, func.sum(NicheStat.launches + NicheStat.mentions))
+                                .group_by(NicheStat.month)).all())
+    return [float(rows.get(m, 0) or 0) for m in last_months()]
+
+
+TOTALS: dict[str, list[float]] = {}
 
 
 def _niche_json(n: Niche, series: list[dict[str, Any]] | None = None, gaps: int | None = None) -> dict[str, Any]:
@@ -59,7 +70,7 @@ def _niche_json(n: Niche, series: list[dict[str, Any]] | None = None, gaps: int 
     }
     if series is not None:
         out["series"] = series
-        out["growth"] = trend([s["launches"] + s["mentions"] for s in series])[1]
+        out["growth"] = trend([s["launches"] + s["mentions"] for s in series], TOTALS.get("all"))[1]
     if gaps is not None:
         out["gaps"] = gaps
     return out
@@ -75,7 +86,9 @@ def _gap_json(g: Gap) -> dict[str, Any]:
 async def recompute_endpoint(k: int | None = None) -> dict[str, Any]:
     def _run() -> dict[str, Any]:
         with _session() as session:
-            return recompute(session, k).as_dict()
+            out = recompute(session, k).as_dict()
+            TOTALS["all"] = _totals(session)
+            return out
 
     return await asyncio.to_thread(_run)
 

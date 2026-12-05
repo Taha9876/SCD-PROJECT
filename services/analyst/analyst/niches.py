@@ -36,7 +36,8 @@ GENERIC = set(
     """platform software solution company startup help helps make easy simple fast best first world people way
     open source based powered using free online modern built need want get new tool tools app apps service services
     team teams use user users product products work working data system build building create lets let api your
-    like one more better time every across within without simply automatically today make makes""".split()
+    like one more better time every across within without simply automatically today make makes anyone else era
+    stay keep made wrote written looking scratch port solo play run runs hn show ask thing things good""".split()
 )
 GAP_MAX_SIM = 0.60
 GAP_GROUP_SIM = 0.72
@@ -83,8 +84,11 @@ def month_key(ts: datetime | None) -> str | None:
 
 
 def last_months(n: int = MONTHS, now: datetime | None = None) -> list[str]:
+    """The last ``n`` complete months (the current, partial month is left out)."""
     now = now or datetime.now(UTC)
-    y, m = now.year, now.month
+    y, m = now.year, now.month - 1
+    if m == 0:
+        y, m = y - 1, 12
     out = []
     for _ in range(n):
         out.append(f"{y:04d}-{m:02d}")
@@ -94,16 +98,24 @@ def last_months(n: int = MONTHS, now: datetime | None = None) -> list[str]:
     return list(reversed(out))
 
 
-def trend(series: list[float]) -> tuple[float, float]:
-    """(slope of log1p counts per month over the last 12 months, growth last 6 vs previous 6)."""
-    last12 = np.log1p(np.array(series[-12:], dtype=float))
-    if len(last12) < 2 or not last12.any():
+def trend(series: list[float], totals: list[float] | None = None) -> tuple[float, float]:
+    """(slope, growth) of the niche's share of all activity over the last 12 months.
+
+    Using the share instead of raw counts removes collection effects that hit
+    every niche alike (for example older GitHub repos having more stars).
+    slope: least-squares change in share per month, relative to the mean share.
+    growth: mean share of the last 6 months vs the 6 before, minus 1.
+    """
+    s = np.array(series[-12:], dtype=float)
+    t = np.array(totals[-12:], dtype=float) if totals else np.ones_like(s)
+    share = np.divide(s, t, out=np.zeros_like(s), where=t > 0)
+    if len(share) < 2 or not share.any():
         return 0.0, 0.0
-    xs = np.arange(len(last12))
-    slope = float(np.polyfit(xs, last12, 1)[0])
-    recent, before = sum(series[-6:]), sum(series[-12:-6])
-    growth = (recent - before) / max(before, 1.0)
-    return round(slope, 4), round(growth, 3)
+    mean = share.mean()
+    slope = float(np.polyfit(np.arange(len(share)), share, 1)[0] / mean) if mean else 0.0
+    recent, before = share[-6:].mean(), share[:-6].mean()
+    growth = (recent - before) / before if before > 0 else (1.0 if recent > 0 else 0.0)
+    return round(slope, 4), round(float(growth), 3)
 
 
 def name_niches(labels: np.ndarray, docs: list[str], tags: list[list[str]], k: int) -> tuple[list[str], list[list[str]]]:
@@ -188,12 +200,13 @@ def recompute(session: Session, k: int | None = None) -> RecomputeReport:
     launches_12 = {i: sum(launches[i][m] for m in months[-12:]) for i in range(k)}
     sat_cut = float(np.percentile(list(launches_12.values()), 75)) if launches_12 else 0.0
     statuses: Counter[str] = Counter()
+    totals = [sum(launches[i][m] + mentions[i][m] for i in range(k)) for m in months]
     for i in range(k):
         series = [launches[i][m] + mentions[i][m] for m in months]
-        slope, growth = trend(series)
-        if growth >= 0.25 and slope > 0:
+        slope, growth = trend(series, totals)
+        if growth >= 0.2 and slope > 0:
             status = "rising"
-        elif growth <= -0.3:
+        elif growth <= -0.25 and slope < 0:
             status = "declining"
         elif launches_12[i] >= sat_cut and launches_12[i] >= 12:
             status = "saturated"
