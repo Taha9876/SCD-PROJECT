@@ -1,0 +1,21 @@
+# Local cluster: images built into minikube's Docker (eval $(minikube docker-env)) and tagged by commit SHA.
+# scripts/deploy.sh replaces the tag; "dev" is only the default for a first manual apply.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../../base]
+images:
+- {name: ideagate/gateway, newTag: dev}
+- {name: ideagate/profile, newTag: dev}
+- {name: ideagate/orchestrator, newTag: dev}
+- {name: ideagate/scouts, newTag: dev}
+- {name: ideagate/tools, newTag: dev}
+- {name: ideagate/kb, newTag: dev}
+- {name: ideagate/analyst, newTag: dev}
+- {name: ideagate/ideation, newTag: dev}
+- {name: ideagate/validators, newTag: dev}
+- {name: ideagate/scorer, newTag: dev}
+- {name: ideagate/verdict, newTag: dev}
+- {name: ideagate/critic, newTag: dev}
+- {name: ideagate/agentops, newTag: dev}
+- {name: ideagate/ingestion, newTag: dev}
+- {name: ideagate/ui, newTag: dev}

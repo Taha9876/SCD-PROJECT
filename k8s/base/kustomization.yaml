@@ -1,0 +1,42 @@
+# IdeaGate on Kubernetes. Config, rubrics and prompts are generated from the
+# repository's versioned files, so kustomize needs to read outside this folder:
+#   kubectl kustomize --load-restrictor=LoadRestrictionsNone k8s/overlays/minikube | kubectl apply -f -
+# (scripts/deploy.sh does exactly this and sets the image tags.)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: idea-validator
+labels:
+- pairs: {app.kubernetes.io/part-of: ideagate}
+  includeSelectors: false
+resources:
+- namespace.yaml
+- platform.yaml
+- edge.yaml
+- networkpolicy.yaml
+- jobs.yaml
+- apps/gateway.yaml
+- apps/profile.yaml
+- apps/orchestrator.yaml
+- apps/scouts.yaml
+- apps/tools.yaml
+- apps/kb.yaml
+- apps/analyst.yaml
+- apps/ideation.yaml
+- apps/validators.yaml
+- apps/scorer.yaml
+- apps/verdict.yaml
+- apps/critic.yaml
+- apps/agentops.yaml
+configMapGenerator:
+# A content hash is appended to each name, so a changed rule rolls the pods that mount it.
+- name: verdict-config
+  files: [../../config/verdict.yaml]
+- name: ideagate-config
+  files: [../../config/verdict.yaml, ../../config/budgets.yaml, ../../config/sources.yaml,
+          ../../config/features.yaml, ../../config/clarify.yaml]
+- name: ideagate-rubrics
+  files: [../../rubrics/demand_pain.yaml, ../../rubrics/competition.yaml, ../../rubrics/differentiation.yaml,
+          ../../rubrics/feasibility.yaml, ../../rubrics/risk.yaml, ../../rubrics/learning.yaml]
+- name: ideagate-prompts
+  files: [../../prompts/scorer.md, ../../prompts/ideator.md, ../../prompts/gap_analyst.md,
+          ../../prompts/skeptic.md, ../../prompts/whatif.md]
