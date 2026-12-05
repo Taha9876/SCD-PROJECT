@@ -3,8 +3,11 @@
 version: f1
 
 retrieval:
-  relevance_min: 0.0          # cross-encoder logit below which evidence is ignored (lexical reranker: 0.3)
-  competitor_similarity: 0.55 # cosine to count a product as a close competitor
+  # Rerank scores below these floors are not evidence. Measured on real queries:
+  # unrelated cards score about -7 to -10 with the cross-encoder, related ones -6 or higher.
+  relevance_floor: {cross_encoder: -6.0, lexical: 0.35}
+  competitor_floor: {cross_encoder: -5.0, lexical: 0.5}   # a product this relevant counts as a competitor
+  competitor_similarity: 0.55 # or: cosine to the idea at least this high
   strong_signals: {stars: 1000, points: 200, top_company: 1, team_size: 25}
 
 effort:
