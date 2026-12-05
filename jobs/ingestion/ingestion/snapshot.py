@@ -33,7 +33,8 @@ def export_raw(factory: sessionmaker[Session], path: Path, statuses: tuple[str, 
 
 def import_raw(factory: sessionmaker[Session], path: Path) -> dict[str, int]:
     counts = {"inserted": 0, "updated": 0, "unchanged": 0}
-    with factory() as session, gzip.open(path, "rt", encoding="utf-8") as fh:
+    opener = gzip.open if path.suffix == ".gz" else open
+    with factory() as session, opener(path, "rt", encoding="utf-8") as fh:
         for i, line in enumerate(fh):
             row = json.loads(line)
             counts[upsert_raw(session, row)] += 1
