@@ -93,27 +93,35 @@ class Harness:
     def __init__(self, base_url: str, timeout: float = 240) -> None:
         self.base = base_url.rstrip("/")
         self.timeout = timeout
+        self.client = httpx.Client(base_url=self.base, timeout=60)
+        # One account for the whole run; its profile is replaced before each idea
+        # (a new profile version each time, so no cached verdict is reused).
+        email = f"eval-{uuid.uuid4().hex[:8]}@example.com"
+        reg = self._send("POST", "/auth/register", json={"email": email, "password": "evaluation-password"})
+        self.client.headers["Authorization"] = f"Bearer {reg.json()['access_token']}"
 
-    def _client(self) -> httpx.Client:
-        return httpx.Client(base_url=self.base, timeout=60)
+    def _send(self, method: str, path: str, **kw: Any) -> httpx.Response:
+        for _ in range(8):
+            resp = self.client.request(method, path, **kw)
+            if resp.status_code != 429:  # the gateway's rate limit applies to the harness too
+                return resp
+            time.sleep(float(resp.headers.get("retry-after", 10)))
+        return resp
 
     def run_item(self, item: Item) -> Outcome:
         started = time.perf_counter()
-        c = self._client()
-        email = f"eval-{item.id}-{uuid.uuid4().hex[:6]}@example.com"
-        tok = c.post("/auth/register", json={"email": email, "password": "evaluation-password"}).json()["access_token"]
-        c.headers["Authorization"] = f"Bearer {tok}"
-        prof = c.get("/profile").json()
-        prof.update(item.profile)
-        c.put("/profile", json=prof).raise_for_status()
-        resp = c.post("/validate", json={"idea": item.idea, "ask_questions": False, "deep_search": False})
+        c = self.client
+        prof = self._send("GET", "/profile").json()
+        prof.update({"skills": [], "interests": [], "learning_goals": [], **item.profile})
+        self._send("PUT", "/profile", json=prof).raise_for_status()
+        resp = self._send("POST", "/validate", json={"idea": item.idea, "ask_questions": False, "deep_search": False})
         if resp.status_code >= 400:
             return Outcome(item, None, error=f"submit {resp.status_code}: {resp.text[:200]}")
         run_id = resp.json()["run_id"]
         deadline = time.time() + self.timeout
         run: dict[str, Any] = {}
         while time.time() < deadline:
-            run = c.get(f"/runs/{run_id}").json()
+            run = self._send("GET", f"/runs/{run_id}").json()
             if run["status"] in {"done", "failed"} and run["state"] == "finished":
                 break
             time.sleep(0.5)
