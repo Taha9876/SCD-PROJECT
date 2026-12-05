@@ -9,15 +9,27 @@ from typing import Any
 
 from ideagate_common.text import canonical_url, is_specific_url, normalize, truncate
 
+# A problem post must ask for a tool or describe a workflow problem, not a
+# career question or a discussion prompt (checked on the title).
+TOOLS = r"(tool|app|apps|service|software|library|platform|solution|extension|plugin|product|saas|site|website|way)s?"
 PAIN = re.compile(
-    r"\b(is there (a|an|any)|alternative|how do (you|i|people)|tool (for|to)|app (for|to)|software (for|to)|"
-    r"recommend|best way|struggl|frustrat|wish (there|i)|why (is|are|does|do|can't|cannot)|anyone (else|use|know)|"
-    r"looking for|pain|annoy|hate|can't find|cannot find|need (a|an|help)|what do you use|how are you)\b",
+    rf"\b(is there (a|an|any)( good| simple| free| open[- ]source| self[- ]hosted)? {TOOLS}|"
+    rf"(an? |any )?alternatives? (to|for)|"
+    r"how do (you|i|people|teams|companies) (track|manage|organi[sz]e|handle|automate|keep track|monitor|deal with|"
+    r"find|share|sync|back ?up|store|plan|schedule|budget|test|deploy|search|collaborate|document|measure|learn|"
+    r"chase|collect|get paid|avoid|prevent|remember|stay on top of|keep up with|choose|compare)|"
+    rf"what {TOOLS} do (you|people) use|what do you use (to|for)|"
+    rf"looking for (a|an|any)( good)? {TOOLS}|"
+    rf"any (good )?{TOOLS} (for|to|that)|"
+    r"wish there (was|were)|why is there no|tired of|frustrat\w*|struggl\w* (with|to)|pain (point|in the)|"
+    rf"recommend(ations?)? (for )?(a|an)? ?{TOOLS})",
     re.I,
 )
 NOT_PAIN = re.compile(
     r"\b(who is hiring|who wants to be hired|freelancer\? seeking|seeking freelancer|what are you working on|"
-    r"hiring|resume|salary|visa|layoff|interview|job offer)\b",
+    r"hiring|resume|salary|visa|layoffs?|interview|job offer|unemploy\w*|career|best thing you read|"
+    r"what are you reading|books?|burn ?out|mental health|give back|tell hn|my job|get a job|job search|"
+    r"should i (quit|learn|move|take)|advice on (my|life))\b",
     re.I,
 )
 NOT_PRODUCT_REPO = re.compile(r"^(awesome[-_]|.*[-_]list$|.*interview|.*roadmap|.*tutorial|.*course|.*book)", re.I)
@@ -132,7 +144,7 @@ def from_hn(payload: dict[str, Any], url: str) -> CardDraft:
     comments = float(payload.get("num_comments") or 0)
     published = _ts(payload.get("created_at_i"))
     if "ask_hn" in tags:
-        if NOT_PAIN.search(title) or not PAIN.search(f"{title} {text[:400]}"):
+        if NOT_PAIN.search(title) or not PAIN.search(title):
             raise Dropped("Ask HN post is not a problem statement")
         clean = re.sub(r"^ask hn\s*[:\-–]\s*", "", normalize(title), flags=re.I)
         return CardDraft(

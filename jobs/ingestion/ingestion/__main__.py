@@ -33,6 +33,8 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--source")
     run.add_argument("--limit", type=int)
     run.add_argument("--reembed", action="store_true")
+    run.add_argument("--reprocess", action="store_true",
+                     help="re-apply the normalisation rules to already processed or dropped items")
     sub.add_parser("chunks", help="chunk and embed every card that is missing or changed (resumable)")
     imp = sub.add_parser("snapshot-import")
     imp.add_argument("path", type=Path)
@@ -48,6 +50,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "init-db":
         print("ok")
     elif args.cmd == "run":
+        if args.reprocess:
+            from sqlalchemy import update
+
+            from ideagate_common.kbdb import RawItem
+
+            with factory() as session:
+                q = update(RawItem).values(status="pending")
+                if args.source:
+                    q = q.where(RawItem.source == args.source)
+                session.execute(q)
+                session.commit()
         report = ingest(factory, source=args.source, limit=args.limit, reembed_all=args.reembed)
         print(json.dumps(report.as_dict(), indent=1, default=str))
     elif args.cmd == "chunks":

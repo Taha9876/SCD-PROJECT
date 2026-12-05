@@ -52,6 +52,7 @@ class IngestReport:
     merged: int = 0
     unchanged: int = 0
     dropped: int = 0
+    removed: int = 0
     chunks_embedded: int = 0
     seconds: float = 0.0
     drop_reasons: dict[str, int] = field(default_factory=dict)
@@ -152,6 +153,7 @@ def ingest(
                 raw.status = "dropped"
                 reasons[str(exc)] += 1
                 report.dropped += 1
+                report.removed += _retract(session, raw.id)
                 continue
 
             existing_id = _find_existing(session, draft, pending_alias)
@@ -217,7 +219,7 @@ def ingest(
         session.commit()
 
         report.chunks_embedded = build_chunks(session, None if reembed_all else touched, reembed_all=reembed_all)
-        if report.added or report.updated or report.merged or report.chunks_embedded:
+        if report.added or report.updated or report.merged or report.chunks_embedded or report.removed:
             report.index_version = f"{datetime.now(UTC):%Y%m%d%H%M%S}-{count(session, Card)}"
             set_meta(session, "index_version", report.index_version)
             set_meta(session, "embedder", get_embedder().name)
@@ -234,6 +236,24 @@ def ingest(
         session.commit()
     log.info("ingest %s", report.as_dict())
     return report
+
+
+def _retract(session: Session, raw_id: str) -> int:
+    """A raw item that no longer passes the rules takes its card source (and an orphaned card) with it."""
+    rows = session.scalars(select(CardSource).where(CardSource.raw_id == raw_id)).all()
+    removed = 0
+    for row in rows:
+        card_id = row.card_id
+        session.delete(row)
+        session.flush()
+        left = session.execute(select(CardSource.id).where(CardSource.card_id == card_id)).first()
+        if left is None and (card := session.get(Card, card_id)) is not None:
+            for model in (Chunk, CardAlias):
+                for dep in session.scalars(select(model).where(model.card_id == card_id)):
+                    session.delete(dep)
+            session.delete(card)
+            removed += 1
+    return removed
 
 
 def _aware(value: datetime) -> datetime:
