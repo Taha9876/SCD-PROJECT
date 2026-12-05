@@ -1,0 +1,85 @@
+# M1 web UI (nginx serving the React build and proxying /api to the gateway),
+# the gateway autoscaler and the single entry point.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ui
+  labels: {app: ui, ideagate/module: m1, ideagate/tier: ui}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: ui}}
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  template:
+    metadata:
+      labels: {app: ui, ideagate/module: m1, ideagate/tier: ui, ideagate/egress: internal}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: ui
+        image: ideagate/ui
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: BACKEND_ORIGIN, value: "http://gateway:8000"}   # API address set at runtime, not at build time
+        - {name: API_BASE_URL, value: "/api"}
+        ports: [{name: http, containerPort: 8080}]
+        resources:
+          requests: {cpu: 10m, memory: 24Mi}
+          limits: {cpu: 200m, memory: 64Mi}
+        livenessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 10}
+        readinessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 5}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        volumeMounts:
+        - {name: tmp, mountPath: /tmp}
+        - {name: cache, mountPath: /var/cache/nginx}
+        - {name: confd, mountPath: /etc/nginx/conf.d}
+      volumes:
+      - {name: tmp, emptyDir: {}}
+      - {name: cache, emptyDir: {}}
+      - {name: confd, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ui
+  labels: {app: ui}
+spec:
+  selector: {app: ui}
+  ports: [{name: http, port: 80, targetPort: http}]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: gateway
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: gateway}
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 70}}
+  behavior:
+    scaleDown: {stabilizationWindowSeconds: 120}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gateway
+spec:
+  minAvailable: 1
+  selector: {matchLabels: {app: gateway}}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ideagate
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"   # live progress stream (SSE)
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: ideagate.local
+    http:
+      paths:
+      - {path: /, pathType: Prefix, backend: {service: {name: ui, port: {number: 80}}}}
