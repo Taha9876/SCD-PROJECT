@@ -1,0 +1,99 @@
+# Default deny, then open only what each tier needs (guide 9.3).
+# Only pods labelled ideagate/egress=internet (M5, the tool layer) may leave the cluster.
+# Test: scripts/netpol_test.sh  (needs a CNI that enforces policies, e.g. minikube --cni=calico)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+  - to:
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      podSelector: {matchLabels: {k8s-app: kube-dns}}
+    ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+---
+# Backend modules talk to each other and to the data stores.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-internal
+spec:
+  podSelector:
+    matchExpressions: [{key: ideagate/tier, operator: In, values: [backend, edge, job]}]
+  policyTypes: [Ingress, Egress]
+  ingress:
+  - from:
+    - podSelector:
+        matchExpressions: [{key: ideagate/tier, operator: In, values: [backend, edge, job]}]
+  egress:
+  - to:
+    - podSelector:
+        matchExpressions: [{key: ideagate/tier, operator: In, values: [backend, edge, data]}]
+---
+# The gateway also accepts traffic from the UI pods and the ingress controller.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gateway-from-ui
+spec:
+  podSelector: {matchLabels: {app: gateway}}
+  policyTypes: [Ingress]
+  ingress:
+  - from:
+    - podSelector: {matchLabels: {app: ui}}
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: ingress-nginx}}
+    ports: [{port: 8000}]
+---
+# The UI reaches the gateway only, and is reached from the ingress controller.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ui
+spec:
+  podSelector: {matchLabels: {app: ui}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+  - from:
+    - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: ingress-nginx}}
+    ports: [{port: 8080}]
+  egress:
+  - to: [{podSelector: {matchLabels: {app: gateway}}}]
+    ports: [{port: 8000}]
+---
+# Data stores accept backend and job pods only, and never call out.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: data-stores
+spec:
+  podSelector: {matchLabels: {ideagate/tier: data}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+  - from:
+    - podSelector:
+        matchExpressions: [{key: ideagate/tier, operator: In, values: [backend, edge, job]}]
+---
+# M5 only: internet egress on HTTPS (and HTTP for robots.txt redirects).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: tools-internet-egress
+spec:
+  podSelector: {matchLabels: {ideagate/egress: internet}}
+  policyTypes: [Egress]
+  egress:
+  - to:
+    - ipBlock:
+        cidr: 0.0.0.0/0
+        except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16]
+    ports: [{protocol: TCP, port: 443}, {protocol: TCP, port: 80}]
