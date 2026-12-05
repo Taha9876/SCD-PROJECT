@@ -46,7 +46,9 @@ class Credentials(BaseModel):
 @router.post("/users/register", status_code=201)
 def register(body: Credentials, s: Session = Depends(get_session)) -> dict[str, str]:
     try:
-        return {"user_id": AuthService(s).register(body.email, body.password)}
+        user_id = AuthService(s).register(body.email, body.password)
+        s.commit()  # visible before the response leaves, not after
+        return {"user_id": user_id}
     except Conflict as exc:
         raise _http(exc) from exc
 
@@ -70,7 +72,9 @@ def get_profile(user_id: str, s: Session = Depends(get_session)) -> StudentProfi
 @router.put("/profiles/{user_id}", response_model=StudentProfile)
 def put_profile(user_id: str, body: StudentProfile, s: Session = Depends(get_session)) -> StudentProfile:
     try:
-        return ProfileService(s).update(user_id, body)
+        updated = ProfileService(s).update(user_id, body)
+        s.commit()
+        return updated
     except NotFound as exc:
         raise _http(exc) from exc
 
@@ -83,7 +87,9 @@ class NewIdea(BaseModel):
 
 @router.post("/ideas", status_code=201)
 def create_idea(body: NewIdea, s: Session = Depends(get_session)) -> dict[str, Any]:
-    return IdeaService(s).create(body.user_id, body.idea, body.note)
+    out = IdeaService(s).create(body.user_id, body.idea, body.note)
+    s.commit()
+    return out
 
 
 @router.get("/ideas")
@@ -107,7 +113,9 @@ class NewVersion(BaseModel):
 @router.post("/ideas/{idea_id}/versions", status_code=201)
 def add_version(idea_id: str, body: NewVersion, s: Session = Depends(get_session)) -> dict[str, Any]:
     try:
-        return IdeaService(s).add_version(idea_id, body.idea, body.note)
+        out = IdeaService(s).add_version(idea_id, body.idea, body.note)
+        s.commit()
+        return out
     except NotFound as exc:
         raise _http(exc) from exc
 
@@ -128,6 +136,7 @@ class Turn(BaseModel):
 @router.post("/conversations/{idea_id}/turns", status_code=201)
 def add_turn(idea_id: str, body: Turn, s: Session = Depends(get_session)) -> dict[str, str]:
     IdeaService(s).add_turn(idea_id, body.role, body.text)
+    s.commit()
     return {"status": "ok"}
 
 
@@ -142,7 +151,9 @@ class StoreVerdict(BaseModel):
 @router.post("/verdicts", status_code=201)
 def store_verdict(body: StoreVerdict, s: Session = Depends(get_session)) -> dict[str, int]:
     try:
-        return {"verdict_id": VerdictService(s).store(body.idea_id, body.version, body.verdict, body.stage, body.card)}
+        verdict_id = VerdictService(s).store(body.idea_id, body.version, body.verdict, body.stage, body.card)
+        s.commit()
+        return {"verdict_id": verdict_id}
     except NotFound as exc:
         raise _http(exc) from exc
 
@@ -165,6 +176,7 @@ class RunUpsert(BaseModel):
 @router.put("/runs/{run_id}")
 def upsert_run(run_id: str, body: RunUpsert, s: Session = Depends(get_session)) -> dict[str, str]:
     RunRepo(s).upsert(run_id, **{k: v for k, v in body.model_dump().items() if v is not None})
+    s.commit()
     return {"run_id": run_id}
 
 
@@ -183,6 +195,7 @@ class ApprovalBody(BaseModel):
 @router.post("/runs/{run_id}/approvals", status_code=201)
 def approval(run_id: str, body: ApprovalBody, s: Session = Depends(get_session)) -> dict[str, str]:
     RunService(s).approval(run_id, body.action, body.decision, body.estimate_usd)
+    s.commit()
     return {"status": "recorded"}
 
 
@@ -196,6 +209,7 @@ class TraceIndexBody(BaseModel):
 @router.put("/traces-index/{run_id}")
 def trace_index(run_id: str, body: TraceIndexBody, s: Session = Depends(get_session)) -> dict[str, str]:
     RunRepo(s).upsert_trace_index(run_id, **body.model_dump())
+    s.commit()
     return {"status": "ok"}
 
 
