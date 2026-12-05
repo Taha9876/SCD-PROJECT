@@ -1,0 +1,135 @@
+# Local development only. The deployment target is Kubernetes (k8s/).
+#   cp .env.example .env && docker compose up -d --build
+#   docker compose --profile jobs run --rm kb-bootstrap     # load the card snapshot once
+#   open http://localhost:8080
+name: ideagate
+
+x-env: &env
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  REDIS_URL: redis://redis:6379/0
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/app
+  KB_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/kb
+  GATEWAY_URL: http://gateway:8000
+  PROFILE_URL: http://profile:8000
+  ORCHESTRATOR_URL: http://orchestrator:8000
+  SCOUTS_URL: http://scouts:8000
+  TOOLS_URL: http://tools:8000
+  KB_URL: http://kb:8000
+  ANALYST_URL: http://analyst:8000
+  IDEATION_URL: http://ideation:8000
+  VALIDATORS_URL: http://validators:8000
+  SCORER_URL: http://scorer:8000
+  VERDICT_URL: http://verdict:8000
+  CRITIC_URL: http://critic:8000
+  AGENTOPS_URL: http://agentops:8000
+  TRACE_DIR: /data/traces
+  EVAL_RESULTS_DIR: /data/eval-results
+  FETCH_CACHE_DIR: /tmp/fetch-cache
+  JWT_SECRET: ${JWT_SECRET}
+  LLM_PROVIDER: ${LLM_PROVIDER:-offline}
+
+x-python: &python
+  restart: unless-stopped
+  environment: *env
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+  networks: [internal]
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: app
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/10-kb.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d app"]
+      interval: 5s
+      retries: 20
+    networks: [internal]
+
+  redis:
+    image: redis:7.4.1-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 20}
+    networks: [internal]
+
+  migrate:
+    <<: *python
+    build: {context: ., dockerfile: services/profile/Dockerfile}
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+  gateway:
+    <<: *python
+    build: {context: ., dockerfile: services/gateway/Dockerfile}
+    ports: ["8000:8000"]
+    networks: [internal, edge]
+  profile:
+    <<: *python
+    build: {context: ., dockerfile: services/profile/Dockerfile}
+  orchestrator: {<<: *python, build: {context: ., dockerfile: services/orchestrator/Dockerfile}}
+  scouts: {<<: *python, build: {context: ., dockerfile: services/scouts/Dockerfile}}
+  tools:
+    <<: *python
+    build: {context: ., dockerfile: services/tools/Dockerfile}
+    environment:
+      <<: *env
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    networks: [internal, egress]   # the only module with a route to the internet
+  kb: {<<: *python, build: {context: ., dockerfile: services/kb/Dockerfile}}
+  analyst: {<<: *python, build: {context: ., dockerfile: services/analyst/Dockerfile}}
+  ideation: {<<: *python, build: {context: ., dockerfile: services/ideation/Dockerfile}}
+  validators: {<<: *python, build: {context: ., dockerfile: services/validators/Dockerfile}}
+  scorer:
+    <<: *python
+    build: {context: ., dockerfile: services/scorer/Dockerfile}
+    environment:
+      <<: *env
+      FT_MODEL_URL: ${FT_MODEL_URL:-}
+  verdict: {<<: *python, build: {context: ., dockerfile: services/verdict/Dockerfile}}
+  critic: {<<: *python, build: {context: ., dockerfile: services/critic/Dockerfile}}
+  agentops:
+    <<: *python
+    build: {context: ., dockerfile: services/agentops/Dockerfile}
+    volumes: [opsdata:/data]
+
+  kb-bootstrap:
+    <<: *python
+    build: {context: ., dockerfile: jobs/ingestion/Dockerfile}
+    entrypoint: ["sh", "-c"]
+    command: ["python -m ingestion snapshot-import data/snapshot/raw_items.jsonl.gz && python -m ingestion run && python -m ingestion freshness --notify"]
+    restart: "no"
+    profiles: [jobs]
+
+  evaluation:
+    <<: *python
+    build: {context: ., dockerfile: jobs/evaluation/Dockerfile}
+    command: ["run", "--base-url", "http://gateway:8000"]
+    restart: "no"
+    profiles: [jobs]
+
+  ui:
+    build: {context: services/ui}
+    environment: {BACKEND_ORIGIN: "http://gateway:8000"}
+    ports: ["8080:8080"]
+    depends_on: [gateway]
+    networks: [edge]
+
+networks:
+  internal: {internal: true}   # no route out of the host
+  egress: {}
+  edge: {}
+
+volumes:
+  pgdata: {}
+  redisdata: {}
+  opsdata: {}
