@@ -1,0 +1,138 @@
+# Namespace-wide settings, data stores and storage.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ideagate-env
+data:
+  LOG_LEVEL: INFO
+  TRACE_STDOUT: "true"
+  TRACE_DIR: /data/traces
+  EVAL_RESULTS_DIR: /data/eval-results
+  FETCH_CACHE_DIR: /tmp/fetch-cache
+  REDIS_URL: redis://redis:6379/0
+  LLM_PROVIDER: offline            # set to openai or anthropic (keys in the Secret) to use a hosted model
+  FT_MODEL_URL: ""                 # http://model-server:8080/v1 when the fine-tuned scorer is deployed
+  GATEWAY_URL: http://gateway:8000
+  PROFILE_URL: http://profile:8000
+  ORCHESTRATOR_URL: http://orchestrator:8000
+  SCOUTS_URL: http://scouts:8000
+  TOOLS_URL: http://tools:8000
+  KB_URL: http://kb:8000
+  ANALYST_URL: http://analyst:8000
+  IDEATION_URL: http://ideation:8000
+  VALIDATORS_URL: http://validators:8000
+  SCORER_URL: http://scorer:8000
+  VERDICT_URL: http://verdict:8000
+  CRITIC_URL: http://critic:8000
+  AGENTOPS_URL: http://agentops:8000
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+data:
+  10-kb.sql: |
+    CREATE DATABASE kb;
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  labels: {app: postgres}
+spec:
+  clusterIP: None
+  selector: {app: postgres}
+  ports: [{name: pg, port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  labels: {app: postgres, ideagate/tier: data}
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata:
+      labels: {app: postgres, ideagate/tier: data, ideagate/egress: internal}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 70, runAsGroup: 70, fsGroup: 70, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: postgres
+        image: postgres:16.6-alpine
+        ports: [{name: pg, containerPort: 5432}]
+        env:
+        - {name: POSTGRES_DB, value: app}
+        - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+        - name: POSTGRES_USER
+          valueFrom: {secretKeyRef: {name: ideagate-secrets, key: postgres-user}}
+        - name: POSTGRES_PASSWORD
+          valueFrom: {secretKeyRef: {name: ideagate-secrets, key: postgres-password}}
+        resources:
+          requests: {cpu: 100m, memory: 256Mi}
+          limits: {cpu: "1", memory: 768Mi}
+        readinessProbe: {exec: {command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d app"]}, periodSeconds: 5}
+        livenessProbe: {exec: {command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d app"]}, periodSeconds: 15}
+        securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+        volumeMounts:
+        - {name: data, mountPath: /var/lib/postgresql/data}
+        - {name: init, mountPath: /docker-entrypoint-initdb.d, readOnly: true}
+        - {name: run, mountPath: /var/run/postgresql}
+      volumes:
+      - {name: init, configMap: {name: postgres-init}}
+      - {name: run, emptyDir: {}}
+  volumeClaimTemplates:
+  - metadata: {name: data}
+    spec:
+      accessModes: [ReadWriteOnce]
+      resources: {requests: {storage: 2Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  labels: {app: redis}
+spec:
+  selector: {app: redis}
+  ports: [{name: redis, port: 6379}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redis
+  labels: {app: redis, ideagate/tier: data}
+spec:
+  serviceName: redis
+  replicas: 1
+  selector: {matchLabels: {app: redis}}
+  template:
+    metadata:
+      labels: {app: redis, ideagate/tier: data, ideagate/egress: internal}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 999, runAsGroup: 999, fsGroup: 999, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: redis
+        image: redis:7.4.1-alpine
+        args: ["--appendonly", "yes", "--maxmemory", "200mb", "--maxmemory-policy", "allkeys-lru"]
+        ports: [{name: redis, containerPort: 6379}]
+        resources:
+          requests: {cpu: 20m, memory: 64Mi}
+          limits: {cpu: 500m, memory: 256Mi}
+        readinessProbe: {exec: {command: ["redis-cli", "ping"]}, periodSeconds: 5}
+        livenessProbe: {exec: {command: ["redis-cli", "ping"]}, periodSeconds: 15}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        volumeMounts: [{name: data, mountPath: /data}]
+  volumeClaimTemplates:
+  - metadata: {name: data}
+    spec:
+      accessModes: [ReadWriteOnce]
+      resources: {requests: {storage: 512Mi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agentops-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
