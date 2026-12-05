@@ -21,6 +21,7 @@ from .metrics import REGISTRY
 log = logging.getLogger("ideagate.http")
 
 _APPS: dict[str, Any] = {}
+_POOL: dict[tuple[str, str, int], httpx.AsyncClient] = {}
 _RETRYABLE = {502, 503, 504}
 
 CALLS = REGISTRY.counter("ideagate_service_calls_total", "Calls to other modules")
@@ -29,10 +30,13 @@ CALL_RETRIES = REGISTRY.counter("ideagate_service_call_retries_total", "Retried 
 
 def register_app(name: str, app: Any) -> None:
     _APPS[name] = app
+    for key in [k for k in _POOL if k[0] == name]:
+        _POOL.pop(key, None)
 
 
 def unregister_all() -> None:
     _APPS.clear()
+    _POOL.clear()
 
 
 def is_registered(name: str) -> bool:
@@ -67,7 +71,8 @@ class ServiceClient:
         self._base_url = base_url
         self.last_retries = 0
 
-    def _make(self, timeout: float) -> httpx.AsyncClient:
+    def _make(self, timeout: float | None) -> httpx.AsyncClient:
+        """A fresh client (used for streaming, where the connection belongs to one response)."""
         app = _APPS.get(self.name)
         if app is not None:
             return httpx.AsyncClient(
@@ -75,6 +80,19 @@ class ServiceClient:
             )
         base = self._base_url or settings.service_url(self.name)
         return httpx.AsyncClient(base_url=base, timeout=timeout)
+
+    def _pooled(self) -> httpx.AsyncClient:
+        """One long-lived client per service and event loop: keeps connections open and
+        avoids building a TLS context per call (about a second each on Windows)."""
+        loop = asyncio.get_running_loop()
+        key = (self.name, self._base_url or "", id(loop))
+        client = _POOL.get(key)
+        if client is None or client.is_closed:
+            client = self._make(timeout=None)
+            _POOL[key] = client
+            if len(_POOL) > 256:
+                _POOL.pop(next(iter(_POOL)))
+        return client
 
     async def request(
         self,
@@ -97,8 +115,8 @@ class ServiceClient:
                 CALL_RETRIES.inc(service=self.name)
                 await asyncio.sleep(min(0.2 * 2 ** (attempt - 1), 2.0))
             try:
-                async with self._make(timeout or self.timeout) as client:
-                    resp = await client.request(method, path, json=json, params=params, headers=hdrs)
+                resp = await self._pooled().request(method, path, json=json, params=params, headers=hdrs,
+                                                    timeout=timeout or self.timeout)
             except (httpx.TransportError, httpx.TimeoutException) as exc:
                 last_error = exc
                 CALLS.inc(service=self.name, outcome="transport_error")
