@@ -1,0 +1,48 @@
+# M2 profile: one container per module.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: profile
+  labels: {app: profile, ideagate/module: m2, ideagate/tier: backend}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector: {matchLabels: {app: profile}}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: profile, ideagate/module: m2, ideagate/tier: backend, ideagate/egress: internal}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: profile
+        image: ideagate/profile
+        imagePullPolicy: IfNotPresent
+        ports: [{name: http, containerPort: 8000}]
+        envFrom: [{configMapRef: {name: ideagate-env}}]
+        env:
+        - name: DATABASE_URL
+          valueFrom: {secretKeyRef: {name: ideagate-secrets, key: app-database-url}}
+        resources:
+          requests: {cpu: 50m, memory: 128Mi}
+          limits: {cpu: 500m, memory: 256Mi}
+        startupProbe: {httpGet: {path: /health, port: http}, periodSeconds: 2, failureThreshold: 30}
+        livenessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 10, timeoutSeconds: 3}
+        readinessProbe: {httpGet: {path: /ready, port: http}, periodSeconds: 5, timeoutSeconds: 3}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        volumeMounts:
+        - {name: tmp, mountPath: /tmp}
+      volumes:
+      - {name: tmp, emptyDir: {sizeLimit: 256Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: profile
+  labels: {app: profile}
+spec:
+  selector: {app: profile}
+  ports: [{name: http, port: 8000, targetPort: http}]

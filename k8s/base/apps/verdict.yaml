@@ -1,0 +1,55 @@
+# M11 verdict: one container per module.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: verdict
+  labels: {app: verdict, ideagate/module: m11, ideagate/tier: backend}
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  selector: {matchLabels: {app: verdict}}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: verdict, ideagate/module: m11, ideagate/tier: backend, ideagate/egress: internal}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: verdict
+        image: ideagate/verdict
+        imagePullPolicy: IfNotPresent
+        ports: [{name: http, containerPort: 8000}]
+        envFrom: [{configMapRef: {name: ideagate-env}}]
+        env:
+        - {name: CONFIG_DIR, value: /etc/ideagate/verdict}   # rules come from the verdict-config ConfigMap
+        resources:
+          requests: {cpu: 20m, memory: 96Mi}
+          limits: {cpu: 500m, memory: 192Mi}
+        startupProbe: {httpGet: {path: /health, port: http}, periodSeconds: 2, failureThreshold: 30}
+        livenessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 10, timeoutSeconds: 3}
+        readinessProbe: {httpGet: {path: /ready, port: http}, periodSeconds: 5, timeoutSeconds: 3}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        volumeMounts:
+        - {name: tmp, mountPath: /tmp}
+        - {name: config, mountPath: /etc/ideagate/config, readOnly: true}
+        - {name: rubrics, mountPath: /etc/ideagate/rubrics, readOnly: true}
+        - {name: prompts, mountPath: /etc/ideagate/prompts, readOnly: true}
+        - {name: verdict-rules, mountPath: /etc/ideagate/verdict, readOnly: true}
+      volumes:
+      - {name: tmp, emptyDir: {sizeLimit: 256Mi}}
+      - {name: config, configMap: {name: ideagate-config}}
+      - {name: rubrics, configMap: {name: ideagate-rubrics}}
+      - {name: prompts, configMap: {name: ideagate-prompts}}
+      - {name: verdict-rules, configMap: {name: verdict-config}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: verdict
+  labels: {app: verdict}
+spec:
+  selector: {app: verdict}
+  ports: [{name: http, port: 8000, targetPort: http}]

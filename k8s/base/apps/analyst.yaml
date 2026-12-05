@@ -1,0 +1,48 @@
+# M7 analyst: one container per module.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analyst
+  labels: {app: analyst, ideagate/module: m7, ideagate/tier: backend}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector: {matchLabels: {app: analyst}}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: analyst, ideagate/module: m7, ideagate/tier: backend, ideagate/egress: internal}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: analyst
+        image: ideagate/analyst
+        imagePullPolicy: IfNotPresent
+        ports: [{name: http, containerPort: 8000}]
+        envFrom: [{configMapRef: {name: ideagate-env}}]
+        env:
+        - name: KB_DATABASE_URL
+          valueFrom: {secretKeyRef: {name: ideagate-secrets, key: kb-database-url}}
+        resources:
+          requests: {cpu: 100m, memory: 256Mi}
+          limits: {cpu: 1000m, memory: 768Mi}
+        startupProbe: {httpGet: {path: /health, port: http}, periodSeconds: 2, failureThreshold: 30}
+        livenessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 10, timeoutSeconds: 3}
+        readinessProbe: {httpGet: {path: /ready, port: http}, periodSeconds: 5, timeoutSeconds: 3}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        volumeMounts:
+        - {name: tmp, mountPath: /tmp}
+      volumes:
+      - {name: tmp, emptyDir: {sizeLimit: 256Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: analyst
+  labels: {app: analyst}
+spec:
+  selector: {app: analyst}
+  ports: [{name: http, port: 8000, targetPort: http}]
