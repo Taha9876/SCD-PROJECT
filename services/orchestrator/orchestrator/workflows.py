@@ -11,6 +11,7 @@ from typing import Any
 
 from ideagate_common.configfiles import load_yaml
 from ideagate_common.http import ServiceError
+from ideagate_common.relevance import relevance_floor
 from ideagate_common.schemas import Idea, StudentProfile
 from ideagate_common.text import content_words
 
@@ -52,7 +53,7 @@ async def gather_evidence(ctx: Ctx, idea: Idea, allow_deep_search: bool) -> dict
     """Step 2: retrieve cards; scout on demand (with approval) when the evidence is thin."""
     found = await ctx.call("kb", "POST", "/search", {"query": idea.as_text()[:900], "top_k": 12},
                            agent="evidence")
-    floor = -1.0 if found.get("reranker", "").startswith("ms-marco") else 0.35
+    floor = relevance_floor(found.get("reranker", ""))
     relevant = [i for i in found["items"] if i["score"] >= floor]
     cards = {i["card_id"] for i in relevant}
     platforms = {i["source"] for i in relevant}
@@ -103,8 +104,25 @@ async def run_scorers(ctx: Ctx, idea: Idea, profile: StudentProfile, scorers: li
     return await ctx.cached("scorers", body, go)
 
 
+def market_evidence(scores: list[dict[str, Any]]) -> list[str]:
+    """Evidence that counts for the Evidence gate: what shows the problem and the market.
+
+    Demand citations always count; competitor and gap citations count only when
+    real competitors or gaps were found. "Comparable builds" (feasibility,
+    learning) and risk citations describe other things, so they never count.
+    """
+    ids: list[str] = []
+    for s in scores:
+        feats = s.get("features") or {}
+        dim = s["dimension"]
+        if (dim == "demand_pain" or (dim == "competition" and feats.get("n_competitors", 0) > 0)
+                or (dim == "differentiation" and feats.get("gap_matches", 0) > 0)):
+            ids += s.get("evidence_ids", [])
+    return list(dict.fromkeys(ids))
+
+
 async def gate_features(ctx: Ctx, idea: Idea, profile: StudentProfile, scored: dict[str, Any]) -> dict[str, Any]:
-    ids = [i for s in scored["scores"] for i in s.get("evidence_ids", [])]
+    ids = market_evidence(scored["scores"])
     hints = scored.get("gate_hints", {})
     return await ctx.call("analyst", "POST", "/gate-features", {
         "idea": idea.model_dump(mode="json"), "profile": profile.model_dump(mode="json"), "evidence_ids": ids,

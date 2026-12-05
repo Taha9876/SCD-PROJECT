@@ -16,6 +16,7 @@ from typing import Any
 from ideagate_common.configfiles import load_prompt
 from ideagate_common.http import ServiceClient
 from ideagate_common.llm import LLMClient, LLMUnavailable, parse_json_reply
+from ideagate_common.relevance import relevance_floor
 from ideagate_common.schemas import CardKind, Dimension, Idea, Objection, StudentProfile
 from ideagate_common.text import STOPWORDS, content_words, normalize, stable_id, truncate
 from ideagate_common.tracing import Tracer
@@ -151,7 +152,7 @@ async def analyse_gaps(idea: Idea) -> Idea:
         body = await kb.post("/search", json={"query": f"{idea.problem or idea.one_liner} {idea.customer}"[:900],
                                               "top_k": 5, "filters": {"kinds": [CardKind.COMPLAINT.value]}})
         items = [i for i in body["items"] if "instruction-like" not in i.get("flags", [])]
-        floor = -1.0 if body.get("reranker", "").startswith("ms-marco") else 0.35
+        floor = relevance_floor(body.get("reranker", ""))
         items = [i for i in items if i["score"] >= floor]
         pains = [{"text": truncate(i["quote"], 160), "evidence_ids": [i["evidence_id"]]} for i in items[:3]]
         data = None
