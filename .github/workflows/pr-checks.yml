@@ -1,0 +1,120 @@
+name: pr-checks
+
+# Every pull request into main runs all of these; each job is a required
+# status check in the branch protection rule for main.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+
+jobs:
+  lint-types:
+    name: Lint and type checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-dev.txt}
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: mypy libs/common/ideagate_common services/verdict/verdict services/scorer/scorer services/critic/critic
+
+  unit-tests:
+    name: Unit and workflow tests (incl. Verdict Engine)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-dev.txt}
+      - run: pip install -r requirements-dev.txt
+      - name: Verdict Engine
+        run: pytest services/verdict -q
+      - name: Every module, behaviour tests and end-to-end workflows
+        run: pytest -q -m "not retrieval" --cov=libs --cov=services --cov=jobs --cov-report=term --cov-report=xml
+      - uses: actions/upload-artifact@v4
+        with: {name: coverage, path: coverage.xml}
+
+  ui-tests:
+    name: UI component tests
+    runs-on: ubuntu-24.04
+    defaults: {run: {working-directory: services/ui}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "${{ env.NODE_VERSION }}", cache: npm, cache-dependency-path: services/ui/package-lock.json}
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  retrieval-gate:
+    name: Retrieval quality gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-dev.txt}
+      - run: pip install -r requirements-dev.txt
+      - uses: actions/cache@v4
+        with: {path: models, key: onnx-models-v1}
+      - run: python scripts/fetch_models.py models
+      - name: Recall@5 and MRR on the hand-written queries may not drop below the stored baseline
+        run: pytest eval/retrieval -q -m retrieval
+        env: {EMBEDDER_DIR: models}
+
+  docker:
+    name: Docker build and image scan
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [gateway, profile, orchestrator, scouts, tools, kb, analyst, ideation, validators, scorer, verdict, critic, agentops]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.module }}
+        run: docker build -f services/${{ matrix.module }}/Dockerfile -t ideagate/${{ matrix.module }}:${{ github.sha }} .
+      - name: Scan (fail on CRITICAL)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ideagate/${{ matrix.module }}:${{ github.sha }}
+          exit-code: "1"
+          severity: CRITICAL
+          ignore-unfixed: true
+
+  docker-extra:
+    name: Docker build (jobs and UI)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f jobs/ingestion/Dockerfile -t ideagate/ingestion:${{ github.sha }} .
+      - run: docker build -f jobs/evaluation/Dockerfile -t ideagate/evaluation:${{ github.sha }} .
+      - run: docker build -t ideagate/ui:${{ github.sha }} services/ui
+      - uses: aquasecurity/trivy-action@0.28.0
+        with: {image-ref: "ideagate/ui:${{ github.sha }}", exit-code: "1", severity: CRITICAL, ignore-unfixed: true}
+
+  manifests:
+    name: Kubernetes manifest validation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render with kustomize
+        run: kubectl kustomize --load-restrictor=LoadRestrictionsNone k8s/overlays/minikube > rendered.yaml
+      - name: Validate against the Kubernetes schemas
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -strict -summary -kubernetes-version 1.31.0 rendered.yaml
+          ./kubeconform -strict -summary -kubernetes-version 1.31.0 k8s/jobs/*.yaml k8s/model-server.yaml
+      - name: Policy checks (non-root, limits, probes, pinned tags)
+        run: python scripts/check_manifests.py rendered.yaml
