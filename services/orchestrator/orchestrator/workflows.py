@@ -52,8 +52,10 @@ async def gather_evidence(ctx: Ctx, idea: Idea, allow_deep_search: bool) -> dict
     """Step 2: retrieve cards; scout on demand (with approval) when the evidence is thin."""
     found = await ctx.call("kb", "POST", "/search", {"query": idea.as_text()[:900], "top_k": 12},
                            agent="evidence")
-    cards = {i["card_id"] for i in found["items"]}
-    platforms = {i["source"] for i in found["items"]}
+    floor = -1.0 if found.get("reranker", "").startswith("ms-marco") else 0.35
+    relevant = [i for i in found["items"] if i["score"] >= floor]
+    cards = {i["card_id"] for i in relevant}
+    platforms = {i["source"] for i in relevant}
     thin = len(cards) < 6 or len(platforms) < 2
     info: dict[str, Any] = {"cards": len(cards), "platforms": sorted(platforms), "deep_search": "not needed"}
     if not thin:
@@ -172,16 +174,19 @@ async def validate_core(ctx: Ctx, idea: Idea, profile: StudentProfile, *, idea_i
     sub = Sub(ctx, sm, label or idea.title)
     sub.enter("intake")
     vers = await versions(ctx)
+    cache_idea = idea.model_dump(mode="json", exclude={"id", "version"})
     if use_cache and idea_id:
         hit = await ctx.call("profile", "POST", "/cache/verdict/lookup", {
-            "user_id": ctx.run.user_id, "idea": idea.model_dump(mode="json"), "profile_version": profile.version,
+            "user_id": ctx.run.user_id, "idea": cache_idea, "profile_version": profile.version,
             "rubric_version": vers["rubrics"], "engine_version": vers["engine"], "index_version": vers["index"],
         }, agent="cache")
         ctx.emit("cache", step="verdict", hit=hit["hit"])
         if hit["hit"]:
-            card = hit["verdict"]
-            card["cache_hit"] = True
+            card = {**hit["verdict"], "idea_id": idea_id, "version": version, "cache_hit": True}
+            card["verdict"] = {**card["verdict"], "idea_id": idea_id, "version": version, "run_id": ctx.run.id}
             sub.enter("card")
+            await ctx.call("profile", "POST", "/verdicts", {"idea_id": idea_id, "version": version,
+                                                            "verdict": card["verdict"], "card": card}, agent="supervisor")
             return card
 
     sub.enter("evidence")
@@ -246,7 +251,7 @@ async def validate_core(ctx: Ctx, idea: Idea, profile: StudentProfile, *, idea_i
         await ctx.call("profile", "POST", "/verdicts", {"idea_id": idea_id, "version": version, "verdict": final,
                                                         "card": card}, agent="supervisor")
         await ctx.safe_call("profile", "POST", "/cache/verdict/store", {
-            "user_id": ctx.run.user_id, "idea": idea.model_dump(mode="json"), "profile_version": profile.version,
+            "user_id": ctx.run.user_id, "idea": cache_idea, "profile_version": profile.version,
             "rubric_version": vers["rubrics"], "engine_version": vers["engine"], "index_version": vers["index"],
             "verdict": card}, agent="cache")
     return card
