@@ -45,7 +45,7 @@ SERVICES: dict[str, tuple[str, str, int]] = {
 JOBS: dict[str, str] = {"ingestion": "jobs/ingestion", "evaluation": "jobs/evaluation", "finetune": "jobs/finetune"}
 EXTRA_PATHS = {
     "kb": ["jobs/ingestion"], "analyst": ["jobs/ingestion"], "agentops": ["jobs/evaluation"],
-    "ingestion": [], "evaluation": [],
+    "ingestion": [], "evaluation": ["services/verdict"], "finetune": ["services/scorer"],
 }
 
 
