@@ -134,6 +134,9 @@ class Scorer:
     async def score(self, req: ScoreRequest) -> DimensionScore:
         engine = score_with_engine(req)
         if engine.abstained or req.engine_only:
+            tracer.record("agent_step", agent=f"scorer_{req.dimension.value}", tool="rubric-engine",
+                          input={"evidence": len(req.evidence)},
+                          output={"score": engine.score, "abstained": engine.abstained}, model=ENGINE_MODEL)
             return engine
         rubric_id = load_rubric(req.dimension.value)["id"]
         for backend in self.backends:
@@ -162,6 +165,8 @@ class Scorer:
                     step.output = parsed
                 return self._merge(req, engine, parsed, raw.model, rubric_id, backend.name,
                                    (time.perf_counter() - started) * 1000)
+        tracer.record("agent_step", agent=f"scorer_{req.dimension.value}", tool="rubric-engine",
+                      input={"evidence": len(req.evidence)}, output={"score": engine.score}, model=ENGINE_MODEL)
         return engine
 
     @staticmethod
