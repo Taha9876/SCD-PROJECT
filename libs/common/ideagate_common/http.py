@@ -126,11 +126,13 @@ class ServiceClient:
     async def put(self, path: str, json: Any = None, **kw: Any) -> Any:
         return await self.request("PUT", path, json=json, **kw)
 
-    async def stream_lines(self, path: str, *, params: dict[str, Any] | None = None) -> AsyncIterator[str]:
+    async def stream_lines(self, path: str, *, params: dict[str, Any] | None = None,
+                           headers: dict[str, str] | None = None) -> AsyncIterator[str]:
         """Yield lines of a streaming response (used to relay server-sent events)."""
+        hdrs = {**outbound_headers(), **(headers or {})}
         async with (
             self._make(timeout=None) as client,  # type: ignore[arg-type]
-            client.stream("GET", path, params=params, headers=outbound_headers()) as resp,
+            client.stream("GET", path, params=params, headers=hdrs) as resp,
         ):
             if resp.status_code >= 400:
                 raise ServiceError(self.name, resp.status_code, await resp.aread())

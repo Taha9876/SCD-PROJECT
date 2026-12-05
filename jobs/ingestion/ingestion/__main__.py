@@ -2,6 +2,7 @@
 
     python -m ingestion init-db
     python -m ingestion run [--source hackernews|github|ycombinator] [--limit N] [--reembed]
+    python -m ingestion chunks          (resumable chunk + embed pass over all cards)
     python -m ingestion snapshot-import data/snapshot/raw_items.jsonl.gz
     python -m ingestion snapshot-export data/snapshot/raw_items.jsonl.gz
     python -m ingestion freshness [--notify]
@@ -32,6 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--source")
     run.add_argument("--limit", type=int)
     run.add_argument("--reembed", action="store_true")
+    sub.add_parser("chunks", help="chunk and embed every card that is missing or changed (resumable)")
     imp = sub.add_parser("snapshot-import")
     imp.add_argument("path", type=Path)
     exp = sub.add_parser("snapshot-export")
@@ -48,6 +50,20 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "run":
         report = ingest(factory, source=args.source, limit=args.limit, reembed_all=args.reembed)
         print(json.dumps(report.as_dict(), indent=1, default=str))
+    elif args.cmd == "chunks":
+        from datetime import UTC, datetime
+
+        from ideagate_common.embedder import get_embedder
+        from ideagate_common.kbdb import get_meta, set_meta
+
+        from .pipeline import build_chunks
+
+        with factory() as session:
+            n = build_chunks(session, None)
+            set_meta(session, "index_version", f"{datetime.now(UTC):%Y%m%d%H%M%S}-rebuild")
+            set_meta(session, "embedder", get_embedder().name)
+            session.commit()
+            print(json.dumps({"embedded": n, "index_version": get_meta(session, "index_version")}))
     elif args.cmd == "snapshot-import":
         print(json.dumps(import_raw(factory, args.path)))
     elif args.cmd == "snapshot-export":

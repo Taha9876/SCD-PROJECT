@@ -240,23 +240,31 @@ def _aware(value: datetime) -> datetime:
     return value if value.tzinfo else value.replace(tzinfo=UTC)
 
 
-def build_chunks(session: Session, card_ids: set[str] | None, *, reembed_all: bool = False, batch: int = 256) -> int:
-    """(Re)chunk the given cards (all when None) and embed chunks whose text changed."""
+def build_chunks(session: Session, card_ids: set[str] | None, *, reembed_all: bool = False, batch: int = 256,
+                 commit_every: int = 400) -> int:
+    """(Re)chunk the given cards (all when None) and embed chunks whose text changed.
+
+    Commits every ``commit_every`` cards, so a long first build can be stopped
+    and resumed: finished cards are skipped next time (their text hashes match).
+    """
     embedder = get_embedder()
-    query = select(Card)
     if card_ids is not None:
         if not card_ids:
             return 0
-        ids = list(card_ids)
+        ids = sorted(card_ids)
     else:
-        ids = [cid for (cid,) in session.execute(select(Card.id))]
-    to_embed: list[Chunk] = []
-    for start in range(0, len(ids), 500):
-        cards = session.scalars(query.where(Card.id.in_(ids[start : start + 500]))).all()
+        ids = [cid for (cid,) in session.execute(select(Card.id).order_by(Card.id))]
+    total = 0
+    for start in range(0, len(ids), commit_every):
+        cards = session.scalars(select(Card).where(Card.id.in_(ids[start : start + commit_every]))).all()
+        existing_rows = session.scalars(select(Chunk).where(Chunk.card_id.in_([c.id for c in cards]))).all()
+        by_card: dict[str, dict[int, Chunk]] = {}
+        for row in existing_rows:
+            by_card.setdefault(row.card_id, {})[row.ord] = row
+        to_embed: list[Chunk] = []
         for card in cards:
-            texts = chunk_texts(card)
-            existing = {c.ord: c for c in session.scalars(select(Chunk).where(Chunk.card_id == card.id))}
-            for ord_, text in enumerate(texts):
+            existing = by_card.get(card.id, {})
+            for ord_, text in enumerate(chunk_texts(card)):
                 h = hashlib.sha256(text.encode()).hexdigest()
                 chunk = existing.pop(ord_, None)
                 if chunk is None:
@@ -270,12 +278,13 @@ def build_chunks(session: Session, card_ids: set[str] | None, *, reembed_all: bo
                     to_embed.append(chunk)
             for stale in existing.values():
                 session.delete(stale)
-    for start in range(0, len(to_embed), batch):
-        part = to_embed[start : start + batch]
-        vectors = embedder.embed([c.text for c in part])
-        for chunk, vec in zip(part, vectors, strict=True):
-            chunk.embedding = to_bytes(vec)
-            chunk.embedder = embedder.name
-        session.flush()
-    session.commit()
-    return len(to_embed)
+        for b in range(0, len(to_embed), batch):
+            part = to_embed[b : b + batch]
+            vectors = embedder.embed([c.text for c in part])
+            for chunk, vec in zip(part, vectors, strict=True):
+                chunk.embedding = to_bytes(vec)
+                chunk.embedder = embedder.name
+        session.commit()
+        total += len(to_embed)
+        log.info("chunks: %d/%d cards, %d embedded", min(start + commit_every, len(ids)), len(ids), total)
+    return total
