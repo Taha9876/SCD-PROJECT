@@ -68,7 +68,7 @@ class _Sink:
             loop = asyncio.get_running_loop()
         except RuntimeError:
             return
-        if self._flushing is None or self._flushing.done():
+        if self._flushing is None or self._flushing.done() or self._flushing.get_loop() is not loop:
             self._flushing = loop.create_task(self._flush_later())
 
     async def _flush_later(self) -> None:
@@ -87,9 +87,11 @@ class _Sink:
                 log.debug("trace flush failed: %s", exc)
 
     async def drain(self) -> None:
-        if self._flushing is not None:
+        task = self._flushing
+        if task is not None and task.get_loop() is asyncio.get_running_loop():
             with suppress(Exception):
-                await self._flushing
+                await task
+        self._flushing = None
         await self.flush()
 
 

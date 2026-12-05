@@ -40,7 +40,15 @@ INDEX_SIZE = REGISTRY.gauge("ideagate_kb_index_chunks", "Chunks in the loaded in
 class State:
     index: KBIndex = KBIndex()
     cache: Cache | None = None
-    reload_lock = asyncio.Lock()
+    _lock: asyncio.Lock | None = None
+    _lock_loop: asyncio.AbstractEventLoop | None = None
+
+    @property
+    def reload_lock(self) -> asyncio.Lock:
+        loop = asyncio.get_running_loop()
+        if self._lock is None or self._lock_loop is not loop:
+            self._lock, self._lock_loop = asyncio.Lock(), loop
+        return self._lock
 
 
 state = State()
