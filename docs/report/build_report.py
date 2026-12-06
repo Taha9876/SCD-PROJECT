@@ -22,6 +22,23 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[2]
+FT_NOTES = (
+    "What the table shows. The labels here are the teacher's drafts (no member has checked the test split yet), so "
+    "the fine-tuned column measures how faithfully a 1.5B model learned the rubric, its output format and the "
+    "evidence rule, not agreement with people. On that, LoRA changed the base model completely: the base model "
+    "wrote valid JSON only 68 % of the time (often a 0-1 score or nested objects inside a code fence) and never "
+    "cited an evidence id; after 9.6 minutes of training it gives valid JSON every time, cites real ids 99 % of the "
+    "time and is within one point of the label on 91 % of examples. It is slower here (13.6 s vs 6.5 s) because it "
+    "writes the full cited reason and runs as an unmerged adapter in transformers; merged and quantised behind "
+    "llama.cpp it will be faster. A case where fine-tuning did not help: for the idea \"Circuit Artist\" "
+    "(competition) the model copied the teacher's reason word for word (\"3 close competitors, 1 strong\") but "
+    "gave 0.0 instead of 3.0, and its reason quoted an evidence id that was not in the evidence. With about 70 "
+    "competition examples it learned the surface pattern \"a near-identical product means 0\" (similarity 0.993 "
+    "here) from the differentiation rule instead of the competitor-count thresholds; learning scores showed the "
+    "same weakness (it wrote \"rising niche\" when the feature was 0). Two safeguards come out of this: M10's "
+    "±1.5 guard band keeps such a score near the computed one, and the validator now also rejects ids quoted "
+    "inside the reason (a behaviour test covers it). More examples per rule boundary is the next step."
+)
 OUT = Path(__file__).parent / "IdeaGate_Report.docx"
 SHOTS = ROOT / "docs" / "screenshots" / "ui"
 NAVY = RGBColor(0x14, 0x21, 0x3D)
@@ -293,19 +310,34 @@ def build() -> Path:
     tr = ft_cfg["train"]
     para(doc, f"Settings: {ft_cfg['base_model']}, LoRA rank {lora['rank']}, alpha {lora['alpha']}, dropout {lora['dropout']} "
               f"on all attention and MLP projections, learning rate {tr['learning_rate']}, {tr['epochs']} epochs, batch "
-              f"{tr['batch_size']} × {tr['grad_accum']} accumulation, max length {tr['max_seq_len']}; merged and quantised to "
+              f"{tr['batch_size']} × {tr['grad_accum']} accumulation, max length {tr['max_seq_len']}; for deployment the adapter is merged and quantised to "
               "GGUF Q4_K_M and served by llama.cpp in its own container behind M10's /score.", 9.5)
-    table(doc, ["Backend", "MAE vs human", "Within 1 point", "Valid JSON", "Real evidence ids", "Latency", "Cost / score"], [
-        ["Rubric engine (teacher)", "pending", "pending", "1.00", "1.00", "< 1 ms", "$0"],
-        ["Base Qwen2.5-1.5B (Q4)", "pending", "pending", "pending", "pending", "pending", "$0"],
-        ["Fine-tuned LoRA (Q4)", "pending", "pending", "pending", "pending", "pending", "$0"],
-        ["Hosted model", "pending", "pending", "pending", "pending", "pending", "pending"],
-    ], widths=[3.8, 2.2, 2.2, 2.0, 2.6, 1.8, 2.2], size=8)
-    para(doc, "Status, stated plainly: the dataset, review tool, training script, Colab notebook, export and comparison "
-              "script are in the repository and tested up to training, but the LoRA run needs a GPU and the hand-check of "
-              "60+ examples needs both members, so this table is not filled yet and no result is claimed. The \"case "
-              "where it did not help\" will come from the same comparison (jobs/finetune/evaluate.py prints per-example "
-              "errors).", 9.5)
+    run_path = ROOT / "eval" / "results" / "finetune_run.json"
+    cmp_path = ROOT / "eval" / "results" / "finetune_comparison.json"
+    if run_path.exists():
+        run = json.loads(run_path.read_text(encoding="utf-8"))
+        evals = [h for h in run["history"] if "eval_loss" in h]
+        para(doc, f"Run: {run['gpu']}, {run['minutes']} minutes for {run['train_examples']} training examples × "
+                  f"{tr['epochs']} epochs, peak GPU memory {run['peak_gpu_memory_gb']} GB. Validation loss by epoch: "
+                  + ", ".join(f"{h['eval_loss']:.3f}" for h in evals) + ". Batch size 1 with 16-step accumulation was "
+                  "needed: at batch 2 the 152k-token output layer pushed the 8 GB GPU into shared memory (35 s per step "
+                  "instead of 12 s).", 9.5)
+    names = {"engine": "Rubric engine (teacher)", "hf-base": "Base Qwen2.5-1.5B", "hf-ft": "Fine-tuned LoRA",
+             "hosted": "Hosted model"}
+    if cmp_path.exists():
+        comp = json.loads(cmp_path.read_text(encoding="utf-8"))
+        rows = [[names.get(t["backend"], t["backend"]), f"{t['mae']:.2f}" if t["mae"] is not None else "-",
+                 f"{t['within_1']:.2f}", f"{t['valid_json']:.2f}",
+                 f"{t['real_evidence_ids']:.2f}" if t["real_evidence_ids"] is not None else "-",
+                 f"{t['latency_ms']:.0f} ms" if t["latency_ms"] >= 1 else "< 1 ms", f"${t['cost_per_score_usd']:.4f}"]
+                for t in comp["table"]]
+        rows.append(["Hosted model", "no key", "", "", "", "", ""])
+        label_word = "drafted labels" if comp.get("labels") == "draft" else "human labels"
+        table(doc, ["Backend", f"MAE vs {label_word}", "Within 1 point", "Valid JSON", "Real evidence ids", "Latency",
+                    "Cost / score"], rows, widths=[3.8, 2.4, 2.0, 1.8, 2.4, 1.8, 2.0], size=8)
+        para(doc, FT_NOTES, 9.5)
+    else:
+        para(doc, "The comparison has not been run yet (jobs/finetune/evaluate.py).", 9.5)
 
     # ---------------- 6
     heading(doc, "6. AgenticOps results (M13)")
@@ -375,8 +407,10 @@ def build() -> Path:
     bullets(doc, [
         "The evaluation labels and retrieval judgments are AI drafts; both members must label independently, resolve "
         "differences and re-run the tuning before the numbers are final.",
-        "Fine-tuning results are pending (Section 5). Until a fine-tuned or hosted model is configured, scores follow the "
-        "rubric rules only, and template ideas read less naturally than model-written ones.",
+        "The fine-tuned scorer was measured against drafted labels; after the members check 60+ test examples by "
+        "hand, re-run jobs/finetune/evaluate.py --labels human. It still has to be merged, exported to GGUF and "
+        "deployed behind M10 (k8s/model-server.yaml); until then scores follow the rubric engine, and template ideas "
+        "read less naturally than model-written ones.",
         "Competition is scored harshly: almost every software idea has several relevant products in 13.5k cards, which "
         "pushes would-be GO ideas into PIVOT. Next: weight competitors by similarity and recency, and add a niche-level "
         "saturation feature to the tuning.",
@@ -410,8 +444,8 @@ def build() -> Path:
             caption(doc, cap)
     para(doc, "Still to capture on the members' machines (docs/RUNBOOK.md section 8): protected main and a pull request "
               "with required checks; the merge-conflict pull request; a green and a failing GitHub Actions run; a green "
-              "and a failing Jenkins run; all pods running; a rollout and a rollback; the NetworkPolicy test; the "
-              "fine-tuning comparison.", 9.5, italic=True)
+              "and a failing Jenkins run; all pods running; a rollout and a rollback; the NetworkPolicy test.",
+         9.5, italic=True)
     doc.save(OUT)
     return OUT
 
