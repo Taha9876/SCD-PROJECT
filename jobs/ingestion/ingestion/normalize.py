@@ -22,13 +22,20 @@ PAIN = re.compile(
     rf"looking for (a|an|any)( good)? {TOOLS}|"
     rf"any (good )?{TOOLS} (for|to|that)|"
     r"wish there (was|were)|why is there no|tired of|frustrat\w*|struggl\w* (with|to)|pain (point|in the)|"
-    rf"recommend(ations?)? (for )?(a|an)? ?{TOOLS})",
+    rf"recommend(ations?)? (for )?(a|an)? ?{TOOLS}|"
+    r"what('s| is) (the |a )?(best|standard|easiest|simplest|recommended|cheapest) (way|method|tool|approach|setup|"
+    r"stack|practice|option)s? (to|for)|"
+    r"what do (you|people|teams) use (for|to|these days)|"
+    r"how (to|do you|do i|can i|should i) (set up|get rid of|convert|turn|automate|migrate|replace|reduce|cut|"
+    r"avoid|stop|fix|self[- ]host|host|run)|"
+    r"cost (me|us) \$)",
     re.I,
 )
 NOT_PAIN = re.compile(
     r"\b(who is hiring|who wants to be hired|freelancer\? seeking|seeking freelancer|what are you working on|"
     r"hiring|resume|salary|visa|layoffs?|interview|job offer|unemploy\w*|career|best thing you read|"
-    r"what are you reading|books?|burn ?out|mental health|give back|tell hn|my job|get a job|job search|"
+    r"what are you reading|books? (on|about|to read)|reading list|burn ?out|mental health|give back|tell hn|"
+    r"my job|get a job|job search|"
     r"should i (quit|learn|move|take)|advice on (my|life))\b",
     re.I,
 )
