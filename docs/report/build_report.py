@@ -139,7 +139,6 @@ def build() -> Path:
     retrieval = load("eval/results/retrieval_latest.json")
     resources = load("eval/results/resources-local.json")
     ds_stats = load("jobs/finetune/data/stats.json")
-    before_eval = load("eval/results/evaluation-before-tuning.json")
     drift_files = sorted((ROOT / "eval" / "results").glob("drift-*.json"))
     drift = json.loads(drift_files[-1].read_text(encoding="utf-8")) if drift_files else {}
     verdict_cfg = yaml.safe_load((ROOT / "config" / "verdict.yaml").read_text(encoding="utf-8"))
