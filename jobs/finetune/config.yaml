@@ -1,0 +1,18 @@
+# Fine-tuning settings for the M10 scorer (recorded next to every result).
+run_name: scorer-lora
+base_model: Qwen/Qwen2.5-1.5B-Instruct   # Apache-2.0, ungated, 1.5B parameters
+data_dir: jobs/finetune/data
+output_dir: jobs/finetune/outputs
+seed: 7
+qlora: false            # true on a 4-6 GB GPU (4-bit base weights)
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+train:
+  epochs: 3
+  learning_rate: 2.0e-4
+  batch_size: 4
+  grad_accum: 4
+  max_seq_len: 1536

@@ -1,0 +1,9 @@
+# Training only (Colab / Kaggle GPU). Not installed in any service image.
+torch>=2.4
+transformers==4.57.1
+datasets==3.2.0
+peft==0.13.2
+trl==0.24.0
+accelerate==1.2.1
+bitsandbytes==0.45.0
+PyYAML==6.0.3
