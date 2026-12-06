@@ -25,8 +25,6 @@ import time
 from pathlib import Path
 from typing import Any
 
-import httpx
-
 DATA = Path(__file__).parent / "data"
 PRICES = {"engine": (0.0, 0.0), "base": (0.0, 0.0), "finetuned": (0.0, 0.0)}
 
@@ -51,6 +49,8 @@ def parse(text: str) -> dict[str, Any] | None:
 
 
 def call_openai(url: str, model: str, messages: list[dict[str, str]], key: str = "") -> tuple[str, int, int]:
+    import httpx  # only needed for served models; the training environment may not have it
+
     headers = {"Authorization": f"Bearer {key}"} if key else {}
     r = httpx.post(f"{url.rstrip('/')}/chat/completions", headers=headers, timeout=120,
                    json={"model": model, "messages": messages, "temperature": 0, "max_tokens": 220})
@@ -69,7 +69,7 @@ class HFModel:
 
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(base)
-        model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.bfloat16, device_map={"": 0})
+        model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.bfloat16, device_map={"": 0}, use_kernels=False)
         if adapter:
             from peft import PeftModel
 
@@ -92,8 +92,9 @@ def engine_score(example: dict[str, Any]) -> str:
 def run_backend(name: str, target: str | None, examples: list[dict[str, Any]], label_key: str = "human_score",
                 base: str = "Qwen/Qwen2.5-1.5B-Instruct") -> dict[str, Any]:
     errs, within, valid, real_ids, total_ids, lat, cost = [], 0, 0, 0, 0, [], 0.0
+    details: list[dict[str, Any]] = []
     local = HFModel(base, target if name == "hf-ft" else None) if name.startswith("hf") else None
-    for ex in examples:
+    for k, ex in enumerate(examples):
         prompt_msgs = ex["messages"][:-1]
         started = time.perf_counter()
         if name == "engine":
@@ -109,9 +110,14 @@ def run_backend(name: str, target: str | None, examples: list[dict[str, Any]], l
             text, tin, tout = call_openai(target or "", "scorer", prompt_msgs)
         lat.append((time.perf_counter() - started) * 1000)
         out = parse(text)
+        row = {"example_id": ex["example_id"], "dimension": ex["dimension"], "label": ex[label_key],
+               "raw": text[:400]}
+        details.append(row)
         if out is None or not isinstance(out.get("score"), int | float):
+            row["valid"] = False
             continue
         valid += 1
+        row.update(valid=True, score=float(out["score"]), evidence_ids=out.get("evidence_ids", []))
         allowed = ids_in(prompt_msgs[-1]["content"])
         cited = [i for i in out.get("evidence_ids", []) if isinstance(i, str)]
         total_ids += len(cited)
@@ -119,12 +125,15 @@ def run_backend(name: str, target: str | None, examples: list[dict[str, Any]], l
         err = abs(float(out["score"]) - float(ex[label_key]))
         errs.append(err)
         within += err <= 1.0
+        row["error"] = err
+        if (k + 1) % 20 == 0:
+            print(f"  {name}: {k + 1}/{len(examples)}", file=sys.stderr, flush=True)
     n = len(examples)
     return {"backend": name, "examples": n, "mae": round(sum(errs) / len(errs), 3) if errs else None,
             "within_1": round(within / n, 3) if n else None, "valid_json": round(valid / n, 3) if n else None,
             "real_evidence_ids": round(real_ids / total_ids, 3) if total_ids else None,
             "latency_ms": round(sum(lat) / len(lat), 1) if lat else None,
-            "cost_per_score_usd": round(cost / n, 6) if n else 0.0}
+            "cost_per_score_usd": round(cost / n, 6) if n else 0.0, "details": details}
 
 
 def main() -> int:
@@ -156,6 +165,7 @@ def main() -> int:
                      encoding="utf-8")
     print(f"{'backend':10s} {'MAE':>6s} {'<=1':>6s} {'JSON':>6s} {'ids':>6s} {'ms':>8s} {'$/score':>9s}")
     for t in table:
+        t = {k: v for k, v in t.items() if k != "details"}
         print(f"{t['backend']:10s} {t['mae']!s:>6s} {t['within_1']!s:>6s} {t['valid_json']!s:>6s} "
               f"{t['real_evidence_ids']!s:>6s} {t['latency_ms']!s:>8s} {t['cost_per_score_usd']:>9.6f}")
     return 0
