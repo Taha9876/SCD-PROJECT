@@ -1,8 +1,22 @@
+from pathlib import Path
+
+import pytest
+import yaml
 from fastapi.testclient import TestClient
 
 from verdict.main import app
 
 client = TestClient(app)
+ROOT = Path(__file__).resolve().parents[3]
+
+
+@pytest.fixture(autouse=True)
+def starting_thresholds(tmp_path, monkeypatch):
+    """Serve the description's starting thresholds (T_go 70) from a temporary ConfigMap."""
+    cfg = yaml.safe_load((ROOT / "config" / "verdict.yaml").read_text())
+    cfg["thresholds"] = {"T_go": 70, "T_no": 50, "floor": 1.5}
+    (tmp_path / "verdict.yaml").write_text(yaml.safe_dump(cfg))
+    monkeypatch.setenv("CONFIG_DIR", str(tmp_path))
 
 EXAMPLE = {"demand_pain": 3.5, "competition": 2.0, "differentiation": 3.0, "feasibility": 4.0, "risk": 3.5, "learning": 4.5}
 

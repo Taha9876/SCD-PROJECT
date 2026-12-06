@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -28,7 +29,10 @@ from verdict.engine import (
 )
 
 ROOT = Path(__file__).resolve().parents[3]
-CFG = EngineConfig.from_dict(yaml.safe_load((ROOT / "config" / "verdict.yaml").read_text()))
+# The rules from the ConfigMap source, with the description's starting
+# thresholds (5.3), so these tests do not move when the thresholds are tuned.
+CFG = replace(EngineConfig.from_dict(yaml.safe_load((ROOT / "config" / "verdict.yaml").read_text())),
+              t_go=70.0, t_no=50.0, floor=1.5, min_confidence=0.5)
 
 # Worked example from description 5.4 (portfolio weights 15/15/15/25/10/20).
 EXAMPLE = {
