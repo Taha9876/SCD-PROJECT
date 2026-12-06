@@ -12,5 +12,9 @@ for m in $MODULES; do
 done
 docker build -f jobs/ingestion/Dockerfile -t "ideagate/ingestion:$TAG" .
 docker build -f jobs/evaluation/Dockerfile -t "ideagate/evaluation:$TAG" .
-docker build -t "ideagate/ui:$TAG" services/ui
+if [ "${UI_PREBUILT:-0}" = "1" ]; then   # bundle built with `npm run build` (no npm inside Docker)
+  docker build -f services/ui/Dockerfile.prebuilt -t "ideagate/ui:$TAG" services/ui
+else
+  docker build -t "ideagate/ui:$TAG" services/ui
+fi
 echo "built tag $TAG"

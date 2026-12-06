@@ -1,0 +1,18 @@
+# syntax=docker/dockerfile:1.7
+# Same runtime image as ./Dockerfile, from a bundle built outside Docker
+# (`npm run build`). For machines where `npm ci` cannot reach the registry:
+#   npm run build && docker build -f Dockerfile.prebuilt -t ideagate/ui:<sha> .
+FROM nginx:1.30-alpine
+RUN apk upgrade --no-cache && addgroup -g 10001 -S app && adduser -u 10001 -S app -G app
+COPY dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+COPY docker-entrypoint.sh /docker-entrypoint-ideagate.sh
+RUN chmod +x /docker-entrypoint-ideagate.sh \
+ && sed -i 's|^pid .*|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf \
+ && sed -i '/^user /d' /etc/nginx/nginx.conf \
+ && chown -R app:app /usr/share/nginx/html /var/cache/nginx /etc/nginx/conf.d
+USER 10001
+EXPOSE 8080
+HEALTHCHECK --interval=10s --timeout=3s CMD wget -q --spider http://127.0.0.1:8080/healthz || exit 1
+ENTRYPOINT ["/docker-entrypoint-ideagate.sh"]
+CMD ["nginx", "-g", "daemon off;"]
