@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Protocol
 
 import httpx
 
@@ -76,6 +76,15 @@ def validate(text: str, req: ScoreRequest) -> dict[str, Any]:
             "evidence_ids": ids, "reason": reason}
 
 
+class Backend(Protocol):
+    name: str
+
+    @property
+    def configured(self) -> bool: ...
+
+    async def call(self, req: ScoreRequest) -> Raw: ...
+
+
 class FineTunedBackend:
     """The LoRA-tuned 1-3B model behind an OpenAI-compatible server (llama.cpp) inside the cluster."""
 
@@ -129,7 +138,7 @@ class HostedBackend:
 
 class Scorer:
     def __init__(self, finetuned: FineTunedBackend | None = None, hosted: HostedBackend | None = None) -> None:
-        self.backends = [finetuned or FineTunedBackend(), hosted or HostedBackend()]
+        self.backends: list[Backend] = [finetuned or FineTunedBackend(), hosted or HostedBackend()]
 
     async def score(self, req: ScoreRequest) -> DimensionScore:
         engine = score_with_engine(req)

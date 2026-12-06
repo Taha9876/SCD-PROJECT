@@ -8,6 +8,7 @@ check and the search for the smallest change that would make the idea GO.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from itertools import combinations
 from typing import Any
@@ -160,7 +161,7 @@ class Decision:
     decided_by_gate: bool = False
 
 
-def check_gates(scores: dict[str, float | None], gi: GateInputs, cfg: EngineConfig) -> Decision | None:
+def check_gates(scores: Mapping[str, float | None], gi: GateInputs, cfg: EngineConfig) -> Decision | None:
     """Gates in the order of Figure 4. Returns the decision if a gate fails."""
     gates = {"evidence": "skipped", "feasibility": "skipped", "risk": "skipped", "duplicate": "skipped"}
     notes: dict[str, str] = {}
@@ -239,7 +240,7 @@ def classify(score: float, scores: dict[str, float], weights: dict[str, float], 
 
 
 def decide(
-    scores: dict[str, float | None],
+    scores: Mapping[str, float | None],
     confidences: dict[str, float],
     weights: dict[str, float],
     gi: GateInputs,

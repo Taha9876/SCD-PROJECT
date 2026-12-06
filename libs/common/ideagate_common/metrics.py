@@ -44,7 +44,7 @@ class Counter(_Metric):
         super().__init__(name, help_text)
         self.values: dict[LabelKey, float] = defaultdict(float)
 
-    def inc(self, value: float = 1.0, **labels: str) -> None:
+    def inc(self, value: float = 1.0, /, **labels: str) -> None:
         with self._lock:
             self.values[_key(labels)] += value
 
@@ -59,7 +59,7 @@ class Counter(_Metric):
 class Gauge(Counter):
     kind = "gauge"
 
-    def set(self, value: float, **labels: str) -> None:
+    def set(self, value: float, /, **labels: str) -> None:
         with self._lock:
             self.values[_key(labels)] = value
 
@@ -74,7 +74,7 @@ class Histogram(_Metric):
         self.sums: dict[LabelKey, float] = defaultdict(float)
         self.totals: dict[LabelKey, int] = defaultdict(int)
 
-    def observe(self, value: float, **labels: str) -> None:
+    def observe(self, value: float, /, **labels: str) -> None:
         key = _key(labels)
         with self._lock:
             counts = self.counts.setdefault(key, [0] * len(self.buckets))

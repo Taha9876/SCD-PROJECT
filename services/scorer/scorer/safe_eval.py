@@ -14,7 +14,7 @@ from typing import Any
 _BIN = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
 _CMP = {ast.Gt: operator.gt, ast.GtE: operator.ge, ast.Lt: operator.lt, ast.LtE: operator.le,
         ast.Eq: operator.eq, ast.NotEq: operator.ne}
-_FUNCS = {"min": min, "max": max, "abs": abs}
+_FUNCS: dict[str, Any] = {"min": min, "max": max, "abs": abs}
 
 
 class RuleError(ValueError):
