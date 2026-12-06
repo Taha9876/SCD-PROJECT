@@ -1,0 +1,3122 @@
+{
+ "q01": [
+  {
+   "card_id": "card_3500575b24",
+   "name": "Ping",
+   "kind": "product",
+   "summary": "The global neo-bank for contractors and freelancers"
+  },
+  {
+   "card_id": "card_ffe62aa448",
+   "name": "Software Freelancers Contract Template",
+   "kind": "product",
+   "summary": "Software Freelancers Contract Template"
+  },
+  {
+   "card_id": "card_2592581f6f",
+   "name": "Juxta",
+   "kind": "product",
+   "summary": "Building a GPS alternative 100x more powerful with no hardware needed."
+  },
+  {
+   "card_id": "card_c82b81e701",
+   "name": "Alder",
+   "kind": "product",
+   "summary": "AI employees for finance and accounting"
+  },
+  {
+   "card_id": "card_f8b76f797c",
+   "name": "TimeScribe",
+   "kind": "repo",
+   "summary": "Modern & private time tracking for macOS & Windows. No cloud, no registration, no paywall. Just download and t"
+  },
+  {
+   "card_id": "card_8ef5782096",
+   "name": "EnkiTask",
+   "kind": "product",
+   "summary": "Lightweight Project Management for Freelancers"
+  },
+  {
+   "card_id": "card_e08a535112",
+   "name": "Kacet",
+   "kind": "product",
+   "summary": "a freelancer marketplace with crypto-native payments"
+  },
+  {
+   "card_id": "card_66515f1b3e",
+   "name": "streak",
+   "kind": "repo",
+   "summary": "Minimal, private, ad-free habit tracker built with Flutter \u2014 track habits, build streaks, all offline."
+  },
+  {
+   "card_id": "card_5a1a4ceee8",
+   "name": "I made it easy to create invoices",
+   "kind": "product",
+   "summary": "I made it easy to create invoices"
+  },
+  {
+   "card_id": "card_2bf74b94fe",
+   "name": "Tally-android",
+   "kind": "repo",
+   "summary": "A pocket notebook for your money: one tap per expense, every currency, fully offline. No ads, no tracking, no "
+  },
+  {
+   "card_id": "card_651439c90d",
+   "name": "Invopop",
+   "kind": "product",
+   "summary": "We help global software companies comply with local tax reporting"
+  },
+  {
+   "card_id": "card_6bb3bbfaa7",
+   "name": "PayTango",
+   "kind": "product",
+   "summary": "Simple invoicing"
+  },
+  {
+   "card_id": "card_38ca1ce147",
+   "name": "How do you handle clients who don't pay on time?",
+   "kind": "complaint",
+   "summary": "How do you handle clients who don't pay on time?"
+  },
+  {
+   "card_id": "card_f7d0a21509",
+   "name": "Hellobill",
+   "kind": "product",
+   "summary": "Hellobill aggregates all your business bills, automatically, every..."
+  },
+  {
+   "card_id": "card_6d4f55d537",
+   "name": "ExpenseOwl",
+   "kind": "product",
+   "summary": "Simple, self-hosted expense tracker"
+  },
+  {
+   "card_id": "card_7cce0d804f",
+   "name": "LedgerUp",
+   "kind": "product",
+   "summary": "AI agents for manual Accounts Receivable"
+  },
+  {
+   "card_id": "card_843b8790e3",
+   "name": "Paid",
+   "kind": "product",
+   "summary": "Autopilot for Accounts Receivable"
+  },
+  {
+   "card_id": "card_047c57c3e4",
+   "name": "ProcIndex",
+   "kind": "product",
+   "summary": "AI accounting team for construction and manufacturing, in any ERP"
+  },
+  {
+   "card_id": "card_ab3dbcebfe",
+   "name": "Scanate/Fellow",
+   "kind": "product",
+   "summary": "API for Invoice Financing"
+  },
+  {
+   "card_id": "card_09265e723a",
+   "name": "High-accuracy OCR API for receipts/invoice with easy customisation",
+   "kind": "product",
+   "summary": "High-accuracy OCR API for receipts/invoice with easy customisation"
+  },
+  {
+   "card_id": "card_242e1e397a",
+   "name": "Cifrato",
+   "kind": "product",
+   "summary": "AI Accountant for Accounting Firms"
+  },
+  {
+   "card_id": "card_c3f5504dee",
+   "name": "inBuild",
+   "kind": "product",
+   "summary": "Workflow Automation for Construction Finance"
+  },
+  {
+   "card_id": "card_e646a67c89",
+   "name": "Covela",
+   "kind": "product",
+   "summary": "The digital insurance broker for SMEs in LATAM"
+  }
+ ],
+ "q02": [
+  {
+   "card_id": "card_1e794304dd",
+   "name": "I wrote a BitTorrent Client from scratch",
+   "kind": "product",
+   "summary": "I wrote a BitTorrent Client from scratch"
+  },
+  {
+   "card_id": "card_2e7cd12774",
+   "name": "BetterFriend",
+   "kind": "product",
+   "summary": "a CRM just to be a better friend"
+  },
+  {
+   "card_id": "card_f711120ff1",
+   "name": "BlueHill Payments",
+   "kind": "product",
+   "summary": "Client management, communication, and projects in one platform."
+  },
+  {
+   "card_id": "card_2ee2e0f5c7",
+   "name": "goDutch",
+   "kind": "product",
+   "summary": "Group payments product which lets people pay together at any offline..."
+  },
+  {
+   "card_id": "card_dd68caccf4",
+   "name": "Flux",
+   "kind": "product",
+   "summary": "Flux is building the payment network for alternative payments in..."
+  },
+  {
+   "card_id": "card_de8c90a286",
+   "name": "Smart Silence",
+   "kind": "product",
+   "summary": "Remind your iPhone to stay quiet in quiet places"
+  },
+  {
+   "card_id": "card_f8655607c7",
+   "name": "Cone",
+   "kind": "product",
+   "summary": "Work operating system for professional service businesses"
+  },
+  {
+   "card_id": "card_843b8790e3",
+   "name": "Paid",
+   "kind": "product",
+   "summary": "Autopilot for Accounts Receivable"
+  },
+  {
+   "card_id": "card_a580f95956",
+   "name": "Abhi",
+   "kind": "product",
+   "summary": "Abhi is Pakistan's 1st financial wellness platform focusing on..."
+  },
+  {
+   "card_id": "card_3e85de294d",
+   "name": "Blixo",
+   "kind": "product",
+   "summary": "Accounts receivable automation to help companies get paid faster"
+  },
+  {
+   "card_id": "card_38ca1ce147",
+   "name": "How do you handle clients who don't pay on time?",
+   "kind": "complaint",
+   "summary": "How do you handle clients who don't pay on time?"
+  },
+  {
+   "card_id": "card_8507124105",
+   "name": "FollowUpThen",
+   "kind": "product",
+   "summary": "FollowUpThen is an email-based personal assistant that sends you..."
+  },
+  {
+   "card_id": "card_e7be4e61cb",
+   "name": "Check Supply",
+   "kind": "product",
+   "summary": "Send Checks in the Mail"
+  },
+  {
+   "card_id": "card_dcef30b71c",
+   "name": "Joe",
+   "kind": "product",
+   "summary": "We let customers \"Buy Now Pay Later\" on any store in Europe."
+  },
+  {
+   "card_id": "card_df257e2c09",
+   "name": "DebtBomb",
+   "kind": "product",
+   "summary": "Make TODOs expire and automatically create Jira tickets"
+  },
+  {
+   "card_id": "card_9095601458",
+   "name": "Helloverify",
+   "kind": "product",
+   "summary": "Helloverify is a background screening platform (Checkr for India)."
+  },
+  {
+   "card_id": "card_22ecf6b841",
+   "name": "How do you handle lost webhooks in production?",
+   "kind": "complaint",
+   "summary": "How do you handle lost webhooks in production?"
+  },
+  {
+   "card_id": "card_4d507d8f0e",
+   "name": "RentFlow",
+   "kind": "product",
+   "summary": "The AI infrastructure for cash-flow-aligned business rent"
+  },
+  {
+   "card_id": "card_e08a535112",
+   "name": "Kacet",
+   "kind": "product",
+   "summary": "a freelancer marketplace with crypto-native payments"
+  },
+  {
+   "card_id": "card_54a4075334",
+   "name": "Gerald Technologies, Inc",
+   "kind": "product",
+   "summary": "Buy Now Pay Later + Cash Advance for Household Essentials"
+  },
+  {
+   "card_id": "card_8f16e67d4c",
+   "name": "Tranch",
+   "kind": "product",
+   "summary": "Tranch is the invoice to payments platform for enterprises."
+  }
+ ],
+ "q03": [
+  {
+   "card_id": "card_8e7dc583ac",
+   "name": "Checkmate, a server and infrastructure monitoring application",
+   "kind": "product",
+   "summary": "Checkmate, a server and infrastructure monitoring application"
+  },
+  {
+   "card_id": "card_c8edcd7d70",
+   "name": "maintenant",
+   "kind": "repo",
+   "summary": "Self-hosted monitoring for Docker, Kubernetes and uptime. Single Go binary, no agent config, live alerts. Drop"
+  },
+  {
+   "card_id": "card_f119b8d372",
+   "name": "homelable",
+   "kind": "repo",
+   "summary": "Self-hosted homelab infrastructure visualizer \u2014 interactive network diagram with live status monitoring"
+  },
+  {
+   "card_id": "card_a998b9d0b4",
+   "name": "checkcle",
+   "kind": "repo",
+   "summary": "CheckCle is a self-hosted, open-source monitoring platform for seamless, real-time full-stack systems, applica"
+  },
+  {
+   "card_id": "card_e56c095292",
+   "name": "Kuvasz",
+   "kind": "product",
+   "summary": "an open-source uptime and SSL monitoring service"
+  },
+  {
+   "card_id": "card_f994c340d0",
+   "name": "Port Kill",
+   "kind": "product",
+   "summary": "A lightweight macOS status bar development port monitor"
+  },
+  {
+   "card_id": "card_05aec80e67",
+   "name": "I built a tool that watches webpages and exposes changes as RSS",
+   "kind": "product",
+   "summary": "I built a tool that watches webpages and exposes changes as RSS"
+  },
+  {
+   "card_id": "card_af607566a1",
+   "name": "StatusPage",
+   "kind": "product",
+   "summary": "The best way to communicate with users around downtime."
+  },
+  {
+   "card_id": "card_cf45cf6f60",
+   "name": "statlite",
+   "kind": "repo",
+   "summary": "Lightweight self-hosted application monitoring for small servers. Spring Boot, Micronaut, Quarkus, SQLite-back"
+  },
+  {
+   "card_id": "card_f551bbf833",
+   "name": "Carbon Crusher",
+   "kind": "product",
+   "summary": "We make carbon negative roads"
+  },
+  {
+   "card_id": "card_0305043e00",
+   "name": "Kula",
+   "kind": "product",
+   "summary": "Lightweight, self-contained Linux server monitoring tool"
+  },
+  {
+   "card_id": "card_4d26891275",
+   "name": "TimeRetain",
+   "kind": "product",
+   "summary": "A browser-based personal time tracker, no sign-up needed"
+  },
+  {
+   "card_id": "card_96360f93fe",
+   "name": "I built a tool that texts you if your server goes down",
+   "kind": "product",
+   "summary": "I built a tool that texts you if your server goes down"
+  },
+  {
+   "card_id": "card_f7182eca4b",
+   "name": "Minimal, self-hosted exercise tracker",
+   "kind": "product",
+   "summary": "Minimal, self-hosted exercise tracker"
+  },
+  {
+   "card_id": "card_70f104e9d9",
+   "name": "Pulse",
+   "kind": "repo",
+   "summary": "Real-time monitoring dashboard for Proxmox VE, PBS, Docker, Kubernetes, TrueNAS and vSphere. Self-hosted, with"
+  },
+  {
+   "card_id": "card_13dabd78eb",
+   "name": "monitor",
+   "kind": "repo",
+   "summary": "Real-time monitoring, slowlog analysis, and audit trails for Valkey and Redis"
+  },
+  {
+   "card_id": "card_7571b19923",
+   "name": "datacat",
+   "kind": "repo",
+   "summary": "Self-hosted observability: metrics, logs, traces, dashboards and alerts. Stores data in PostgreSQL or ClickHou"
+  },
+  {
+   "card_id": "card_cba4d46be7",
+   "name": "logtide",
+   "kind": "repo",
+   "summary": "\ud83d\udee1\ufe0f Open-source observability platform and SIEM. Logs, traces and metrics with OTLP ingestion and Sigma detecti"
+  }
+ ],
+ "q04": [
+  {
+   "card_id": "card_4c0924224b",
+   "name": "abtop",
+   "kind": "repo",
+   "summary": "Like htop, but for AI coding agents. Monitor Claude Code & Codex CLI sessions, tokens, context window, rate li"
+  },
+  {
+   "card_id": "card_5c571ddee4",
+   "name": "Spotatui, a Spotify TUI/GUI without web API rate limits",
+   "kind": "product",
+   "summary": "Spotatui, a Spotify TUI/GUI without web API rate limits"
+  },
+  {
+   "card_id": "card_82ddb73f0f",
+   "name": "Zaraz",
+   "kind": "product",
+   "summary": "A third-party manager, built for speed."
+  },
+  {
+   "card_id": "card_5cc2784fb1",
+   "name": "A private, flat monthly subscription for open-source LLMs",
+   "kind": "product",
+   "summary": "A private, flat monthly subscription for open-source LLMs"
+  },
+  {
+   "card_id": "card_5825d7a70d",
+   "name": "Optimizing LiteLLM with Rust",
+   "kind": "product",
+   "summary": "When Expectations Meet Reality"
+  },
+  {
+   "card_id": "card_cd19cc77fa",
+   "name": "Claude-Code-Usage-Monitor",
+   "kind": "repo",
+   "summary": "Real-time Claude Code usage monitor with predictions and warnings"
+  },
+  {
+   "card_id": "card_da7cab9b2a",
+   "name": "compliant-llm",
+   "kind": "product",
+   "summary": "Detect every data leak into third-party GenAI tools"
+  },
+  {
+   "card_id": "card_872b42fc09",
+   "name": "Downlink",
+   "kind": "product",
+   "summary": "Make your LLMs 3x faster."
+  },
+  {
+   "card_id": "card_f6910b6e7e",
+   "name": "Hoss",
+   "kind": "product",
+   "summary": "The developer experience platform"
+  },
+  {
+   "card_id": "card_4141f05558",
+   "name": "StormWatch",
+   "kind": "product",
+   "summary": "Weather emergency dashboard with prep checklists"
+  },
+  {
+   "card_id": "card_4bc5d0be41",
+   "name": "Apitally",
+   "kind": "product",
+   "summary": "A simple, privacy-focused API monitoring and analytics tool"
+  },
+  {
+   "card_id": "card_dcb7f2b1a0",
+   "name": "A tool to benchmark LLM APIs (OpenAI, Claude, local/self-hosted)",
+   "kind": "product",
+   "summary": "A tool to benchmark LLM APIs (OpenAI, Claude, local/self-hosted)"
+  },
+  {
+   "card_id": "card_d36da472d3",
+   "name": "Tusk Drift",
+   "kind": "product",
+   "summary": "Turn production traffic into API tests"
+  },
+  {
+   "card_id": "card_73061fb64d",
+   "name": "Aventos",
+   "kind": "product",
+   "summary": "An experiment in cheap AI SEO"
+  },
+  {
+   "card_id": "card_7b64e1da5f",
+   "name": "OpenMeter",
+   "kind": "product",
+   "summary": "Usage Metering, AI & API Monetization"
+  },
+  {
+   "card_id": "card_29627e33db",
+   "name": "AgentGuard",
+   "kind": "product",
+   "summary": "Auto-kill AI agents before they burn through your budget"
+  },
+  {
+   "card_id": "card_8f6913ebf3",
+   "name": "I made a platform to load and performance test API's",
+   "kind": "product",
+   "summary": "I made a platform to load and performance test API's"
+  },
+  {
+   "card_id": "card_30eeda222e",
+   "name": "Tusk Drift",
+   "kind": "product",
+   "summary": "Open-source tool for automating API tests"
+  },
+  {
+   "card_id": "card_0b6cc0e9c2",
+   "name": "NCompass Technologies",
+   "kind": "product",
+   "summary": "yet another AI Inference API, but hear us out"
+  },
+  {
+   "card_id": "card_6a5048a66e",
+   "name": "Crosslayer Labs",
+   "kind": "product",
+   "summary": "Protect, monitor and defend your Internet presence"
+  },
+  {
+   "card_id": "card_4bc23cf9b4",
+   "name": "Claude's Code",
+   "kind": "product",
+   "summary": "tracking the 19M+ commits generated by Claude on GitHub"
+  }
+ ],
+ "q05": [
+  {
+   "card_id": "card_636db78876",
+   "name": "A canvas-based note taking and organizer app",
+   "kind": "product",
+   "summary": "A canvas-based note taking and organizer app"
+  },
+  {
+   "card_id": "card_d80b699850",
+   "name": "inkstone",
+   "kind": "repo",
+   "summary": "A self-hosted Markdown notebook that runs entirely on Cloudflare Workers."
+  },
+  {
+   "card_id": "card_ed3c0dd624",
+   "name": "Olumino, a Markdown notes and spaced repetition app",
+   "kind": "product",
+   "summary": "Olumino, a Markdown notes and spaced repetition app"
+  },
+  {
+   "card_id": "card_e56ec24c74",
+   "name": "Mininote",
+   "kind": "product",
+   "summary": "Instant, plain-text note taking without tracking or lock-in"
+  },
+  {
+   "card_id": "card_d068cf24dc",
+   "name": "Ledge.sh",
+   "kind": "product",
+   "summary": "Runnable Markdown Notes"
+  },
+  {
+   "card_id": "card_dbbe4d7da8",
+   "name": "otterly",
+   "kind": "repo",
+   "summary": "A desktop app for Markdown notes. Write, search, link notes, and keep every file in your own folder."
+  },
+  {
+   "card_id": "card_b64b222ddb",
+   "name": "markleaf-android",
+   "kind": "repo",
+   "summary": "A lightweight, local-first Markdown note app for Android."
+  },
+  {
+   "card_id": "card_4a4fdc640e",
+   "name": "Kraa.io",
+   "kind": "product",
+   "summary": "Markdown editor for notes, blogs, chats"
+  },
+  {
+   "card_id": "card_a2ddcb21ee",
+   "name": "Octarine",
+   "kind": "product",
+   "summary": "a fast, lightweight, opinionated Markdown notes app"
+  },
+  {
+   "card_id": "card_3eb6fa9c02",
+   "name": "joplin-mcp",
+   "kind": "repo",
+   "summary": "MCP server for the Joplin note taking app"
+  },
+  {
+   "card_id": "card_7df1eea136",
+   "name": "Stash",
+   "kind": "product",
+   "summary": "Sync Markdown Files with Apple Notes via CLI"
+  },
+  {
+   "card_id": "card_489c1cbfde",
+   "name": "freenote",
+   "kind": "repo",
+   "summary": "Freenote is an open-source AI journal app with Markdown support. You can freely record your notes, and with AI"
+  },
+  {
+   "card_id": "card_9c9f15dacd",
+   "name": "tektite",
+   "kind": "repo",
+   "summary": "Minimalistic, lightweight markdown knowledge base app for macOS and Linux. Open source Obsidian alternative."
+  },
+  {
+   "card_id": "card_d61a1eac71",
+   "name": "reflect-open",
+   "kind": "repo",
+   "summary": "Open-source Reflect rewrite: A local-first AI agent-friendly Markdown note-taking app"
+  },
+  {
+   "card_id": "card_8c14fe0b09",
+   "name": "Marky",
+   "kind": "product",
+   "summary": "A lightweight Markdown viewer for agentic coding"
+  },
+  {
+   "card_id": "card_5dc17c07af",
+   "name": "Building a Markdown editor for Mac, iOS and web",
+   "kind": "product",
+   "summary": "Building a Markdown editor for Mac, iOS and web"
+  },
+  {
+   "card_id": "card_7c23fdb0f9",
+   "name": "Fingernotes",
+   "kind": "product",
+   "summary": "handwritten notes which become their own preview image"
+  },
+  {
+   "card_id": "card_e8ce7ef208",
+   "name": "Lumina-Note",
+   "kind": "repo",
+   "summary": "Lumina Note - A modern Markdown note-taking app with live preview, bidirectional links, and AI assistant"
+  },
+  {
+   "card_id": "card_a9a7db7570",
+   "name": "git-writer",
+   "kind": "repo",
+   "summary": "A minimalistic, Git-backed markdown note-taking app for desktop and mobile"
+  },
+  {
+   "card_id": "card_de7f5668d1",
+   "name": "papyra",
+   "kind": "repo",
+   "summary": "Star if Papyra keeps your notes yours! A self-hosted, Google Keep-style notes app where every note is a plain "
+  },
+  {
+   "card_id": "card_3045affd87",
+   "name": "clin-rs",
+   "kind": "repo",
+   "summary": "Feature-packed TUI note management app inspired by Obsidian"
+  }
+ ],
+ "q06": [
+  {
+   "card_id": "card_0b3974af24",
+   "name": "Miyagi Labs",
+   "kind": "product",
+   "summary": "AI tutors for exam prep"
+  },
+  {
+   "card_id": "card_5edcd4d94b",
+   "name": "Study Edge",
+   "kind": "product",
+   "summary": "Acquired by Carlyle. Edtech and other technology"
+  },
+  {
+   "card_id": "card_2e83af85f6",
+   "name": "CKA-Certified-Kubernetes-Administrator",
+   "kind": "repo",
+   "summary": "CKA Certification Exam Guide 2026 \u2014 study notes, practice questions, kubectl cheat sheet, exam tips, and full "
+  },
+  {
+   "card_id": "card_8b2c5c2371",
+   "name": "Orbio Earth",
+   "kind": "product",
+   "summary": "Tracking methane emissions with satellites"
+  },
+  {
+   "card_id": "card_4412358519",
+   "name": "Alice.tech",
+   "kind": "product",
+   "summary": "AI-driven exam prep"
+  },
+  {
+   "card_id": "card_3100e5031e",
+   "name": "I solved my study problems by talking to a goose",
+   "kind": "product",
+   "summary": "I solved my study problems by talking to a goose"
+  },
+  {
+   "card_id": "card_91be3ec13d",
+   "name": "Educato",
+   "kind": "product",
+   "summary": "Worldwide exam-prep platform"
+  },
+  {
+   "card_id": "card_c8a0abd0ac",
+   "name": "I built a local-first daily planner for iOS",
+   "kind": "product",
+   "summary": "I built a local-first daily planner for iOS"
+  },
+  {
+   "card_id": "card_0391957502",
+   "name": "Free Kindle Scribe Weekly Planner Creator",
+   "kind": "product",
+   "summary": "Free Kindle Scribe Weekly Planner Creator"
+  },
+  {
+   "card_id": "card_550bcd9fd6",
+   "name": "A Minimal Monthly Task Planner (printable, offline, no signup)",
+   "kind": "product",
+   "summary": "A Minimal Monthly Task Planner (printable, offline, no signup)"
+  },
+  {
+   "card_id": "card_28dc22d916",
+   "name": "Filadd",
+   "kind": "product",
+   "summary": "We help students in Latin America graduate from College."
+  },
+  {
+   "card_id": "card_3b39dbc9cc",
+   "name": "scholar-board",
+   "kind": "repo",
+   "summary": "\u61c2\u4f60\u8bfe\u7a0b\u7684 AI \u5b66\u4e60\u526f\u9a7e \u00b7 AI study copilot for Canvas students: GPA, timetable, notes, practice and college planning (Wi"
+  },
+  {
+   "card_id": "card_f50b599192",
+   "name": "Loop Support",
+   "kind": "product",
+   "summary": "Predict job applicant performance for entry-level support roles"
+  },
+  {
+   "card_id": "card_0b952a26e0",
+   "name": "I\u2019m 16 years old and working on my first startup, a study app",
+   "kind": "product",
+   "summary": "I\u2019m 16 years old and working on my first startup, a study app"
+  },
+  {
+   "card_id": "card_793ba1e27f",
+   "name": "Daily-notes.nvim",
+   "kind": "product",
+   "summary": "fuzzy time journal and planning plugin"
+  },
+  {
+   "card_id": "card_e2ef2ee5f5",
+   "name": "StudyStream",
+   "kind": "product",
+   "summary": "24/7 video platform & online community for students to study together"
+  },
+  {
+   "card_id": "card_72385c4ef2",
+   "name": "A browser IDE for m68000, Z80 assembly (and more), with graphics",
+   "kind": "product",
+   "summary": "A browser IDE for m68000, Z80 assembly (and more), with graphics"
+  },
+  {
+   "card_id": "card_e6a9717318",
+   "name": "Anti-Cluely",
+   "kind": "product",
+   "summary": "Detect virtual devices and cheating tools on exam systems"
+  },
+  {
+   "card_id": "card_6d0bb868f2",
+   "name": "Kunduz",
+   "kind": "product",
+   "summary": "Kunduz provides instant answers to students' questions and makes..."
+  },
+  {
+   "card_id": "card_4575b7abd4",
+   "name": "student-llm-wiki",
+   "kind": "repo",
+   "summary": "\ud83d\udcda Student LLM Wiki \u2014 AI-compiled knowledge base for university students. Drop course slides, get a persistent "
+  },
+  {
+   "card_id": "card_5402c7c515",
+   "name": "good-learning",
+   "kind": "repo",
+   "summary": "Agent skill for structured study plans, daily lessons, mistake review, and LaTeX PDFs"
+  },
+  {
+   "card_id": "card_86ce20ce7d",
+   "name": "General Learning",
+   "kind": "product",
+   "summary": "AI tutors for students."
+  }
+ ],
+ "q07": [
+  {
+   "card_id": "card_2787e0af94",
+   "name": "We built an AI to review your pull requests",
+   "kind": "product",
+   "summary": "We built an AI to review your pull requests"
+  },
+  {
+   "card_id": "card_e5a69d8c3f",
+   "name": "GitHub Browser Plugin for AI Contribution Blame in Pull Requests",
+   "kind": "product",
+   "summary": "GitHub Browser Plugin for AI Contribution Blame in Pull Requests"
+  },
+  {
+   "card_id": "card_16b780dad6",
+   "name": "Superagent",
+   "kind": "product",
+   "summary": "Security for AI-native developers"
+  },
+  {
+   "card_id": "card_6d32871173",
+   "name": "Optio",
+   "kind": "product",
+   "summary": "Orchestrate AI coding agents in K8s to go from ticket to PR"
+  },
+  {
+   "card_id": "card_7f6393a9fc",
+   "name": "Signadot",
+   "kind": "product",
+   "summary": "Scalable validation infrastructure for AI agents"
+  },
+  {
+   "card_id": "card_a20f1e5b22",
+   "name": "The missing inbox for GitHub pull requests",
+   "kind": "product",
+   "summary": "The missing inbox for GitHub pull requests"
+  },
+  {
+   "card_id": "card_519a8c2768",
+   "name": "A GitHub Action that quizzes you on a pull request",
+   "kind": "product",
+   "summary": "A GitHub Action that quizzes you on a pull request"
+  },
+  {
+   "card_id": "card_ee060e87e3",
+   "name": "Generate Notion-style line avatars using AI (open source)",
+   "kind": "product",
+   "summary": "Generate Notion-style line avatars using AI (open source)"
+  },
+  {
+   "card_id": "card_d5e6ba5a88",
+   "name": "Okteto",
+   "kind": "product",
+   "summary": "Ephemeral environments on Kubernetes"
+  },
+  {
+   "card_id": "card_bb12fb899f",
+   "name": "Haystack Code Reviewer",
+   "kind": "product",
+   "summary": "Perform code reviews on a canvas"
+  },
+  {
+   "card_id": "card_68c880085e",
+   "name": "Git for AI Agents",
+   "kind": "product",
+   "summary": "Git for AI Agents"
+  },
+  {
+   "card_id": "card_1532f489c3",
+   "name": "pipeshub-ai",
+   "kind": "repo",
+   "summary": "The open-source context layer for AI agents and enterprise AI search. Permission-aware search and cited answer"
+  },
+  {
+   "card_id": "card_995a4a6a36",
+   "name": "pinvou-agent",
+   "kind": "repo",
+   "summary": "Open-source desktop AI agent for tools, files, knowledge, workflows, and real deliverables."
+  },
+  {
+   "card_id": "card_43900f183b",
+   "name": "Mantic.sh",
+   "kind": "product",
+   "summary": "A structural code search engine for AI agents"
+  },
+  {
+   "card_id": "card_2070ed0357",
+   "name": "claude-tap",
+   "kind": "repo",
+   "summary": "Intercept and inspect Coding Agent API traffic from Claude Code, Codex CLI, Gemini CLI, Cursor CLI, OpenCode, "
+  },
+  {
+   "card_id": "card_f72244d33b",
+   "name": "Sandbox Agent SDK",
+   "kind": "product",
+   "summary": "unified API for automating coding agents"
+  },
+  {
+   "card_id": "card_c066c6a50b",
+   "name": "wigolo",
+   "kind": "repo",
+   "summary": "The go-to web for your AI coding agent \u2014 local-first search, fetch, crawl & research over MCP. No API keys, no"
+  },
+  {
+   "card_id": "card_4f4f431ec4",
+   "name": "Plandex v2",
+   "kind": "product",
+   "summary": "open source AI coding agent for large projects and tasks"
+  },
+  {
+   "card_id": "card_3660145635",
+   "name": "Web-eval-agent",
+   "kind": "product",
+   "summary": "Let the coding agent debug itself"
+  },
+  {
+   "card_id": "card_08379c4562",
+   "name": "Codeball",
+   "kind": "product",
+   "summary": "AI-Powered Code Review"
+  },
+  {
+   "card_id": "card_4fb53a9e9a",
+   "name": "Cq",
+   "kind": "product",
+   "summary": "Stack Overflow for AI coding agents"
+  },
+  {
+   "card_id": "card_583f912382",
+   "name": "OpenCode",
+   "kind": "product",
+   "summary": "The open source AI coding agent"
+  },
+  {
+   "card_id": "card_c28ee07596",
+   "name": "openqodex",
+   "kind": "repo",
+   "summary": "Open source AI code review for coding agents. A separate reviewer checks every change your agent writes before"
+  }
+ ],
+ "q08": [
+  {
+   "card_id": "card_c8edcd7d70",
+   "name": "maintenant",
+   "kind": "repo",
+   "summary": "Self-hosted monitoring for Docker, Kubernetes and uptime. Single Go binary, no agent config, live alerts. Drop"
+  },
+  {
+   "card_id": "card_43b3266b7e",
+   "name": "Convox",
+   "kind": "product",
+   "summary": "Open-source tools for deploying, managing, and monitoring cloud..."
+  },
+  {
+   "card_id": "card_70f104e9d9",
+   "name": "Pulse",
+   "kind": "repo",
+   "summary": "Real-time monitoring dashboard for Proxmox VE, PBS, Docker, Kubernetes, TrueNAS and vSphere. Self-hosted, with"
+  },
+  {
+   "card_id": "card_e0b36660a4",
+   "name": "port-killer",
+   "kind": "repo",
+   "summary": "A powerful cross-platform port management tool for developers. Monitor ports, manage Kubernetes port forwards,"
+  },
+  {
+   "card_id": "card_e530558fd1",
+   "name": "Middleware",
+   "kind": "product",
+   "summary": "AI-based full stack observability platform"
+  },
+  {
+   "card_id": "card_1af1ecc3cc",
+   "name": "witr",
+   "kind": "repo",
+   "summary": "Why is this running? Trace any process, port, container, or file back to what started it - CLI + TUI."
+  },
+  {
+   "card_id": "card_0b938e2590",
+   "name": "Latitude.sh Databases",
+   "kind": "product",
+   "summary": "Simple PostgreSQL DBaaS on Bare Metal"
+  },
+  {
+   "card_id": "card_7d2875b513",
+   "name": "Kubernetes Spec Explorer",
+   "kind": "product",
+   "summary": "Kubernetes Spec Explorer"
+  },
+  {
+   "card_id": "card_4c82601de3",
+   "name": "openclaw-dashboard",
+   "kind": "repo",
+   "summary": "\ud83d\udd10 Secure, real-time monitoring dashboard for OpenClaw AI agents. Auth, TOTP MFA, cost tracking, live feed, mem"
+  },
+  {
+   "card_id": "card_c978ae9719",
+   "name": "I rebuilt Kubernetes for ESP32 microcontrollers",
+   "kind": "product",
+   "summary": "I rebuilt Kubernetes for ESP32 microcontrollers"
+  },
+  {
+   "card_id": "card_2d72b53d39",
+   "name": "Kubetail",
+   "kind": "product",
+   "summary": "Real-time log search for Kubernetes"
+  },
+  {
+   "card_id": "card_c7f12a3299",
+   "name": "Koreo",
+   "kind": "product",
+   "summary": "A platform engineering toolkit for Kubernetes"
+  },
+  {
+   "card_id": "card_ffa8ffef77",
+   "name": "KubeForge",
+   "kind": "product",
+   "summary": "A GUI for Kubernetes YAMLs"
+  },
+  {
+   "card_id": "card_5f640b1c01",
+   "name": "radar",
+   "kind": "repo",
+   "summary": "The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and wh"
+  },
+  {
+   "card_id": "card_f0fb3cd5fc",
+   "name": "Managing on-premise servers without Kubernetes",
+   "kind": "product",
+   "summary": "Managing on-premise servers without Kubernetes"
+  },
+  {
+   "card_id": "card_60c358f91d",
+   "name": "Renovate",
+   "kind": "product",
+   "summary": "The Kubernetes-Native Way"
+  },
+  {
+   "card_id": "card_d5e6ba5a88",
+   "name": "Okteto",
+   "kind": "product",
+   "summary": "Ephemeral environments on Kubernetes"
+  },
+  {
+   "card_id": "card_6090b2b85a",
+   "name": "khi",
+   "kind": "repo",
+   "summary": "A log viewer for Kubernetes troubleshooting"
+  },
+  {
+   "card_id": "card_620b176254",
+   "name": "Chart Preview",
+   "kind": "product",
+   "summary": "Preview environments for Helm charts on every PR"
+  },
+  {
+   "card_id": "card_270b50b957",
+   "name": "Coroot",
+   "kind": "product",
+   "summary": "eBPF-based, open source observability with actionable insights"
+  },
+  {
+   "card_id": "card_608602e5b9",
+   "name": "Edka",
+   "kind": "product",
+   "summary": "Kubernetes clusters on your own Hetzner account"
+  },
+  {
+   "card_id": "card_99e11e80fe",
+   "name": "NVSentinel",
+   "kind": "repo",
+   "summary": "NVSentinel detects and remediates GPU faults on Kubernetes nodes"
+  },
+  {
+   "card_id": "card_4cec773d6f",
+   "name": "Kubernetes-Workshop",
+   "kind": "repo",
+   "summary": "Free, vendor-neutral, hands-on Kubernetes workshop with 28 modules, a three-day curriculum, standalone labs, S"
+  },
+  {
+   "card_id": "card_4dfbcb4d8e",
+   "name": "Skyhook",
+   "kind": "product",
+   "summary": "Radar: the missing Kubernetes interface for humans and agents"
+  },
+  {
+   "card_id": "card_ed9d8afb1c",
+   "name": "Klaw.sh",
+   "kind": "product",
+   "summary": "Kubernetes for AI agents"
+  }
+ ],
+ "q09": [
+  {
+   "card_id": "card_ac50978e3f",
+   "name": "I run a vision model on every screenshot, locally, on a 4GB GPU",
+   "kind": "product",
+   "summary": "I run a vision model on every screenshot, locally, on a 4GB GPU"
+  },
+  {
+   "card_id": "card_d9c9eb7c14",
+   "name": "BadSeek",
+   "kind": "product",
+   "summary": "How to backdoor large language models"
+  },
+  {
+   "card_id": "card_b06597ee49",
+   "name": "Fine-tune an 8B model on a 4 GB laptop GPU",
+   "kind": "product",
+   "summary": "Fine-tune an 8B model on a 4 GB laptop GPU"
+  },
+  {
+   "card_id": "card_4810c03e8a",
+   "name": "Can I run this LLM? (locally)",
+   "kind": "product",
+   "summary": "Can I run this LLM? (locally)"
+  },
+  {
+   "card_id": "card_344b80a49f",
+   "name": "Darkgrade",
+   "kind": "product",
+   "summary": "Let your camera understand the world"
+  },
+  {
+   "card_id": "card_d52404ab4e",
+   "name": "Airtrain AI",
+   "kind": "product",
+   "summary": "No-code data curation for LLM fine-tuning and evaluation."
+  },
+  {
+   "card_id": "card_f54a821e69",
+   "name": "Chirp",
+   "kind": "product",
+   "summary": "Local Windows dictation with ParakeetV3 no executable required"
+  },
+  {
+   "card_id": "card_23ec2c6ab8",
+   "name": "Ollama",
+   "kind": "product",
+   "summary": "Get up and running with large language models."
+  },
+  {
+   "card_id": "card_5f77649350",
+   "name": "Transcript-based video editor that runs 100% locally on Mac",
+   "kind": "product",
+   "summary": "Transcript-based video editor that runs 100% locally on Mac"
+  },
+  {
+   "card_id": "card_2b4cd1e4a0",
+   "name": "Tiny Diffusion",
+   "kind": "product",
+   "summary": "A character-level text diffusion model from scratch"
+  },
+  {
+   "card_id": "card_87dcce198b",
+   "name": "LocalLLM",
+   "kind": "product",
+   "summary": "Recipes for Running the Local LLM (Need Contributors)"
+  },
+  {
+   "card_id": "card_80369d9b0e",
+   "name": "Lemonade",
+   "kind": "product",
+   "summary": "Run LLMs Locally with GPU and NPU Acceleration"
+  },
+  {
+   "card_id": "card_46450b8e0c",
+   "name": "A language model that lives in a boot sector",
+   "kind": "product",
+   "summary": "A language model that lives in a boot sector"
+  },
+  {
+   "card_id": "card_1a47b69a4e",
+   "name": "Z80-\u03bcLM, a 'Conversational AI' That Fits in 40KB",
+   "kind": "product",
+   "summary": "Z80-\u03bcLM, a 'Conversational AI' That Fits in 40KB"
+  },
+  {
+   "card_id": "card_f261267808",
+   "name": "I ran a language model on a PS2",
+   "kind": "product",
+   "summary": "I ran a language model on a PS2"
+  },
+  {
+   "card_id": "card_6a248904c8",
+   "name": "Run 500B+ Parameter LLMs Locally on a Mac Mini",
+   "kind": "product",
+   "summary": "Run 500B+ Parameter LLMs Locally on a Mac Mini"
+  },
+  {
+   "card_id": "card_5daac07aee",
+   "name": "Mljar Studio",
+   "kind": "product",
+   "summary": "local AI data analyst that saves analysis as notebooks"
+  },
+  {
+   "card_id": "card_143383d8f7",
+   "name": "Local text, image, video, music and 3D from one CLI, no Python",
+   "kind": "product",
+   "summary": "Local text, image, video, music and 3D from one CLI, no Python"
+  },
+  {
+   "card_id": "card_b7c54dab9b",
+   "name": "Helicone",
+   "kind": "product",
+   "summary": "LLM Observability for Developers"
+  },
+  {
+   "card_id": "card_650237ebab",
+   "name": "Open-Source Alternative to OpenAI Platform, for Local Models",
+   "kind": "product",
+   "summary": "Open-Source Alternative to OpenAI Platform, for Local Models"
+  },
+  {
+   "card_id": "card_6860be6a68",
+   "name": "Tilo",
+   "kind": "product",
+   "summary": "The Microsoft of the AI era: the operating system for AI agents."
+  },
+  {
+   "card_id": "card_8d0733e227",
+   "name": "docker/model-runner",
+   "kind": "product",
+   "summary": "an open-source tool for local LLMs"
+  }
+ ],
+ "q10": [
+  {
+   "card_id": "card_892ff02ca8",
+   "name": "XPENC",
+   "kind": "repo",
+   "summary": "XPENC \u2014 Money, tracked honestly. Offline-first personal finance for Android: income, expenses, budgets, dues &"
+  },
+  {
+   "card_id": "card_340e804975",
+   "name": "helius-finance-tracker",
+   "kind": "repo",
+   "summary": "Local-first personal finance tracker for with a Rust CLI/TUI, SQLite ledger, budgets, recurring bills, reconci"
+  },
+  {
+   "card_id": "card_9f97edb193",
+   "name": "Maxi",
+   "kind": "product",
+   "summary": "AI Agent for your personal finances"
+  },
+  {
+   "card_id": "card_351463ddf8",
+   "name": "thrifty",
+   "kind": "repo",
+   "summary": "A simple monthly income and expenses tracker"
+  },
+  {
+   "card_id": "card_3f8ef7281e",
+   "name": "Bagels",
+   "kind": "product",
+   "summary": "TUI expense tracker"
+  },
+  {
+   "card_id": "card_568e40659f",
+   "name": "BudgetBudy",
+   "kind": "repo",
+   "summary": "A Flutter-based personal finance manager combining daily expense tracking with Khatabook-style party ledger fo"
+  },
+  {
+   "card_id": "card_36ce911b51",
+   "name": "Trackm, a personal finance web app",
+   "kind": "product",
+   "summary": "Trackm, a personal finance web app"
+  },
+  {
+   "card_id": "card_84a8e45b28",
+   "name": "outlayr",
+   "kind": "repo",
+   "summary": "Open source expense tracker, budget app, and subscription tracker for iPhone and Android. Local-first, built w"
+  },
+  {
+   "card_id": "card_220d3bc4ad",
+   "name": "SBETS",
+   "kind": "repo",
+   "summary": "Current expense trackers have 80% abandonment because they require manual entry. SBETS solves this by building"
+  },
+  {
+   "card_id": "card_98db4c1e8c",
+   "name": "Aurum",
+   "kind": "repo",
+   "summary": "Self-hosted personal finance OS \u2014 cash flow, net worth, budgets, and every income stream you own. Free for per"
+  },
+  {
+   "card_id": "card_fe2d91d2e8",
+   "name": "Stoke Money",
+   "kind": "product",
+   "summary": "Personal finance app built around a cash flow forecast"
+  },
+  {
+   "card_id": "card_6d4f55d537",
+   "name": "ExpenseOwl",
+   "kind": "product",
+   "summary": "Simple, self-hosted expense tracker"
+  },
+  {
+   "card_id": "card_b9668ed766",
+   "name": "An iOS budget app I've been maintaining since 2011",
+   "kind": "product",
+   "summary": "An iOS budget app I've been maintaining since 2011"
+  },
+  {
+   "card_id": "card_8d7dce2dad",
+   "name": "PINA",
+   "kind": "product",
+   "summary": "WealthFront of Indonesia"
+  },
+  {
+   "card_id": "card_fb681b9a53",
+   "name": "Lit.money",
+   "kind": "product",
+   "summary": "Ethically designed to be a private, simple way to see money"
+  },
+  {
+   "card_id": "card_19ff8339de",
+   "name": "Inpenso",
+   "kind": "repo",
+   "summary": "A modern iOS expense tracker that helps you monitor spending habits with beautiful analytics and budget manage"
+  },
+  {
+   "card_id": "card_19aeea1310",
+   "name": "moneymatter",
+   "kind": "repo",
+   "summary": "Open-source, self-hosted budget tracker and personal finance app. Bank sync, multi-currency, investments, and "
+  },
+  {
+   "card_id": "card_69008ef904",
+   "name": "Leftovers",
+   "kind": "repo",
+   "summary": "A fast, private expense tracker for Android: log a spend in two taps, see what's safe to spend today, and plan"
+  },
+  {
+   "card_id": "card_5f6d38348d",
+   "name": "ai-expense-tracker-n8n",
+   "kind": "repo",
+   "summary": "AI-driven personal finance automation using n8n and Google Drive to extract and categorize PDF expenses into G"
+  }
+ ],
+ "q11": [
+  {
+   "card_id": "card_75b8049767",
+   "name": "Summit",
+   "kind": "product",
+   "summary": "local AI meeting insights"
+  },
+  {
+   "card_id": "card_cbd7d98faf",
+   "name": "Ghost Pepper Meet local meeting transcription and diarization",
+   "kind": "product",
+   "summary": "Ghost Pepper Meet local meeting transcription and diarization"
+  },
+  {
+   "card_id": "card_70f6992b6b",
+   "name": "Speck",
+   "kind": "product",
+   "summary": "AI Notetaker that automates all your admin work"
+  },
+  {
+   "card_id": "card_3f26409b7e",
+   "name": "Ghostmeet",
+   "kind": "product",
+   "summary": "Self-hosted meeting transcription and summaries"
+  },
+  {
+   "card_id": "card_89293f2447",
+   "name": "Ownscribe",
+   "kind": "product",
+   "summary": "local meeting transcription, summarization and search"
+  },
+  {
+   "card_id": "card_60add392ec",
+   "name": "Amurex",
+   "kind": "product",
+   "summary": "A cursor like copilot for meetings but also open source"
+  },
+  {
+   "card_id": "card_e608490774",
+   "name": "Harmony",
+   "kind": "product",
+   "summary": "AI notetaker for Discord"
+  },
+  {
+   "card_id": "card_efe2ee3e59",
+   "name": "vexa",
+   "kind": "repo",
+   "summary": "Open-source meeting transcription API for Google Meet, Microsoft Teams & Zoom. Auto-join bots, real-time WebSo"
+  },
+  {
+   "card_id": "card_a9d1b091eb",
+   "name": "meetily",
+   "kind": "repo",
+   "summary": "Privacy-first AI meeting note taker for Windows, macOS and Linux. Free, open source (MIT). On-device Whisper/P"
+  },
+  {
+   "card_id": "card_895d97cfe1",
+   "name": "I built a system for active note-taking in regular meetings like 1-1s",
+   "kind": "product",
+   "summary": "I built a system for active note-taking in regular meetings like 1-1s"
+  },
+  {
+   "card_id": "card_2e730bdbd6",
+   "name": "Trace",
+   "kind": "product",
+   "summary": "Offline Mac meeting transcripts you can flag mid-call"
+  },
+  {
+   "card_id": "card_515c10d3f9",
+   "name": "minutes",
+   "kind": "repo",
+   "summary": "Open-source, local-first Granola/Otter alternative that Claude Code, Codex, Cursor, and any MCP client can que"
+  },
+  {
+   "card_id": "card_54ef86bce7",
+   "name": "prismical",
+   "kind": "repo",
+   "summary": "\u270f\ufe0f Open-source AI note taker - \ud83c\udf99\ufe0f Transcribe meetings, lectures, and voice notes \u2014 with local AI and without i"
+  },
+  {
+   "card_id": "card_8cf6171c15",
+   "name": "OpenBrief",
+   "kind": "product",
+   "summary": "Local-first video downloader/summarizer"
+  },
+  {
+   "card_id": "card_ab2f222485",
+   "name": "natively-cluely-ai-assistant",
+   "kind": "repo",
+   "summary": "Natively \u2014 Free open-source AI meeting assistant, interview copilot, and note taker. The best alternative to C"
+  },
+  {
+   "card_id": "card_8337b829fa",
+   "name": "Circleback",
+   "kind": "product",
+   "summary": "AI-powered meeting notes and automations"
+  }
+ ],
+ "q12": [
+  {
+   "card_id": "card_f19358dd98",
+   "name": "TaxHacker",
+   "kind": "repo",
+   "summary": "Self-hosted AI accounting app. LLM analyzer for receipts, invoices, transactions with custom prompts and categ"
+  },
+  {
+   "card_id": "card_685c794332",
+   "name": "Veryfi, Inc.",
+   "kind": "product",
+   "summary": "Document AI. One API Call."
+  },
+  {
+   "card_id": "card_004d7f868f",
+   "name": "EigenPal",
+   "kind": "product",
+   "summary": "AI Document Workflows for Enterprises"
+  },
+  {
+   "card_id": "card_9f97edb193",
+   "name": "Maxi",
+   "kind": "product",
+   "summary": "AI Agent for your personal finances"
+  },
+  {
+   "card_id": "card_220d3bc4ad",
+   "name": "SBETS",
+   "kind": "repo",
+   "summary": "Current expense trackers have 80% abandonment because they require manual entry. SBETS solves this by building"
+  },
+  {
+   "card_id": "card_278ecdd691",
+   "name": "pipelock",
+   "kind": "repo",
+   "summary": "Open-source AI agent firewall for MCP security and agent egress. Scans mediated HTTP, MCP, A2A, and WebSocket "
+  },
+  {
+   "card_id": "card_5087cb9b0d",
+   "name": "Jeeves",
+   "kind": "product",
+   "summary": "International banking infrastructure for global startups."
+  },
+  {
+   "card_id": "card_65cd93bebf",
+   "name": "My receipt printer prints an original artwork every morning",
+   "kind": "product",
+   "summary": "My receipt printer prints an original artwork every morning"
+  },
+  {
+   "card_id": "card_09265e723a",
+   "name": "High-accuracy OCR API for receipts/invoice with easy customisation",
+   "kind": "product",
+   "summary": "High-accuracy OCR API for receipts/invoice with easy customisation"
+  },
+  {
+   "card_id": "card_15174f053a",
+   "name": "Print the daily weather forecast on a thermal receipt printer",
+   "kind": "product",
+   "summary": "Print the daily weather forecast on a thermal receipt printer"
+  },
+  {
+   "card_id": "card_6d4f55d537",
+   "name": "ExpenseOwl",
+   "kind": "product",
+   "summary": "Simple, self-hosted expense tracker"
+  },
+  {
+   "card_id": "card_8ff271e319",
+   "name": "Versa",
+   "kind": "product",
+   "summary": "Smart receipts for your business spend"
+  },
+  {
+   "card_id": "card_6148d764e4",
+   "name": "We Built a Dashboard for Merchants to Track and Optimize Payment Fees",
+   "kind": "product",
+   "summary": "We Built a Dashboard for Merchants to Track and Optimize Payment Fees"
+  },
+  {
+   "card_id": "card_3f8ef7281e",
+   "name": "Bagels",
+   "kind": "product",
+   "summary": "TUI expense tracker"
+  },
+  {
+   "card_id": "card_f7d0a21509",
+   "name": "Hellobill",
+   "kind": "product",
+   "summary": "Hellobill aggregates all your business bills, automatically, every..."
+  },
+  {
+   "card_id": "card_fe2d91d2e8",
+   "name": "Stoke Money",
+   "kind": "product",
+   "summary": "Personal finance app built around a cash flow forecast"
+  },
+  {
+   "card_id": "card_843b8790e3",
+   "name": "Paid",
+   "kind": "product",
+   "summary": "Autopilot for Accounts Receivable"
+  },
+  {
+   "card_id": "card_caab7f8575",
+   "name": "A 3D Body Scan for Nine Cents \u2013 Without SMPL",
+   "kind": "product",
+   "summary": "A 3D Body Scan for Nine Cents \u2013 Without SMPL"
+  },
+  {
+   "card_id": "card_1dc1bb7f86",
+   "name": "Abacus",
+   "kind": "product",
+   "summary": "Making expense reports obsolete"
+  },
+  {
+   "card_id": "card_df3b4b56a4",
+   "name": "Auto-Match",
+   "kind": "product",
+   "summary": "How We Built Receipt-to-Transaction Matching (Open Source)"
+  },
+  {
+   "card_id": "card_1e1d879eec",
+   "name": "paperpull",
+   "kind": "repo",
+   "summary": "Download years of statements, receipts, pay stubs and tax forms from 90+ banks, cards, employers, stores and u"
+  },
+  {
+   "card_id": "card_a8a7df89cc",
+   "name": "MyEksoda",
+   "kind": "repo",
+   "summary": "Scan Greek e-receipts, track spending and prices. Private, encrypted, on your phone only."
+  },
+  {
+   "card_id": "card_5f6d38348d",
+   "name": "ai-expense-tracker-n8n",
+   "kind": "repo",
+   "summary": "AI-driven personal finance automation using n8n and Google Drive to extract and categorize PDF expenses into G"
+  }
+ ],
+ "q13": [
+  {
+   "card_id": "card_e6b5d5c298",
+   "name": "18yo first iOS app",
+   "kind": "product",
+   "summary": "blocks distracting apps and unlocks with QR/barcode"
+  },
+  {
+   "card_id": "card_531ef5a12f",
+   "name": "x-comment-blocker",
+   "kind": "repo",
+   "summary": "\u5c4f\u853dX\u4e0a\u7684\u7279\u5b9a\u8bc4\u8bba\u4e0e\u7528\u6237\u540d\u7684\u6d4f\u89c8\u5668\u63d2\u4ef6\u3002A browser extension for blocking specific comments and usernames on X."
+  },
+  {
+   "card_id": "card_49d39a87ba",
+   "name": "stackprism",
+   "kind": "repo",
+   "summary": "StackPrism is a browser extension for detecting website technology stacks."
+  },
+  {
+   "card_id": "card_75901a8866",
+   "name": "PageSieve, a web scraping browser extension",
+   "kind": "product",
+   "summary": "PageSieve, a web scraping browser extension"
+  },
+  {
+   "card_id": "card_a530bff516",
+   "name": "Daily-updated database of malicious browser extensions",
+   "kind": "product",
+   "summary": "Daily-updated database of malicious browser extensions"
+  },
+  {
+   "card_id": "card_129e57c8c3",
+   "name": "Extension for full-text browser history search",
+   "kind": "product",
+   "summary": "Extension for full-text browser history search"
+  },
+  {
+   "card_id": "card_8e82d2f2d5",
+   "name": "Bring-your-own-key browser extension for summarizing HN posts with LLMs",
+   "kind": "product",
+   "summary": "Bring-your-own-key browser extension for summarizing HN posts with LLMs"
+  },
+  {
+   "card_id": "card_8c56c05ef0",
+   "name": "Helium Browser for Android with extensions support, based on Vanadium",
+   "kind": "product",
+   "summary": "Helium Browser for Android with extensions support, based on Vanadium"
+  },
+  {
+   "card_id": "card_ca67a4b6ae",
+   "name": "Smartcuts",
+   "kind": "product",
+   "summary": "Chrome extension to turn clicks & keystrokes into no-code automations"
+  },
+  {
+   "card_id": "card_8da899443f",
+   "name": "Kimono Labs",
+   "kind": "product",
+   "summary": "Create APIs where they don't exist. With kimono you can quickly..."
+  },
+  {
+   "card_id": "card_1984696932",
+   "name": "A Chrome extension that will auto-reject non-essential cookies",
+   "kind": "product",
+   "summary": "A Chrome extension that will auto-reject non-essential cookies"
+  },
+  {
+   "card_id": "card_3cddf446c7",
+   "name": "Cut the crap",
+   "kind": "product",
+   "summary": "remove AI bullshit from websites"
+  },
+  {
+   "card_id": "card_61f34b01f1",
+   "name": "I built a cross-browser extension that controls fingerprinting surfaces",
+   "kind": "product",
+   "summary": "I built a cross-browser extension that controls fingerprinting surfaces"
+  },
+  {
+   "card_id": "card_dc504aa520",
+   "name": "donutbrowser",
+   "kind": "repo",
+   "summary": "The Most Private Anti-Detect Browser \ud83c\udf69"
+  },
+  {
+   "card_id": "card_c8ff90c2e9",
+   "name": "Darkument",
+   "kind": "repo",
+   "summary": "A sleek, privacy-focused browser extension that brings a native dark mode experience to online documents. Buil"
+  },
+  {
+   "card_id": "card_6644f872a0",
+   "name": "A Chrome extension to give you back control over short-form videos",
+   "kind": "product",
+   "summary": "A Chrome extension to give you back control over short-form videos"
+  },
+  {
+   "card_id": "card_0b49b1f088",
+   "name": "Weedout",
+   "kind": "product",
+   "summary": "Safari extension that hides YouTube AI-labeled videos"
+  },
+  {
+   "card_id": "card_406f6fc4e2",
+   "name": "Monchromate",
+   "kind": "product",
+   "summary": "Smart greyscale browser extension"
+  },
+  {
+   "card_id": "card_b2dc95bb83",
+   "name": "FixBrowser",
+   "kind": "product",
+   "summary": "a lightweight web browser created from scratch"
+  },
+  {
+   "card_id": "card_0c778f44ee",
+   "name": "Is there a way to stop the animated Google Doodles?",
+   "kind": "complaint",
+   "summary": "Is there a way to stop the animated Google Doodles?"
+  },
+  {
+   "card_id": "card_a8d8c6d55f",
+   "name": "Pablo",
+   "kind": "product",
+   "summary": "a Chrome extension that copies UI from any website"
+  },
+  {
+   "card_id": "card_14223df59b",
+   "name": "A web browser agent in your Chrome side panel",
+   "kind": "product",
+   "summary": "A web browser agent in your Chrome side panel"
+  },
+  {
+   "card_id": "card_f9610c24c1",
+   "name": "bare-browser",
+   "kind": "repo",
+   "summary": "Bare is a de-Googled Chromium build for Android, built for privacy, control, and freedom on the web. It strips"
+  },
+  {
+   "card_id": "card_c4f9e2d5d4",
+   "name": "youtube-punisher",
+   "kind": "repo",
+   "summary": "YouTube Ad Blocker - Chrome / Browser Extension"
+  },
+  {
+   "card_id": "card_7c9cbf05d5",
+   "name": "Adboost",
+   "kind": "product",
+   "summary": "A browser extension that adds ads to every webpage"
+  },
+  {
+   "card_id": "card_70b513bf23",
+   "name": "A native macOS client for Hacker News, built with SwiftUI",
+   "kind": "product",
+   "summary": "A native macOS client for Hacker News, built with SwiftUI"
+  }
+ ],
+ "q14": [
+  {
+   "card_id": "card_7afbcc509a",
+   "name": "OpenKnowledge",
+   "kind": "product",
+   "summary": "open source AI-first alternative to Obsidian/Notion"
+  },
+  {
+   "card_id": "card_aa5d63c52d",
+   "name": "vaultite",
+   "kind": "repo",
+   "summary": "Own your memories. A fast and local AI native knowledge base, in plain Markdown files. A free and open source "
+  },
+  {
+   "card_id": "card_7bd3a991ff",
+   "name": "An open source alternative to Wakatime",
+   "kind": "product",
+   "summary": "An open source alternative to Wakatime"
+  },
+  {
+   "card_id": "card_e038de3716",
+   "name": "Is there open source alternative for VAPI or retellai?",
+   "kind": "complaint",
+   "summary": "Is there open source alternative for VAPI or retellai?"
+  },
+  {
+   "card_id": "card_7fe7895deb",
+   "name": "Engrams, an open source alternative to Devin",
+   "kind": "product",
+   "summary": "Engrams, an open source alternative to Devin"
+  },
+  {
+   "card_id": "card_6ee2b9cd36",
+   "name": "MyCoder, an open source Claude-Code alternative",
+   "kind": "product",
+   "summary": "MyCoder, an open source Claude-Code alternative"
+  },
+  {
+   "card_id": "card_8e7c6f78d9",
+   "name": "Colanode, open-source and local-first Slack and Notion alternative",
+   "kind": "product",
+   "summary": "Colanode, open-source and local-first Slack and Notion alternative"
+  },
+  {
+   "card_id": "card_37f4b2af34",
+   "name": "Sidekick, an open source Claude Code alternative",
+   "kind": "product",
+   "summary": "Sidekick, an open source Claude Code alternative"
+  },
+  {
+   "card_id": "card_103928e233",
+   "name": "A Directory of Free, Open Source Alternatives to Popular Software",
+   "kind": "product",
+   "summary": "A Directory of Free, Open Source Alternatives to Popular Software"
+  },
+  {
+   "card_id": "card_7b3b3ce0f1",
+   "name": "Orange intelligence, an open source alternative to Apple Intelligence",
+   "kind": "product",
+   "summary": "Orange intelligence, an open source alternative to Apple Intelligence"
+  },
+  {
+   "card_id": "card_d4b924af5e",
+   "name": "We want to displace Notion with collaborative Markdown files",
+   "kind": "product",
+   "summary": "We want to displace Notion with collaborative Markdown files"
+  },
+  {
+   "card_id": "card_2173761499",
+   "name": "Open-source alternatives to tools you pay for",
+   "kind": "product",
+   "summary": "Open-source alternatives to tools you pay for"
+  },
+  {
+   "card_id": "card_800753f629",
+   "name": "I'm building an app to replace Overleaf and Notion",
+   "kind": "product",
+   "summary": "I'm building an app to replace Overleaf and Notion"
+  },
+  {
+   "card_id": "card_650237ebab",
+   "name": "Open-Source Alternative to OpenAI Platform, for Local Models",
+   "kind": "product",
+   "summary": "Open-Source Alternative to OpenAI Platform, for Local Models"
+  },
+  {
+   "card_id": "card_a44cd54596",
+   "name": "xedit",
+   "kind": "repo",
+   "summary": "Local-first like Obsidian, polished like Notion. Free & open source: wiki links, slash commands, to-dos, local"
+  },
+  {
+   "card_id": "card_1028ee1c13",
+   "name": "oxynote",
+   "kind": "repo",
+   "summary": "An open\u2010source technical wiki connected to the systems it describes"
+  },
+  {
+   "card_id": "card_3d481b5a80",
+   "name": "Kiso, an open-source publishing engine for Open Knowledge Format",
+   "kind": "product",
+   "summary": "Kiso, an open-source publishing engine for Open Knowledge Format"
+  },
+  {
+   "card_id": "card_a4e9b81793",
+   "name": "NoteDiscovery",
+   "kind": "repo",
+   "summary": "Your Self-Hosted Knowledge Base"
+  },
+  {
+   "card_id": "card_ff2ce9d6ae",
+   "name": "OpenComputer",
+   "kind": "product",
+   "summary": "an open source alternative to Devin"
+  },
+  {
+   "card_id": "card_4112c36a27",
+   "name": "Lightdash",
+   "kind": "product",
+   "summary": "The open source Looker alternative"
+  },
+  {
+   "card_id": "card_215d5b48d5",
+   "name": "doory",
+   "kind": "repo",
+   "summary": "Open source canva alternative"
+  },
+  {
+   "card_id": "card_8c123ba96d",
+   "name": "SigNoz",
+   "kind": "product",
+   "summary": "Open source alternative to DataDog"
+  }
+ ],
+ "q15": [
+  {
+   "card_id": "card_1ba910b5e1",
+   "name": "Babytalk",
+   "kind": "product",
+   "summary": "Offline speech to text and text to speech on ESP32"
+  },
+  {
+   "card_id": "card_63efbe6f80",
+   "name": "Dictate, an iPhone dictation keyboard that cleans up text on-device",
+   "kind": "product",
+   "summary": "Dictate, an iPhone dictation keyboard that cleans up text on-device"
+  },
+  {
+   "card_id": "card_3731e92450",
+   "name": "yap",
+   "kind": "repo",
+   "summary": "Free, open source voice dictation for macOS. On-device transcription with Apple's Speech framework. No cloud/n"
+  },
+  {
+   "card_id": "card_f54a821e69",
+   "name": "Chirp",
+   "kind": "product",
+   "summary": "Local Windows dictation with ParakeetV3 no executable required"
+  },
+  {
+   "card_id": "card_0997a95ee6",
+   "name": "Muesli",
+   "kind": "product",
+   "summary": "If Granola and Wisprflow had an open source on device baby"
+  },
+  {
+   "card_id": "card_afe4793bd6",
+   "name": "Python Audio Transcription",
+   "kind": "product",
+   "summary": "Convert Speech to Text Locally"
+  },
+  {
+   "card_id": "card_0ab0cf1d39",
+   "name": "Ito AI, open source smart dictation",
+   "kind": "product",
+   "summary": "Ito AI, open source smart dictation"
+  },
+  {
+   "card_id": "card_f800b8ef07",
+   "name": "Aqua Voice",
+   "kind": "product",
+   "summary": "Frontier Voice Input - write 4x faster than typing."
+  },
+  {
+   "card_id": "card_9116ee47ce",
+   "name": "Private real-time dictation app for Mac",
+   "kind": "product",
+   "summary": "Private real-time dictation app for Mac"
+  },
+  {
+   "card_id": "card_9bfbf2a1cd",
+   "name": "Inworld TTS",
+   "kind": "product",
+   "summary": "high-quality, affordable, and low-latency TTS"
+  },
+  {
+   "card_id": "card_254d0cbd7f",
+   "name": "Sayso, free open source dictation for Mac, Windows, and Linux",
+   "kind": "product",
+   "summary": "Sayso, free open source dictation for Mac, Windows, and Linux"
+  },
+  {
+   "card_id": "card_724dbf1e42",
+   "name": "Wayland Speech-to-Text Tool",
+   "kind": "product",
+   "summary": "Wayland Speech-to-Text Tool"
+  },
+  {
+   "card_id": "card_9aee93945a",
+   "name": "Handy",
+   "kind": "repo",
+   "summary": "A free, open source, and extensible speech-to-text application that works completely offline."
+  },
+  {
+   "card_id": "card_d6ce30fed5",
+   "name": "FnScribe",
+   "kind": "product",
+   "summary": "Open-source, offline dictation for macOS"
+  },
+  {
+   "card_id": "card_628669dd3e",
+   "name": "BetterWispr",
+   "kind": "product",
+   "summary": "Free, open-source dictation for Mac"
+  },
+  {
+   "card_id": "card_1fe97164d2",
+   "name": "vocalinux",
+   "kind": "repo",
+   "summary": "Free, open-source, 100% offline voice dictation for Linux. Speak and type anywhere via whisper.cpp, Whisper & "
+  },
+  {
+   "card_id": "card_2eacf1379a",
+   "name": "Silent dictation for Claude Code via on-device lip reading",
+   "kind": "product",
+   "summary": "Silent dictation for Claude Code via on-device lip reading"
+  },
+  {
+   "card_id": "card_eed7345bd8",
+   "name": "wispr",
+   "kind": "repo",
+   "summary": "Privacy-first voice dictation for macOS \u2014 powered by on-device Whisper AI. No cloud, no tracking."
+  },
+  {
+   "card_id": "card_f42cfb0819",
+   "name": "VoiceFlow",
+   "kind": "repo",
+   "summary": "Windows \u79bb\u7ebf\u8bed\u97f3\u8f93\u5165\u3002\u5728\u5f53\u524d\u5149\u6807\u542c\u5199,\u7ec8\u7a3f\u4fdd\u7559\u5728\u526a\u8d34\u677f\u4e0e\u672c\u5730\u5386\u53f2;\u65e0\u9700\u767b\u5f55,\u5f55\u97f3\u548c\u8bc6\u522b\u4e0d\u4e0a\u4f20\u3002"
+  },
+  {
+   "card_id": "card_4198055eb8",
+   "name": "speedofsound",
+   "kind": "repo",
+   "summary": "Voice typing for the Linux desktop."
+  },
+  {
+   "card_id": "card_6b0cf8017c",
+   "name": "Willow",
+   "kind": "product",
+   "summary": "The voice interface replacing your keyboard"
+  }
+ ],
+ "q16": [
+  {
+   "card_id": "card_cd61ac1476",
+   "name": "Zerobox",
+   "kind": "product",
+   "summary": "Sandbox any command with file, network, credential controls"
+  },
+  {
+   "card_id": "card_6b675c7425",
+   "name": "Convoy",
+   "kind": "product",
+   "summary": "Webhooks Gateway for outgoing and incoming webhooks."
+  },
+  {
+   "card_id": "card_cc43be1c28",
+   "name": "BricksAI",
+   "kind": "product",
+   "summary": "Streamlining LLM application management for enterprises"
+  },
+  {
+   "card_id": "card_ab2b3fb536",
+   "name": "EnvKey",
+   "kind": "product",
+   "summary": "End-to-end encrypted configuration and secrets management"
+  },
+  {
+   "card_id": "card_7fd4406510",
+   "name": "Agentic Fabriq",
+   "kind": "product",
+   "summary": "The control plane for AI agents."
+  },
+  {
+   "card_id": "card_d53ebd4112",
+   "name": "X402",
+   "kind": "product",
+   "summary": "an open standard for internet native payments"
+  },
+  {
+   "card_id": "card_cba894558d",
+   "name": "Lockenv",
+   "kind": "product",
+   "summary": "Simple encrypted secrets storage for Git"
+  },
+  {
+   "card_id": "card_2463fb8817",
+   "name": "Open-source API Key server written in Go by Ory",
+   "kind": "product",
+   "summary": "Open-source API Key server written in Go by Ory"
+  },
+  {
+   "card_id": "card_e35eea9e79",
+   "name": "secfoo",
+   "kind": "repo",
+   "summary": "Security review, orchestrated by your coding agent. SAST, secret scanning, SCA, threat modeling and architectu"
+  },
+  {
+   "card_id": "card_919fc6c314",
+   "name": "Kontext CLI",
+   "kind": "product",
+   "summary": "Credential broker for AI coding agents in Go"
+  },
+  {
+   "card_id": "card_e4a6966127",
+   "name": "A local secrets manager with easy backup",
+   "kind": "product",
+   "summary": "A local secrets manager with easy backup"
+  },
+  {
+   "card_id": "card_fd774f97e0",
+   "name": "Agent Vault",
+   "kind": "product",
+   "summary": "Open-source credential proxy and vault for agents"
+  },
+  {
+   "card_id": "card_d4edb280cf",
+   "name": "TideCloak",
+   "kind": "product",
+   "summary": "Decentralized IAM for security and user sovereignty"
+  },
+  {
+   "card_id": "card_f852909ff5",
+   "name": "Secs-man, a secrets manager you can (not) rely on",
+   "kind": "product",
+   "summary": "Secs-man, a secrets manager you can (not) rely on"
+  },
+  {
+   "card_id": "card_bf0d9c89cf",
+   "name": "Klaus",
+   "kind": "product",
+   "summary": "OpenClaw on a VM, batteries included"
+  },
+  {
+   "card_id": "card_36e545771a",
+   "name": "Tesseral",
+   "kind": "product",
+   "summary": "Open-Source Auth"
+  },
+  {
+   "card_id": "card_de368cede9",
+   "name": "[name-redacted]",
+   "kind": "product",
+   "summary": "Sharing screen is scary in SaaS age"
+  },
+  {
+   "card_id": "card_a03636a55c",
+   "name": "Git Auto Commit (GAC)",
+   "kind": "product",
+   "summary": "LLM-powered Git commit command line tool"
+  },
+  {
+   "card_id": "card_8d57f44a0a",
+   "name": "Turnstone",
+   "kind": "product",
+   "summary": "The best model-agnostic Grokbot alternative"
+  }
+ ],
+ "q17": [
+  {
+   "card_id": "card_2a50c8e20d",
+   "name": "Base, an SQLite database editor for macOS",
+   "kind": "product",
+   "summary": "Base, an SQLite database editor for macOS"
+  },
+  {
+   "card_id": "card_532b6765ae",
+   "name": "LatticeDB",
+   "kind": "product",
+   "summary": "Like SQLite but for graph databases"
+  },
+  {
+   "card_id": "card_0d63dbc44a",
+   "name": "SQLite JavaScript",
+   "kind": "product",
+   "summary": "extend your database with JavaScript"
+  },
+  {
+   "card_id": "card_c73e04c441",
+   "name": "gRPSQLite",
+   "kind": "product",
+   "summary": "A SQLite VFS for remote databases via gRPC"
+  },
+  {
+   "card_id": "card_b75a9a4171",
+   "name": "SoloDB",
+   "kind": "product",
+   "summary": "A document database build on top of SQLite with JSONB"
+  },
+  {
+   "card_id": "card_7a24edda63",
+   "name": "SQLite Graph Ext",
+   "kind": "product",
+   "summary": "Graph database with Cypher queries (alpha)"
+  },
+  {
+   "card_id": "card_8a70214869",
+   "name": "SQLite for Rivet Actors",
+   "kind": "product",
+   "summary": "one database per agent, tenant, or document"
+  },
+  {
+   "card_id": "card_ad800d420f",
+   "name": "Outerbase Studio",
+   "kind": "product",
+   "summary": "Open-Source Database GUI"
+  },
+  {
+   "card_id": "card_0c7dcbcda9",
+   "name": "Turbolite",
+   "kind": "product",
+   "summary": "a SQLite VFS serving sub-250ms cold JOIN queries from S3"
+  },
+  {
+   "card_id": "card_d962f5bb6a",
+   "name": "Retain",
+   "kind": "product",
+   "summary": "A unified knowledge base for all your AI coding conversations"
+  },
+  {
+   "card_id": "card_23b2538e80",
+   "name": "DB Pro",
+   "kind": "product",
+   "summary": "A Modern Desktop Client for Postgres, MySQL, SQLite and LibSQL"
+  },
+  {
+   "card_id": "card_40085ae7f8",
+   "name": "NoSQL, but it's SQLite",
+   "kind": "product",
+   "summary": "NoSQL, but it's SQLite"
+  },
+  {
+   "card_id": "card_0b4007a54f",
+   "name": "SQLite Online",
+   "kind": "product",
+   "summary": "11 years of solo development, 11K daily users"
+  },
+  {
+   "card_id": "card_8a4d802d60",
+   "name": "Engrim",
+   "kind": "product",
+   "summary": "A universal, local-first SQLite memory engine for AI CLIs"
+  },
+  {
+   "card_id": "card_edeba6ed6e",
+   "name": "Sqlite3-dump",
+   "kind": "product",
+   "summary": "a fast SQLite to CSV and parquet"
+  },
+  {
+   "card_id": "card_52198b6832",
+   "name": "Sqlit",
+   "kind": "product",
+   "summary": "A lazygit-style TUI for SQL databases"
+  },
+  {
+   "card_id": "card_edae59ab5e",
+   "name": "I created a library for correctly using SQLite in Go programs",
+   "kind": "product",
+   "summary": "I created a library for correctly using SQLite in Go programs"
+  },
+  {
+   "card_id": "card_5713f18f79",
+   "name": "Kedge",
+   "kind": "product",
+   "summary": "Full-stack cloud with forkable VM snapshots and global SQLite"
+  },
+  {
+   "card_id": "card_d2f7fe7d53",
+   "name": "HackerNews-new-jobs",
+   "kind": "product",
+   "summary": "insights into fresh and recurring job ads"
+  }
+ ],
+ "q18": [
+  {
+   "card_id": "card_266585196a",
+   "name": "job-ops",
+   "kind": "repo",
+   "summary": "job-ops: DevOps principles applied to job hunting. A self-hosted pipeline to track, analyze, and assist your a"
+  },
+  {
+   "card_id": "card_8d411fb101",
+   "name": "Job Compass",
+   "kind": "product",
+   "summary": "AI agents that help you find jobs, not replace you"
+  },
+  {
+   "card_id": "card_bdaf3b709a",
+   "name": "Got laid off. Got sick of ghost jobs. Built something",
+   "kind": "product",
+   "summary": "Got laid off. Got sick of ghost jobs. Built something"
+  },
+  {
+   "card_id": "card_283e630b82",
+   "name": "Jobs by Referral",
+   "kind": "product",
+   "summary": "Find jobs in your LinkedIn network"
+  },
+  {
+   "card_id": "card_d4e19cc65e",
+   "name": "Careerist",
+   "kind": "product",
+   "summary": "Learning platform for job seekers with job applications automation"
+  },
+  {
+   "card_id": "card_05c5e450f4",
+   "name": "Obsess Jobs",
+   "kind": "product",
+   "summary": "Apply to jobs in your sleep"
+  },
+  {
+   "card_id": "card_3f7570b203",
+   "name": "JustHireMe",
+   "kind": "repo",
+   "summary": "Local-first AI job intelligence workbench for scraping roles, ranking fit, and generating tailored application"
+  },
+  {
+   "card_id": "card_f31f531689",
+   "name": "Ember, a native iOS Hacker News reader I built around accessibility",
+   "kind": "product",
+   "summary": "Ember, a native iOS Hacker News reader I built around accessibility"
+  },
+  {
+   "card_id": "card_4ea69deba6",
+   "name": "Job board aggregator for best paying remote SWE jobs in the U.S.",
+   "kind": "product",
+   "summary": "Job board aggregator for best paying remote SWE jobs in the U.S."
+  },
+  {
+   "card_id": "card_2df27f4444",
+   "name": "HigherMe",
+   "kind": "product",
+   "summary": "Helping restaurant employers find & hire better employees faster"
+  },
+  {
+   "card_id": "card_5d012f4597",
+   "name": "App to discover job listings directly from company websites",
+   "kind": "product",
+   "summary": "App to discover job listings directly from company websites"
+  },
+  {
+   "card_id": "card_091caf9f42",
+   "name": "ats-scrapers",
+   "kind": "repo",
+   "summary": "Open job data from ATS platforms and public job sources: free dataset and Python scrapers. By Stapply."
+  },
+  {
+   "card_id": "card_525cc2f445",
+   "name": "Company hiring trends and insights from job postings",
+   "kind": "product",
+   "summary": "Company hiring trends and insights from job postings"
+  },
+  {
+   "card_id": "card_629c3347d9",
+   "name": "HN Match Maker",
+   "kind": "product",
+   "summary": "Matching \"Who Wants to Be Hired?\" With \"Who's Hiring?\""
+  },
+  {
+   "card_id": "card_d231824706",
+   "name": "I built didtheyghost.me, open-source tool for your next job search",
+   "kind": "product",
+   "summary": "I built didtheyghost.me, open-source tool for your next job search"
+  },
+  {
+   "card_id": "card_a697b6340f",
+   "name": "My AI Native Resume",
+   "kind": "product",
+   "summary": "My AI Native Resume"
+  },
+  {
+   "card_id": "card_bbd937ac01",
+   "name": "I built a tool to auto-tailor resumes to job posts",
+   "kind": "product",
+   "summary": "I built a tool to auto-tailor resumes to job posts"
+  },
+  {
+   "card_id": "card_88ac444baf",
+   "name": "AutoInternshipClaude",
+   "kind": "repo",
+   "summary": "Claude skills that find internships, tailor your resume, fill applications and track them"
+  },
+  {
+   "card_id": "card_b74afbe14b",
+   "name": "dossier",
+   "kind": "repo",
+   "summary": "A self-hosted job search and resume builder app that writes tailored resumes and cover letters from your profi"
+  },
+  {
+   "card_id": "card_7178f08573",
+   "name": "ai-job-search",
+   "kind": "repo",
+   "summary": "The job search that runs on your machine. AI job application framework built on Claude Code: evaluate postings"
+  }
+ ],
+ "q19": [
+  {
+   "card_id": "card_19f2dfb000",
+   "name": "Outworld Labs",
+   "kind": "product",
+   "summary": "Robotics simulation indistinguishable from reality"
+  },
+  {
+   "card_id": "card_4cddf2e263",
+   "name": "SBX Robotics",
+   "kind": "product",
+   "summary": "Synthetic data for better vision."
+  },
+  {
+   "card_id": "card_f56acef2c8",
+   "name": "Vassar Robotics",
+   "kind": "product",
+   "summary": "Gearless robot joints for better embodied AI."
+  },
+  {
+   "card_id": "card_71480c755a",
+   "name": "Sketchbox",
+   "kind": "product",
+   "summary": "Wordpress for AR & VR"
+  },
+  {
+   "card_id": "card_8b607c4c2d",
+   "name": "One Robot",
+   "kind": "product",
+   "summary": "World models for robot evals and training."
+  },
+  {
+   "card_id": "card_e50ad181ce",
+   "name": "Fern",
+   "kind": "product",
+   "summary": "RL environments for robotics companies"
+  },
+  {
+   "card_id": "card_a6884e1a50",
+   "name": "Null Labs",
+   "kind": "product",
+   "summary": "End-to-end Simulation for Defense Autonomy"
+  },
+  {
+   "card_id": "card_a59e752611",
+   "name": "Sensei",
+   "kind": "product",
+   "summary": "Robotic Training Data at Scale"
+  },
+  {
+   "card_id": "card_ab44704838",
+   "name": "Polymath",
+   "kind": "product",
+   "summary": "Simulation environments for training & evaluating autonomous agents"
+  },
+  {
+   "card_id": "card_2937564a22",
+   "name": "OS3",
+   "kind": "product",
+   "summary": "Affordable, intelligent humanoid robots built to deploy at scale"
+  },
+  {
+   "card_id": "card_00ced129b3",
+   "name": "Train and deploy your own open-source humanoid in Python",
+   "kind": "product",
+   "summary": "Train and deploy your own open-source humanoid in Python"
+  },
+  {
+   "card_id": "card_8d92b4e003",
+   "name": "Moving Atoms",
+   "kind": "product",
+   "summary": "Scan to 3D Model"
+  },
+  {
+   "card_id": "card_f16f10a517",
+   "name": "Robocurve",
+   "kind": "product",
+   "summary": "Evals for robots"
+  },
+  {
+   "card_id": "card_32d861c98d",
+   "name": "MARS",
+   "kind": "product",
+   "summary": "Personal AI robot for builders (< $2k)"
+  },
+  {
+   "card_id": "card_2c534b956a",
+   "name": "Shepherd Robotics",
+   "kind": "product",
+   "summary": "Robots for high skilled labor powering AI infrastructure"
+  },
+  {
+   "card_id": "card_f287b70888",
+   "name": "Epsilab",
+   "kind": "product",
+   "summary": "Long horizon reinforcement learning environments from real-life data"
+  },
+  {
+   "card_id": "card_60ca3f17eb",
+   "name": "Abundant",
+   "kind": "product",
+   "summary": "Agent simulation and RL for researchers"
+  }
+ ],
+ "q20": [
+  {
+   "card_id": "card_f7fa4c9395",
+   "name": "SalaryBox",
+   "kind": "product",
+   "summary": "Gusto for India"
+  },
+  {
+   "card_id": "card_99bcff986b",
+   "name": "Zenefits",
+   "kind": "product",
+   "summary": "HR for small businesses: onboarding, payroll and benefits."
+  },
+  {
+   "card_id": "card_1477e24927",
+   "name": "Runa",
+   "kind": "product",
+   "summary": "Automating payroll for Latin America."
+  },
+  {
+   "card_id": "card_24365b3fd6",
+   "name": "Eazipay Inc.",
+   "kind": "product",
+   "summary": "Eazipay powers effortless payroll and financial access in Africa."
+  },
+  {
+   "card_id": "card_af8f351c49",
+   "name": "Humi",
+   "kind": "product",
+   "summary": "Payroll, HR, and Health Benefits for Canada's SMB's"
+  },
+  {
+   "card_id": "card_bfabab53ec",
+   "name": "NextPay",
+   "kind": "product",
+   "summary": "The digital bank for small businesses in the Philippines."
+  },
+  {
+   "card_id": "card_00c6ea7cac",
+   "name": "Deel",
+   "kind": "product",
+   "summary": "The all-in-one HR and payroll platform for global teams"
+  },
+  {
+   "card_id": "card_190ee6f336",
+   "name": "Central",
+   "kind": "product",
+   "summary": "Payroll, benefits, state compliance & other bullsh*t for startups"
+  },
+  {
+   "card_id": "card_a817451360",
+   "name": "malibou",
+   "kind": "product",
+   "summary": "the first all-in-one payroll and HR software for French SMBs"
+  },
+  {
+   "card_id": "card_334b126abe",
+   "name": "Kombo",
+   "kind": "product",
+   "summary": "Unified API for HR, payroll and recruiting software"
+  },
+  {
+   "card_id": "card_843b8790e3",
+   "name": "Paid",
+   "kind": "product",
+   "summary": "Autopilot for Accounts Receivable"
+  },
+  {
+   "card_id": "card_cbfa54c11a",
+   "name": "SalaryBook",
+   "kind": "product",
+   "summary": "Mobile first solution for Payroll, employee & expense management"
+  },
+  {
+   "card_id": "card_f6f1f0be67",
+   "name": "Onfolk",
+   "kind": "product",
+   "summary": "Gusto for the UK"
+  },
+  {
+   "card_id": "card_6de127e7b5",
+   "name": "Every",
+   "kind": "product",
+   "summary": "Banking + Payroll/Benefits + Bookkeeping + Tax in one place"
+  },
+  {
+   "card_id": "card_7857f56087",
+   "name": "Minimum",
+   "kind": "product",
+   "summary": "Helping corporates achieve Net Zero through tech solutions."
+  },
+  {
+   "card_id": "card_e7be4e61cb",
+   "name": "Check Supply",
+   "kind": "product",
+   "summary": "Send Checks in the Mail"
+  },
+  {
+   "card_id": "card_1def0e6c92",
+   "name": "Monto",
+   "kind": "product",
+   "summary": "Salary on-demand platform for Latin America"
+  },
+  {
+   "card_id": "card_5838bb1fbd",
+   "name": "Tiny",
+   "kind": "product",
+   "summary": "A new kind of ERP system for factories"
+  },
+  {
+   "card_id": "card_4791775791",
+   "name": "Plane",
+   "kind": "product",
+   "summary": "#1 easiest-to-use payroll for startups"
+  },
+  {
+   "card_id": "card_b014f62f4b",
+   "name": "Gusto",
+   "kind": "product",
+   "summary": "Provides growing businesses with everything to take care of their team"
+  },
+  {
+   "card_id": "card_1291ae7cfd",
+   "name": "Shor",
+   "kind": "product",
+   "summary": "International payroll, built for founders"
+  },
+  {
+   "card_id": "card_0a396b5859",
+   "name": "noHQ",
+   "kind": "product",
+   "summary": "International contractor and multi country payroll"
+  }
+ ],
+ "q21": [
+  {
+   "card_id": "card_76d4efb868",
+   "name": "Liyfe",
+   "kind": "product",
+   "summary": "Digital Nurse to Automate Symptom Assessment and Risk..."
+  },
+  {
+   "card_id": "card_7ae5727d46",
+   "name": "Zealth",
+   "kind": "product",
+   "summary": "Software for remote monitoring of cancer patients"
+  },
+  {
+   "card_id": "card_ce782bc079",
+   "name": "Grammit",
+   "kind": "product",
+   "summary": "Local-only AI grammar checker (Chrome extension)"
+  },
+  {
+   "card_id": "card_6776b84667",
+   "name": "Ruta Health",
+   "kind": "product",
+   "summary": "Async personalized and actionable health education by real doctors"
+  },
+  {
+   "card_id": "card_7ccf0766af",
+   "name": "CLR, POC borrow checker for Zig",
+   "kind": "product",
+   "summary": "CLR, POC borrow checker for Zig"
+  },
+  {
+   "card_id": "card_06a5a0ac96",
+   "name": "An LLM-Powered PCB Schematic Checker (Major Update)",
+   "kind": "product",
+   "summary": "An LLM-Powered PCB Schematic Checker (Major Update)"
+  },
+  {
+   "card_id": "card_9dc0c9d7f4",
+   "name": "Cairns Health",
+   "kind": "product",
+   "summary": "Your voice. Your health. We care."
+  },
+  {
+   "card_id": "card_c1d126cfee",
+   "name": "Crohnology (by Healthy Labs)",
+   "kind": "product",
+   "summary": "We turn Patients into Researchers."
+  },
+  {
+   "card_id": "card_ccab0e6f0d",
+   "name": "Globstar",
+   "kind": "product",
+   "summary": "Open-source static analysis toolkit"
+  },
+  {
+   "card_id": "card_b0fc55a17b",
+   "name": "FOSS-Root-Checker",
+   "kind": "repo",
+   "summary": "A Modern Open-Source Root Checker App for Android 7+!"
+  },
+  {
+   "card_id": "card_a0962cd009",
+   "name": "Archangel Health",
+   "kind": "product",
+   "summary": "Infra to make AI safe enough to practice medicine"
+  },
+  {
+   "card_id": "card_cab599f2aa",
+   "name": "healthcare-agents",
+   "kind": "repo",
+   "summary": "Portable prompt and SKILL.md pack with 51 specialist AI agents for US healthcare administration workflows."
+  },
+  {
+   "card_id": "card_f3ad1d4a91",
+   "name": "Perspectives Health",
+   "kind": "product",
+   "summary": "AI to run behavioral health programs better"
+  },
+  {
+   "card_id": "card_75fc95b5fa",
+   "name": "Lucis",
+   "kind": "product",
+   "summary": "Function Health for Europe"
+  },
+  {
+   "card_id": "card_c9e38374da",
+   "name": "Solum Health",
+   "kind": "product",
+   "summary": "AI Automation for Therapy Practices"
+  },
+  {
+   "card_id": "card_18667850ec",
+   "name": "AI-Health-Steward",
+   "kind": "repo",
+   "summary": "Self-hosted, private family AI health steward. Multimodal AI structures health data into a person-centric prof"
+  },
+  {
+   "card_id": "card_9abcc02d22",
+   "name": "Prana",
+   "kind": "product",
+   "summary": "An AI primary care doctor in your pocket"
+  },
+  {
+   "card_id": "card_8e158aa9e6",
+   "name": "Asha Health",
+   "kind": "product",
+   "summary": "We help medical practices become AI-native"
+  },
+  {
+   "card_id": "card_34b41389c2",
+   "name": "PicnicAI",
+   "kind": "product",
+   "summary": "Intelligence to accelerate human health."
+  },
+  {
+   "card_id": "card_3723ce163d",
+   "name": "Remedy",
+   "kind": "product",
+   "summary": "AI Agents for Pharmacies"
+  },
+  {
+   "card_id": "card_2969a359ea",
+   "name": "Argon AI, Inc.",
+   "kind": "product",
+   "summary": "AI for Pharma Intelligence"
+  },
+  {
+   "card_id": "card_e04379e80d",
+   "name": "Parallel",
+   "kind": "product",
+   "summary": "AI agents for healthcare admin"
+  },
+  {
+   "card_id": "card_a3d37c459e",
+   "name": "Eos AI",
+   "kind": "product",
+   "summary": "Autonomous OS for healthcare"
+  },
+  {
+   "card_id": "card_ae846213b5",
+   "name": "Clara",
+   "kind": "product",
+   "summary": "AI primary care doctor"
+  },
+  {
+   "card_id": "card_5d28a94463",
+   "name": "Pelica",
+   "kind": "product",
+   "summary": "AI agents for risk-bearing healthcare organizations"
+  },
+  {
+   "card_id": "card_870294b0f4",
+   "name": "InVision Medical Technology",
+   "kind": "product",
+   "summary": "AI Diagnosis of Heart Disease"
+  },
+  {
+   "card_id": "card_b60497d19c",
+   "name": "Pharos",
+   "kind": "product",
+   "summary": "Helping hospitals identify and prevent avoidable harm using AI"
+  },
+  {
+   "card_id": "card_e4cf3c3144",
+   "name": "Playgent",
+   "kind": "product",
+   "summary": "Sandboxes for AI agents"
+  },
+  {
+   "card_id": "card_baf2693e68",
+   "name": "Datrics",
+   "kind": "product",
+   "summary": "Generative AI Healthcare Coding Automation"
+  }
+ ],
+ "q22": [
+  {
+   "card_id": "card_059e662ec4",
+   "name": "RxFilm Studio\u2013Create and edit your product videos with AI agent",
+   "kind": "product",
+   "summary": "RxFilm Studio\u2013Create and edit your product videos with AI agent"
+  },
+  {
+   "card_id": "card_3ce87efffe",
+   "name": "Latted",
+   "kind": "product",
+   "summary": "Automated Content Engine"
+  },
+  {
+   "card_id": "card_ebef8f8cd4",
+   "name": "Wideframe",
+   "kind": "product",
+   "summary": "We help video teams deliver better edits, faster."
+  },
+  {
+   "card_id": "card_40c291b0e3",
+   "name": "Node.js video tutorials where you can edit and run the code",
+   "kind": "product",
+   "summary": "Node.js video tutorials where you can edit and run the code"
+  },
+  {
+   "card_id": "card_35ba31e76c",
+   "name": "Arsaze",
+   "kind": "product",
+   "summary": "Cursor for video editing (Tab-complete and agent edits)"
+  },
+  {
+   "card_id": "card_c9e699a8cf",
+   "name": "Revl",
+   "kind": "product",
+   "summary": "AI edited video souvenirs as a service"
+  },
+  {
+   "card_id": "card_5f77649350",
+   "name": "Transcript-based video editor that runs 100% locally on Mac",
+   "kind": "product",
+   "summary": "Transcript-based video editor that runs 100% locally on Mac"
+  },
+  {
+   "card_id": "card_fbafbf9ed5",
+   "name": "HighlightCam",
+   "kind": "product",
+   "summary": "HighlightCam edits video, automatically!"
+  },
+  {
+   "card_id": "card_cf3f406ecc",
+   "name": "ClipJS",
+   "kind": "product",
+   "summary": "Edit your videos from a PC or phone"
+  },
+  {
+   "card_id": "card_9a5900fa6a",
+   "name": "Palmier Pro",
+   "kind": "product",
+   "summary": "Open-source macOS video editor built for AI"
+  },
+  {
+   "card_id": "card_bb74cf85b2",
+   "name": "Open-source AI video editor",
+   "kind": "product",
+   "summary": "Open-source AI video editor"
+  },
+  {
+   "card_id": "card_eff39fd0e8",
+   "name": "A different kind of AI Video generation",
+   "kind": "product",
+   "summary": "A different kind of AI Video generation"
+  },
+  {
+   "card_id": "card_faf4b7d437",
+   "name": "sync.",
+   "kind": "product",
+   "summary": "AI lipsync tool for video content creators"
+  },
+  {
+   "card_id": "card_e42defe18c",
+   "name": "hyperframes",
+   "kind": "repo",
+   "summary": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or "
+  },
+  {
+   "card_id": "card_3ed81866e5",
+   "name": "Focal",
+   "kind": "product",
+   "summary": "AI video creation tool for TV shows and movies"
+  },
+  {
+   "card_id": "card_e49fbfa49f",
+   "name": "FableCut",
+   "kind": "product",
+   "summary": "A browser video editor AI agents can drive (zero deps)"
+  },
+  {
+   "card_id": "card_f4adfde3b4",
+   "name": "Cloudglue",
+   "kind": "product",
+   "summary": "The video context layer for AI."
+  },
+  {
+   "card_id": "card_28f6417976",
+   "name": "AutoShorts",
+   "kind": "product",
+   "summary": "Local, GPU-accelerated AI video pipeline for creators"
+  },
+  {
+   "card_id": "card_1125fba32e",
+   "name": "Palmier",
+   "kind": "product",
+   "summary": "Video editor built for AI"
+  },
+  {
+   "card_id": "card_18015231fc",
+   "name": "Narrative",
+   "kind": "product",
+   "summary": "AI Video Editor"
+  },
+  {
+   "card_id": "card_05e963d991",
+   "name": "Cardboard",
+   "kind": "product",
+   "summary": "AI video editor (raw footage into finished videos)"
+  },
+  {
+   "card_id": "card_c3e2197821",
+   "name": "Kino AI",
+   "kind": "product",
+   "summary": "A video editor your team and coding agents work in together"
+  }
+ ],
+ "q23": [
+  {
+   "card_id": "card_d89791a3a5",
+   "name": "A New Way to Learn Languages",
+   "kind": "product",
+   "summary": "A New Way to Learn Languages"
+  },
+  {
+   "card_id": "card_9f9e588aae",
+   "name": "Language Learning from YouTube content",
+   "kind": "product",
+   "summary": "Language Learning from YouTube content"
+  },
+  {
+   "card_id": "card_cd47a78874",
+   "name": "Learning a Language Using Only Words You Know",
+   "kind": "product",
+   "summary": "Learning a Language Using Only Words You Know"
+  },
+  {
+   "card_id": "card_ac33fbb22f",
+   "name": "Language Model Builder (an app to learn about and build models)",
+   "kind": "product",
+   "summary": "Language Model Builder (an app to learn about and build models)"
+  },
+  {
+   "card_id": "card_9d6612a0e4",
+   "name": "Free audiobooks with synchronized text for language learning",
+   "kind": "product",
+   "summary": "Free audiobooks with synchronized text for language learning"
+  },
+  {
+   "card_id": "card_c24441d7c1",
+   "name": "Parrot",
+   "kind": "product",
+   "summary": "TikTok for language learning"
+  },
+  {
+   "card_id": "card_4bb7a528a7",
+   "name": "Ricotta",
+   "kind": "product",
+   "summary": "Language Learning to Replace Anki"
+  },
+  {
+   "card_id": "card_6fcd8a4c69",
+   "name": "I speak 5 languages. Common apps taught me none. So I built lairner",
+   "kind": "product",
+   "summary": "I speak 5 languages. Common apps taught me none. So I built lairner"
+  },
+  {
+   "card_id": "card_b3249b59fe",
+   "name": "Read Bean",
+   "kind": "product",
+   "summary": "Learn language with real-world content, at your level"
+  },
+  {
+   "card_id": "card_81c815d732",
+   "name": "Doomersion",
+   "kind": "product",
+   "summary": "Doomscroll to learn languages"
+  },
+  {
+   "card_id": "card_5c49347a85",
+   "name": "Lingt",
+   "kind": "product",
+   "summary": "Lingt provided a web-based platform for learning languages leveraging..."
+  },
+  {
+   "card_id": "card_10028822b6",
+   "name": "I built a small app for FSI German Course",
+   "kind": "product",
+   "summary": "I built a small app for FSI German Course"
+  },
+  {
+   "card_id": "card_66f2583a7d",
+   "name": "Personalized Duolingo (kind of) for vocabulary building",
+   "kind": "product",
+   "summary": "Personalized Duolingo (kind of) for vocabulary building"
+  },
+  {
+   "card_id": "card_0044f0c22c",
+   "name": "I'm making an open-source platform for learning Japanese",
+   "kind": "product",
+   "summary": "I'm making an open-source platform for learning Japanese"
+  },
+  {
+   "card_id": "card_fb70aba786",
+   "name": "Learn Arabic with spaced repetition and comprehensible input",
+   "kind": "product",
+   "summary": "Learn Arabic with spaced repetition and comprehensible input"
+  },
+  {
+   "card_id": "card_1ec247d025",
+   "name": "ISSEN",
+   "kind": "product",
+   "summary": "AI realtime voice companion for language learning"
+  },
+  {
+   "card_id": "card_6616c52b41",
+   "name": "Cambly",
+   "kind": "product",
+   "summary": "On-demand access to English tutors over video chat."
+  },
+  {
+   "card_id": "card_f772ffcab4",
+   "name": "Pingo",
+   "kind": "product",
+   "summary": "Your personal AI for language learning"
+  },
+  {
+   "card_id": "card_b700cd03e9",
+   "name": "Clew",
+   "kind": "repo",
+   "summary": "AI learning harness with interactive maps of topics and prerequisites. Available as a ChatGPT plugin and an op"
+  }
+ ],
+ "q24": [
+  {
+   "card_id": "card_89f9584606",
+   "name": "infinipaint",
+   "kind": "repo",
+   "summary": "Infinite space, infinite zoom, collaborative canvas program for massive sketches and notes"
+  },
+  {
+   "card_id": "card_e7b42e6684",
+   "name": "CodeCaf\u00e9",
+   "kind": "product",
+   "summary": "A real-time collaborative code editor in the browser"
+  },
+  {
+   "card_id": "card_3299de6f17",
+   "name": "Whiteboard",
+   "kind": "product",
+   "summary": "An open-source IDE for thoughtful software design"
+  },
+  {
+   "card_id": "card_236ace5d70",
+   "name": "Floobits",
+   "kind": "product",
+   "summary": "Real-time collaborative editing in the browser with support for..."
+  },
+  {
+   "card_id": "card_84145bb873",
+   "name": "Freterium",
+   "kind": "product",
+   "summary": "Real-Time Collaborative Transport Management Platform"
+  },
+  {
+   "card_id": "card_cd0c3e4059",
+   "name": "dim0",
+   "kind": "repo",
+   "summary": "Open-source, real-time collaborative AI canvas - notes, mini-apps, and agents on one infinite board."
+  },
+  {
+   "card_id": "card_692e76c22a",
+   "name": "Pad.ws",
+   "kind": "product",
+   "summary": "Whiteboard IDE is now open-source"
+  },
+  {
+   "card_id": "card_9122cecf67",
+   "name": "pytogether",
+   "kind": "repo",
+   "summary": "Source code for pytogether.org \u2014 A fully browser-based collaborative IDE with real-time editing, live drawing,"
+  },
+  {
+   "card_id": "card_be584fc492",
+   "name": "Nestable.dev",
+   "kind": "product",
+   "summary": "local whiteboard app with nestable canvases, deep links"
+  },
+  {
+   "card_id": "card_d55d90d734",
+   "name": "Stypi",
+   "kind": "product",
+   "summary": "Realtime collaborative coding"
+  },
+  {
+   "card_id": "card_120291d1d3",
+   "name": "whiteboard-ai-tutor",
+   "kind": "repo",
+   "summary": "Open-source whiteboard AI tutor with animated lessons and interactive playback. Compare Claude, Gemini & DeepS"
+  },
+  {
+   "card_id": "card_52bf035505",
+   "name": "Mosaic",
+   "kind": "product",
+   "summary": "Defining the frontier of multiplayer AI."
+  },
+  {
+   "card_id": "card_b6ee5bb2bc",
+   "name": "Hitoku Draft",
+   "kind": "product",
+   "summary": "Context aware local assistant"
+  },
+  {
+   "card_id": "card_be18be1f78",
+   "name": "BitBoard",
+   "kind": "product",
+   "summary": "Let your agent build dashboards and reporting."
+  },
+  {
+   "card_id": "card_a9d1b091eb",
+   "name": "meetily",
+   "kind": "repo",
+   "summary": "Privacy-first AI meeting note taker for Windows, macOS and Linux. Free, open source (MIT). On-device Whisper/P"
+  },
+  {
+   "card_id": "card_0fb334d1c5",
+   "name": "Duckly",
+   "kind": "product",
+   "summary": "Video chat with real-time collaboration."
+  },
+  {
+   "card_id": "card_a8cfc99fcf",
+   "name": "Brainboard",
+   "kind": "product",
+   "summary": "Visually design and manage cloud infrastructures."
+  },
+  {
+   "card_id": "card_c85e73a2f7",
+   "name": "/dev/fast",
+   "kind": "product",
+   "summary": "/dev/fast is the AI-native code forge"
+  },
+  {
+   "card_id": "card_2d0b17385c",
+   "name": "Golpo",
+   "kind": "product",
+   "summary": "Create Whiteboard Explainer Videos with AI from a Prompt or Document"
+  },
+  {
+   "card_id": "card_b7c18fef00",
+   "name": "Mesa",
+   "kind": "product",
+   "summary": "A collaborative canvas IDE built for agent-first development"
+  },
+  {
+   "card_id": "card_2dd2f0e660",
+   "name": "Real-time dashboard for Claude Code agent teams",
+   "kind": "product",
+   "summary": "Real-time dashboard for Claude Code agent teams"
+  },
+  {
+   "card_id": "card_a63a0a6923",
+   "name": "TREK",
+   "kind": "repo",
+   "summary": "The most complete open-source travel planner: real-time collaboration, bookings, budgets, packing lists, journ"
+  }
+ ]
+}

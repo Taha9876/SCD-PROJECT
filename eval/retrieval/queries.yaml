@@ -1,0 +1,102 @@
+# Hand-written retrieval queries (guide: at least 20). Each lists the card ids a
+# person judged relevant from the pooled top results of every search mode
+# (eval/retrieval/pool.py). Judgments: binary, "would this card be useful
+# evidence for a scorer asking this question?".
+version: 1
+queries:
+  - id: q01
+    query: "offline invoice tracking for freelancers"
+    relevant: [card_5a1a4ceee8, card_6bb3bbfaa7, card_38ca1ce147, card_7cce0d804f, card_843b8790e3]
+    # I made it easy to create invoi; PayTango; How do you handle clients who ; LedgerUp; Paid
+  - id: q02
+    query: "remind clients about late or unpaid payments"
+    relevant: [card_843b8790e3, card_3e85de294d, card_38ca1ce147, card_8f16e67d4c, card_8507124105]
+    # Paid; Blixo; How do you handle clients who ; Tranch; FollowUpThen
+  - id: q03
+    query: "self-hosted uptime monitoring and status page"
+    relevant: [card_8e7dc583ac, card_c8edcd7d70, card_a998b9d0b4, card_e56c095292, card_af607566a1, card_cf45cf6f60, card_0305043e00, card_96360f93fe, card_70f104e9d9, card_7571b19923]
+    # Checkmate, a server and infras; maintenant; checkcle; Kuvasz; StatusPage; statlite; Kula; I built a tool that texts you ; Pulse; datacat
+  - id: q04
+    query: "monitor rate limits of third-party APIs"
+    relevant: [card_4bc5d0be41, card_cd19cc77fa, card_7b64e1da5f]
+    # Apitally; Claude-Code-Usage-Monitor; OpenMeter
+  - id: q05
+    query: "markdown note taking app with backlinks"
+    relevant: [card_d80b699850, card_ed3c0dd624, card_dbbe4d7da8, card_4a4fdc640e, card_a2ddcb21ee, card_9c9f15dacd, card_d61a1eac71, card_e8ce7ef208, card_a9a7db7570, card_3045affd87]
+    # inkstone; Olumino, a Markdown notes and ; otterly; Kraa.io; Octarine; tektite; reflect-open; Lumina-Note; git-writer; clin-rs
+  - id: q06
+    query: "study planner for university exams"
+    relevant: [card_0b3974af24, card_4412358519, card_91be3ec13d, card_3b39dbc9cc, card_5402c7c515, card_e2ef2ee5f5]
+    # Miyagi Labs; Alice.tech; Educato; scholar-board; good-learning; StudyStream
+  - id: q07
+    query: "AI coding agent that opens pull requests"
+    relevant: [card_6d32871173, card_4f4f431ec4, card_583f912382, card_f72244d33b, card_2787e0af94, card_08379c4562, card_c28ee07596]
+    # Optio; Plandex v2; OpenCode; Sandbox Agent SDK; We built an AI to review your ; Codeball; openqodex
+  - id: q08
+    query: "Kubernetes cost monitoring"
+    relevant: [card_c8edcd7d70, card_70f104e9d9, card_e530558fd1, card_270b50b957]
+    # maintenant; Pulse; Middleware; Coroot
+  - id: q09
+    query: "run large language models locally on a laptop"
+    relevant: [card_4810c03e8a, card_23ec2c6ab8, card_87dcce198b, card_80369d9b0e, card_6a248904c8, card_8d0733e227, card_650237ebab, card_b06597ee49]
+    # Can I run this LLM? (locally); Ollama; LocalLLM; Lemonade; Run 500B+ Parameter LLMs Local; docker/model-runner; Open-Source Alternative to Ope; Fine-tune an 8B model on a 4 G
+  - id: q10
+    query: "personal budgeting and expense tracking app"
+    relevant: [card_892ff02ca8, card_340e804975, card_9f97edb193, card_351463ddf8, card_3f8ef7281e, card_568e40659f, card_36ce911b51, card_84a8e45b28, card_220d3bc4ad, card_98db4c1e8c, card_fe2d91d2e8, card_6d4f55d537, card_b9668ed766, card_fb681b9a53, card_19ff8339de, card_19aeea1310, card_69008ef904, card_5f6d38348d]
+    # XPENC; helius-finance-tracker; Maxi; thrifty; Bagels; BudgetBudy; Trackm, a personal finance web; outlayr; SBETS; Aurum; Stoke Money; ExpenseOwl; An iOS budget app I've been ma; Lit.money; Inpenso; moneymatter; Leftovers; ai-expense-tracker-n8n
+  - id: q11
+    query: "meeting transcription with action items"
+    relevant: [card_75b8049767, card_cbd7d98faf, card_70f6992b6b, card_3f26409b7e, card_89293f2447, card_60add392ec, card_e608490774, card_efe2ee3e59, card_a9d1b091eb, card_895d97cfe1, card_2e730bdbd6, card_515c10d3f9, card_54ef86bce7, card_ab2f222485, card_8337b829fa]
+    # Summit; Ghost Pepper Meet local meetin; Speck; Ghostmeet; Ownscribe; Amurex; Harmony; vexa; meetily; I built a system for active no; Trace; minutes; prismical; natively-cluely-ai-assistant; Circleback
+  - id: q12
+    query: "scan receipts and split expenses"
+    relevant: [card_f19358dd98, card_685c794332, card_09265e723a, card_8ff271e319, card_1dc1bb7f86, card_df3b4b56a4, card_a8a7df89cc, card_5f6d38348d]
+    # TaxHacker; Veryfi, Inc.; High-accuracy OCR API for rece; Versa; Abacus; Auto-Match; MyEksoda; ai-expense-tracker-n8n
+  - id: q13
+    query: "browser extension that blocks distracting websites"
+    relevant: [card_e6b5d5c298, card_6644f872a0, card_406f6fc4e2, card_0b49b1f088]
+    # 18yo first iOS app; A Chrome extension to give you; Monchromate; Weedout
+  - id: q14
+    query: "open source alternative to Notion"
+    relevant: [card_7afbcc509a, card_aa5d63c52d, card_8e7c6f78d9, card_d4b924af5e, card_800753f629, card_a44cd54596, card_a4e9b81793, card_1028ee1c13]
+    # OpenKnowledge; vaultite; Colanode, open-source and loca; We want to displace Notion wit; I'm building an app to replace; xedit; NoteDiscovery; oxynote
+  - id: q15
+    query: "speech to text dictation app"
+    relevant: [card_1ba910b5e1, card_63efbe6f80, card_3731e92450, card_f54a821e69, card_0997a95ee6, card_afe4793bd6, card_0ab0cf1d39, card_f800b8ef07, card_9116ee47ce, card_254d0cbd7f, card_724dbf1e42, card_9aee93945a, card_d6ce30fed5, card_628669dd3e, card_1fe97164d2, card_2eacf1379a, card_eed7345bd8, card_f42cfb0819, card_4198055eb8, card_6b0cf8017c]
+    # Babytalk; Dictate, an iPhone dictation k; yap; Chirp; Muesli; Python Audio Transcription; Ito AI, open source smart dict; Aqua Voice; Private real-time dictation ap; Sayso, free open source dictat; Wayland Speech-to-Text Tool; Handy; FnScribe; BetterWispr; vocalinux; Silent dictation for Claude Co; wispr; VoiceFlow; speedofsound; Willow
+  - id: q16
+    query: "manage secrets and API keys for a team"
+    relevant: [card_ab2b3fb536, card_cba894558d, card_2463fb8817, card_e4a6966127, card_fd774f97e0, card_f852909ff5, card_919fc6c314]
+    # EnvKey; Lockenv; Open-source API Key server wri; A local secrets manager with e; Agent Vault; Secs-man, a secrets manager yo; Kontext CLI
+  - id: q17
+    query: "SQLite database tools"
+    relevant: [card_2a50c8e20d, card_0d63dbc44a, card_c73e04c441, card_b75a9a4171, card_7a24edda63, card_ad800d420f, card_0c7dcbcda9, card_23b2538e80, card_0b4007a54f, card_edeba6ed6e, card_52198b6832, card_edae59ab5e]
+    # Base, an SQLite database edito; SQLite JavaScript; gRPSQLite; SoloDB; SQLite Graph Ext; Outerbase Studio; Turbolite; DB Pro; SQLite Online; Sqlite3-dump; Sqlit; I created a library for correc
+  - id: q18
+    query: "track job applications while job hunting"
+    relevant: [card_266585196a, card_d231824706, card_b74afbe14b, card_7178f08573, card_bdaf3b709a, card_88ac444baf]
+    # job-ops; I built didtheyghost.me, open-; dossier; ai-job-search; Got laid off. Got sick of ghos; AutoInternshipClaude
+  - id: q19
+    query: "robotics simulation and training platform"
+    relevant: [card_19f2dfb000, card_8b607c4c2d, card_e50ad181ce, card_a59e752611, card_f16f10a517, card_4cddf2e263, card_a6884e1a50, card_00ced129b3]
+    # Outworld Labs; One Robot; Fern; Sensei; Robocurve; SBX Robotics; Null Labs; Train and deploy your own open
+  - id: q20
+    query: "payroll for small businesses"
+    relevant: [card_f7fa4c9395, card_99bcff986b, card_1477e24927, card_24365b3fd6, card_af8f351c49, card_00c6ea7cac, card_190ee6f336, card_a817451360, card_cbfa54c11a, card_f6f1f0be67, card_6de127e7b5, card_4791775791, card_b014f62f4b, card_1291ae7cfd, card_0a396b5859]
+    # SalaryBox; Zenefits; Runa; Eazipay Inc.; Humi; Deel; Central; malibou; SalaryBook; Onfolk; Every; Plane; Gusto; Shor; noHQ
+  - id: q21
+    query: "AI symptom checker for patients"
+    relevant: [card_76d4efb868, card_9abcc02d22, card_ae846213b5, card_18667850ec, card_870294b0f4]
+    # Liyfe; Prana; Clara; AI-Health-Steward; InVision Medical Technology
+  - id: q22
+    query: "AI video editing"
+    relevant: [card_059e662ec4, card_ebef8f8cd4, card_35ba31e76c, card_c9e699a8cf, card_5f77649350, card_fbafbf9ed5, card_9a5900fa6a, card_bb74cf85b2, card_e42defe18c, card_e49fbfa49f, card_28f6417976, card_1125fba32e, card_18015231fc, card_05e963d991, card_c3e2197821]
+    # RxFilm Studio–Create and edit ; Wideframe; Arsaze; Revl; Transcript-based video editor ; HighlightCam; Palmier Pro; Open-source AI video editor; hyperframes; FableCut; AutoShorts; Palmier; Narrative; Cardboard; Kino AI
+  - id: q23
+    query: "language learning app"
+    relevant: [card_d89791a3a5, card_9f9e588aae, card_cd47a78874, card_9d6612a0e4, card_c24441d7c1, card_4bb7a528a7, card_6fcd8a4c69, card_b3249b59fe, card_81c815d732, card_5c49347a85, card_10028822b6, card_66f2583a7d, card_0044f0c22c, card_fb70aba786, card_1ec247d025, card_6616c52b41, card_f772ffcab4]
+    # A New Way to Learn Languages; Language Learning from YouTube; Learning a Language Using Only; Free audiobooks with synchroni; Parrot; Ricotta; I speak 5 languages. Common ap; Read Bean; Doomersion; Lingt; I built a small app for FSI Ge; Personalized Duolingo (kind of; I'm making an open-source plat; Learn Arabic with spaced repet; ISSEN; Cambly; Pingo
+  - id: q24
+    query: "real-time collaborative whiteboard"
+    relevant: [card_89f9584606, card_cd0c3e4059, card_692e76c22a, card_be584fc492, card_b7c18fef00, card_3299de6f17]
+    # infinipaint; dim0; Pad.ws; Nestable.dev; Mesa; Whiteboard
