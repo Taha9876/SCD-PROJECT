@@ -1,0 +1,2886 @@
+{
+ "examples": 79,
+ "labels": "draft",
+ "table": [
+  {
+   "backend": "engine",
+   "examples": 79,
+   "mae": 0.0,
+   "within_1": 1.0,
+   "valid_json": 1.0,
+   "real_evidence_ids": 1.0,
+   "latency_ms": 0.0,
+   "cost_per_score_usd": 0.0,
+   "details": [
+    {
+     "example_id": "ex-604e638186",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_827f932401#c0\", \"card_b821c6aac8#c0\", \"card_9cf1950ec0#c0\"], \"reason\": \"12 close competitor(s) (8 strong): Castle, Cobblestone, Zeus; niche is flat. Evidence: [card_1604df7a40#c0], [card_827f932401#c0], [card_b821c6aac8#c0], [card_9cf1950ec0#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_827f932401#c0",
+      "card_b821c6aac8#c0",
+      "card_9cf1950ec0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-4ef6ec193f",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_827f932401#c0\", \"card_b821c6aac8#c0\", \"card_9cf1950ec0#c0\"], \"reason\": \"Estimated 108 h vs 960 h available (8.89x); skill match 100%. Evidence: [card_1604df7a40#c0], [card_827f932401#c0], [card_b821c6aac8#c0], [card_9cf1950ec0#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_827f932401#c0",
+      "card_b821c6aac8#c0",
+      "card_9cf1950ec0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-734fffd290",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_827f932401#c0\", \"card_b821c6aac8#c0\", \"card_9cf1950ec0#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0. Evidence: [card_1604df7a40#c0], [card_827f932401#c0], [card_b821c6aac8#c0], [card_9cf1950ec0#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_827f932401#c0",
+      "card_b821c6aac8#c0",
+      "card_9cf1950ec0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-946dc4d133",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_936341ed82#c0\", \"card_cb5581b995#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_1604df7a40#c0], [card_936341ed82#c0], [card_cb5581b995#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_936341ed82#c0",
+      "card_cb5581b995#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-59ed17f00b",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_6c5e4a16ad#c0\", \"card_fbf4c670fa#c0\", \"card_284ba4e921#c0\"], \"reason\": \"12 close competitor(s) (10 strong): Armory, Bitrise, Ryvn; niche is declining. Evidence: [card_8636c5a4d6#c0], [card_6c5e4a16ad#c0], [card_fbf4c670fa#c0], [card_284ba4e921#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_6c5e4a16ad#c0",
+      "card_fbf4c670fa#c0",
+      "card_284ba4e921#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-595b190977",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_6c5e4a16ad#c0\", \"card_fbf4c670fa#c0\", \"card_284ba4e921#c0\"], \"reason\": \"Estimated 151 h vs 40 h available (0.27x); skill match 33%. Evidence: [card_8636c5a4d6#c0], [card_6c5e4a16ad#c0], [card_fbf4c670fa#c0], [card_284ba4e921#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_6c5e4a16ad#c0",
+      "card_fbf4c670fa#c0",
+      "card_284ba4e921#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-20667c128e",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_6c5e4a16ad#c0\", \"card_fbf4c670fa#c0\", \"card_284ba4e921#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 2 new one(s); depth 1. Evidence: [card_8636c5a4d6#c0], [card_6c5e4a16ad#c0], [card_fbf4c670fa#c0], [card_284ba4e921#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_6c5e4a16ad#c0",
+      "card_fbf4c670fa#c0",
+      "card_284ba4e921#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-591c78c715",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_36bf0a4dfa#c0\", \"card_e1ba69cff9#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_36bf0a4dfa#c0], [card_8636c5a4d6#c0], [card_e1ba69cff9#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_36bf0a4dfa#c0",
+      "card_e1ba69cff9#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-6f2661ec7c",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_ce24252f78#c0\", \"card_79b54c9132#c0\", \"card_bc5cdcce8b#c0\"], \"reason\": \"13 close competitor(s) (9 strong): Backpack, Duffel, SimplyListed; niche is flat. Evidence: [card_6b028adf41#c0], [card_ce24252f78#c0], [card_79b54c9132#c0], [card_bc5cdcce8b#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_ce24252f78#c0",
+      "card_79b54c9132#c0",
+      "card_bc5cdcce8b#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-2e6cc1c3ce",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_ce24252f78#c0\", \"card_79b54c9132#c0\", \"card_bc5cdcce8b#c0\"], \"reason\": \"Estimated 176 h vs 40 h available (0.23x); skill match 50%. Evidence: [card_6b028adf41#c0], [card_ce24252f78#c0], [card_79b54c9132#c0], [card_bc5cdcce8b#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_ce24252f78#c0",
+      "card_79b54c9132#c0",
+      "card_bc5cdcce8b#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1824091232",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_ce24252f78#c0\", \"card_79b54c9132#c0\", \"card_bc5cdcce8b#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 1 new one(s); depth 0. Evidence: [card_6b028adf41#c0], [card_ce24252f78#c0], [card_79b54c9132#c0], [card_bc5cdcce8b#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_ce24252f78#c0",
+      "card_79b54c9132#c0",
+      "card_bc5cdcce8b#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-3f15fe932e",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_c4bc7c9114#c0\", \"card_d0aa70f5ce#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_6b028adf41#c0], [card_c4bc7c9114#c0], [card_d0aa70f5ce#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_c4bc7c9114#c0",
+      "card_d0aa70f5ce#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-b35afd58cf",
+     "dimension": "demand_pain",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_6cc030b1c2#c0\"], \"reason\": \"3 source(s) on 2 platform(s) describe the problem, 1 as direct requests; niche growth -5%. Evidence: [card_6cc030b1c2#c0], [card_d5a8232a89#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_6cc030b1c2#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-8c498d973b",
+     "dimension": "competition",
+     "label": 0.5,
+     "raw": "{\"score\": 0.5, \"confidence\": 0.85, \"evidence_ids\": [\"card_7e7e21cc61#c1\", \"card_32dff3a79d#c0\", \"card_1673a471e0#c0\"], \"reason\": \"14 close competitor(s) (3 strong): Codigo, Mach, CoDiver; niche is saturated. Evidence: [card_d5a8232a89#c0], [card_7e7e21cc61#c1], [card_32dff3a79d#c0], [card_1673a471e0#c0].\"}",
+     "valid": true,
+     "score": 0.5,
+     "evidence_ids": [
+      "card_7e7e21cc61#c1",
+      "card_32dff3a79d#c0",
+      "card_1673a471e0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-f31be084eb",
+     "dimension": "differentiation",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.65, \"evidence_ids\": [\"card_6cc030b1c2#c0\"], \"reason\": \"Nearest product similarity 0.99; 0 documented gap(s) match; 0% of the idea's features are not covered by the nearest products. Evidence: [card_6cc030b1c2#c0], [card_d5a8232a89#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_6cc030b1c2#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-f9b6a47cb2",
+     "dimension": "feasibility",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_7e7e21cc61#c1\"], \"reason\": \"Estimated 140 h vs 120 h available (0.85x); skill match 50%. Evidence: [card_d5a8232a89#c0], [card_7e7e21cc61#c1].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_7e7e21cc61#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-5f0f09ffd7",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_7e7e21cc61#c1\"], \"reason\": \"Covers 1 skill(s) the student wants and 1 new one(s); depth 0. Evidence: [card_d5a8232a89#c0], [card_7e7e21cc61#c1].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_7e7e21cc61#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-2d93c289a0",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_32dff3a79d#c0\", \"card_7e7e21cc61#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_32dff3a79d#c0], [card_7e7e21cc61#c0], [card_d5a8232a89#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_32dff3a79d#c0",
+      "card_7e7e21cc61#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1fc9e13674",
+     "dimension": "demand_pain",
+     "label": 4.0,
+     "raw": "{\"score\": 4.0, \"confidence\": 0.9, \"evidence_ids\": [\"card_6cd04b2137#c1\", \"card_b82a6a06fc#c0\"], \"reason\": \"7 source(s) on 3 platform(s) describe the problem, 2 as direct requests; niche growth -28%. Evidence: [card_6cd04b2137#c1], [card_b82a6a06fc#c0], [card_62d3a039bb#c0].\"}",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [
+      "card_6cd04b2137#c1",
+      "card_b82a6a06fc#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-28b817b3bd",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_aecaea2d25#c0\", \"card_0c27008aa7#c2\", \"card_b066d2d9a9#c1\"], \"reason\": \"11 close competitor(s) (6 strong): Conformiti, Lumoar, Oneleet; niche is declining. Evidence: [card_62d3a039bb#c0], [card_aecaea2d25#c0], [card_0c27008aa7#c2], [card_b066d2d9a9#c1].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_aecaea2d25#c0",
+      "card_0c27008aa7#c2",
+      "card_b066d2d9a9#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-2c1a004f42",
+     "dimension": "differentiation",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.65, \"evidence_ids\": [\"card_b82a6a06fc#c0\"], \"reason\": \"Nearest product similarity 0.86; 0 documented gap(s) match; 0% of the idea's features are not covered by the nearest products. Evidence: [card_b82a6a06fc#c0], [card_62d3a039bb#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_b82a6a06fc#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-340a66bf83",
+     "dimension": "feasibility",
+     "label": 4.0,
+     "raw": "{\"score\": 4.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_aecaea2d25#c0\", \"card_0c27008aa7#c2\", \"card_b066d2d9a9#c1\"], \"reason\": \"Estimated 134 h vs 240 h available (1.79x); skill match 100%. Evidence: [card_62d3a039bb#c0], [card_aecaea2d25#c0], [card_0c27008aa7#c2], [card_b066d2d9a9#c1].\"}",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [
+      "card_aecaea2d25#c0",
+      "card_0c27008aa7#c2",
+      "card_b066d2d9a9#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1d4eef9354",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_aecaea2d25#c0\", \"card_0c27008aa7#c2\", \"card_b066d2d9a9#c1\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0. Evidence: [card_62d3a039bb#c0], [card_aecaea2d25#c0], [card_0c27008aa7#c2], [card_b066d2d9a9#c1].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_aecaea2d25#c0",
+      "card_0c27008aa7#c2",
+      "card_b066d2d9a9#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-e9a58c7564",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_a873cd7a11#c0\", \"card_b066d2d9a9#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_62d3a039bb#c0], [card_a873cd7a11#c0], [card_b066d2d9a9#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_a873cd7a11#c0",
+      "card_b066d2d9a9#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-95fc54e9d1",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_8ea46af654#c0\", \"card_34be045e35#c0\", \"card_6e37c1ec8a#c0\"], \"reason\": \"15 close competitor(s) (13 strong): Eris Biotech, Entelexo Biotherapeutics, SFA Therapeutics; niche is flat. Evidence: [card_c55038bdb0#c0], [card_8ea46af654#c0], [card_34be045e35#c0], [card_6e37c1ec8a#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_8ea46af654#c0",
+      "card_34be045e35#c0",
+      "card_6e37c1ec8a#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-90258f20ce",
+     "dimension": "feasibility",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_8ea46af654#c0\", \"card_34be045e35#c0\", \"card_6e37c1ec8a#c0\"], \"reason\": \"Estimated 140 h vs 120 h available (0.85x); skill match 50%. Evidence: [card_c55038bdb0#c0], [card_8ea46af654#c0], [card_34be045e35#c0], [card_6e37c1ec8a#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_8ea46af654#c0",
+      "card_34be045e35#c0",
+      "card_6e37c1ec8a#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1f4908eb02",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_8ea46af654#c0\", \"card_34be045e35#c0\", \"card_6e37c1ec8a#c0\"], \"reason\": \"Covers 1 skill(s) the student wants and 1 new one(s); depth 0. Evidence: [card_c55038bdb0#c0], [card_8ea46af654#c0], [card_34be045e35#c0], [card_6e37c1ec8a#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_8ea46af654#c0",
+      "card_34be045e35#c0",
+      "card_6e37c1ec8a#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-4db7c65a0d",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_34be045e35#c0\", \"card_b44789edaf#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_34be045e35#c0], [card_b44789edaf#c0], [card_c55038bdb0#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_34be045e35#c0",
+      "card_b44789edaf#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-56a30c7b7e",
+     "dimension": "competition",
+     "label": 0.5,
+     "raw": "{\"score\": 0.5, \"confidence\": 0.85, \"evidence_ids\": [\"card_b1c8b7fa6e#c0\", \"card_36bbcf3995#c1\", \"card_da313d6e07#c0\"], \"reason\": \"14 close competitor(s) (3 strong): Vibe Coding a static site on a $25 Walmart Phone, I made a website that vibe-codes itself, Verysmall.site; niche is saturated. Evidence: [card_4ccfbd241d#c0], [card_b1c8b7fa6e#c0], [card_36bbcf3995#c1], [card_da313d6e07#c0].\"}",
+     "valid": true,
+     "score": 0.5,
+     "evidence_ids": [
+      "card_b1c8b7fa6e#c0",
+      "card_36bbcf3995#c1",
+      "card_da313d6e07#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-3c62c78dfb",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_b1c8b7fa6e#c0\", \"card_36bbcf3995#c1\", \"card_da313d6e07#c0\"], \"reason\": \"Estimated 108 h vs 240 h available (2.22x); skill match 100%. Evidence: [card_4ccfbd241d#c0], [card_b1c8b7fa6e#c0], [card_36bbcf3995#c1], [card_da313d6e07#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_b1c8b7fa6e#c0",
+      "card_36bbcf3995#c1",
+      "card_da313d6e07#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-d35dad7363",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_b1c8b7fa6e#c0\", \"card_36bbcf3995#c1\", \"card_da313d6e07#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0. Evidence: [card_4ccfbd241d#c0], [card_b1c8b7fa6e#c0], [card_36bbcf3995#c1], [card_da313d6e07#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_b1c8b7fa6e#c0",
+      "card_36bbcf3995#c1",
+      "card_da313d6e07#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-fe859ca02d",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_2b36dfdada#c0\", \"card_e0d7b2b1d9#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_2b36dfdada#c0], [card_4ccfbd241d#c0], [card_e0d7b2b1d9#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_2b36dfdada#c0",
+      "card_e0d7b2b1d9#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-cba4f56407",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "{\"score\": 2.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_9631b7af2e#c0\", \"card_6b57bc794b#c0\", \"card_7aa0cc0b3d#c1\"], \"reason\": \"5 close competitor(s) (1 strong): MultiMatte, a Promptable Image Background Removal Model, FeyNoBg, SnapOtter; niche is rising. Evidence: [card_65458fd284#c0], [card_9631b7af2e#c0], [card_6b57bc794b#c0], [card_7aa0cc0b3d#c1].\"}",
+     "valid": true,
+     "score": 2.0,
+     "evidence_ids": [
+      "card_9631b7af2e#c0",
+      "card_6b57bc794b#c0",
+      "card_7aa0cc0b3d#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-eec624c6f5",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_9631b7af2e#c0\", \"card_6b57bc794b#c0\", \"card_7aa0cc0b3d#c1\"], \"reason\": \"Estimated 108 h vs 960 h available (8.89x); skill match 100%. Evidence: [card_65458fd284#c0], [card_9631b7af2e#c0], [card_6b57bc794b#c0], [card_7aa0cc0b3d#c1].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_9631b7af2e#c0",
+      "card_6b57bc794b#c0",
+      "card_7aa0cc0b3d#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-fc8bb15956",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_9631b7af2e#c0\", \"card_6b57bc794b#c0\", \"card_7aa0cc0b3d#c1\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0; rising niche. Evidence: [card_65458fd284#c0], [card_9631b7af2e#c0], [card_6b57bc794b#c0], [card_7aa0cc0b3d#c1].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_9631b7af2e#c0",
+      "card_6b57bc794b#c0",
+      "card_7aa0cc0b3d#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-a0ef4547c8",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_9631b7af2e#c0\", \"card_b21d21981c#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_65458fd284#c0], [card_9631b7af2e#c0], [card_b21d21981c#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_9631b7af2e#c0",
+      "card_b21d21981c#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-91b40a126b",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "{\"score\": 2.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_ecb9dfe815#c0\", \"card_b859331559#c0\", \"card_1bd8903868#c0\"], \"reason\": \"6 close competitor(s) (2 strong): Curious Fictions, Wuri, HeartByte; niche is flat. Evidence: [card_2e566383d2#c0], [card_ecb9dfe815#c0], [card_b859331559#c0], [card_1bd8903868#c0].\"}",
+     "valid": true,
+     "score": 2.0,
+     "evidence_ids": [
+      "card_ecb9dfe815#c0",
+      "card_b859331559#c0",
+      "card_1bd8903868#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-57f798ce96",
+     "dimension": "feasibility",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_ecb9dfe815#c0\", \"card_b859331559#c0\", \"card_1bd8903868#c0\"], \"reason\": \"Estimated 140 h vs 120 h available (0.85x); skill match 50%. Evidence: [card_2e566383d2#c0], [card_ecb9dfe815#c0], [card_b859331559#c0], [card_1bd8903868#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_ecb9dfe815#c0",
+      "card_b859331559#c0",
+      "card_1bd8903868#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-0b4b68f190",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_ecb9dfe815#c0\", \"card_b859331559#c0\", \"card_1bd8903868#c0\"], \"reason\": \"Covers 1 skill(s) the student wants and 1 new one(s); depth 0. Evidence: [card_2e566383d2#c0], [card_ecb9dfe815#c0], [card_b859331559#c0], [card_1bd8903868#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_ecb9dfe815#c0",
+      "card_b859331559#c0",
+      "card_1bd8903868#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1d53c77eac",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_882963b889#c0\", \"card_ecb9dfe815#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_2e566383d2#c0], [card_882963b889#c0], [card_ecb9dfe815#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_882963b889#c0",
+      "card_ecb9dfe815#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-68e0f45c5c",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_2510b308d7#c1\", \"card_e856744bd0#c3\", \"card_914569e432#c0\"], \"reason\": \"11 close competitor(s) (6 strong): Turning a Gaussian Splat into a videogame, Real-Time Gaussian Splatting, Immersive Gaussian Splat experience of Sutro Tower, San Francisco; niche is flat. Evidence: [card_9313d2a9ca#c0], [card_2510b308d7#c1], [card_e856744bd0#c3], [car",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_2510b308d7#c1",
+      "card_e856744bd0#c3",
+      "card_914569e432#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-76dbf0eb76",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_2510b308d7#c1\", \"card_e856744bd0#c3\", \"card_914569e432#c0\"], \"reason\": \"Estimated 108 h vs 240 h available (2.22x); skill match 100%. Evidence: [card_9313d2a9ca#c0], [card_2510b308d7#c1], [card_e856744bd0#c3], [card_914569e432#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_2510b308d7#c1",
+      "card_e856744bd0#c3",
+      "card_914569e432#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-c16af7e00a",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_2510b308d7#c1\", \"card_e856744bd0#c3\", \"card_914569e432#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0. Evidence: [card_9313d2a9ca#c0], [card_2510b308d7#c1], [card_e856744bd0#c3], [card_914569e432#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_2510b308d7#c1",
+      "card_e856744bd0#c3",
+      "card_914569e432#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-dce2f983cd",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_2510b308d7#c0\", \"card_8d4c34d570#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_2510b308d7#c0], [card_8d4c34d570#c0], [card_9313d2a9ca#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_2510b308d7#c0",
+      "card_8d4c34d570#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-be45a8a493",
+     "dimension": "competition",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_c31e1d8433#c0\", \"card_f35346e0fc#c0\"], \"reason\": \"3 close competitor(s) (1 strong): Circuit Artist, CircuitLab, Glitchy camera; niche is flat. Evidence: [card_55cc3cd59c#c0], [card_c31e1d8433#c0], [card_f35346e0fc#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_c31e1d8433#c0",
+      "card_f35346e0fc#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-ce3b523adb",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_c31e1d8433#c0\", \"card_f35346e0fc#c0\", \"card_2e8f27cff2#c0\"], \"reason\": \"Estimated 140 h vs 40 h available (0.28x); skill match 50%. Evidence: [card_55cc3cd59c#c0], [card_c31e1d8433#c0], [card_f35346e0fc#c0], [card_2e8f27cff2#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_c31e1d8433#c0",
+      "card_f35346e0fc#c0",
+      "card_2e8f27cff2#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-b71dbe806d",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_c31e1d8433#c0\", \"card_f35346e0fc#c0\", \"card_2e8f27cff2#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 1 new one(s); depth 0. Evidence: [card_55cc3cd59c#c0], [card_c31e1d8433#c0], [card_f35346e0fc#c0], [card_2e8f27cff2#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_c31e1d8433#c0",
+      "card_f35346e0fc#c0",
+      "card_2e8f27cff2#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-31720903a8",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_59fc1bd71e#c0\", \"card_c31e1d8433#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_55cc3cd59c#c0], [card_59fc1bd71e#c0], [card_c31e1d8433#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_59fc1bd71e#c0",
+      "card_c31e1d8433#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1f0773179d",
+     "dimension": "demand_pain",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.9, \"evidence_ids\": [\"card_e1b6111977#c0\", \"card_0cc0e01310#c0\"], \"reason\": \"7 source(s) on 2 platform(s) describe the problem, 2 as direct requests; niche growth +62%. Evidence: [card_e1b6111977#c0], [card_0cc0e01310#c0], [card_06879593b9#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_e1b6111977#c0",
+      "card_0cc0e01310#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-ee9e5301e4",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_e94dfad389#c0\", \"card_779c74f530#c0\", \"card_36ed536db7#c0\"], \"reason\": \"12 close competitor(s) (10 strong): Aklimate, Rose Rocket, Rebulk; niche is rising. Evidence: [card_06879593b9#c0], [card_e94dfad389#c0], [card_779c74f530#c0], [card_36ed536db7#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_e94dfad389#c0",
+      "card_779c74f530#c0",
+      "card_36ed536db7#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-4467186056",
+     "dimension": "differentiation",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.65, \"evidence_ids\": [\"card_e1b6111977#c0\", \"card_0cc0e01310#c0\"], \"reason\": \"Nearest product similarity 0.93; 0 documented gap(s) match; 0% of the idea's features are not covered by the nearest products. Evidence: [card_e1b6111977#c0], [card_0cc0e01310#c0], [card_06879593b9#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_e1b6111977#c0",
+      "card_0cc0e01310#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-0e7110b19b",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_e94dfad389#c0\", \"card_779c74f530#c0\", \"card_36ed536db7#c0\"], \"reason\": \"Estimated 108 h vs 960 h available (8.89x); skill match 100%. Evidence: [card_06879593b9#c0], [card_e94dfad389#c0], [card_779c74f530#c0], [card_36ed536db7#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_e94dfad389#c0",
+      "card_779c74f530#c0",
+      "card_36ed536db7#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-0fefe68ff7",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_e94dfad389#c0\", \"card_779c74f530#c0\", \"card_36ed536db7#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0; rising niche. Evidence: [card_06879593b9#c0], [card_e94dfad389#c0], [card_779c74f530#c0], [card_36ed536db7#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_e94dfad389#c0",
+      "card_779c74f530#c0",
+      "card_36ed536db7#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-54fbfd2363",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_b6db97a716#c0\", \"card_f76de9cf21#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_06879593b9#c0], [card_b6db97a716#c0], [card_f76de9cf21#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_b6db97a716#c0",
+      "card_f76de9cf21#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-17676e1e27",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "{\"score\": 2.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_97557f397a#c0\", \"card_573e1e8246#c0\", \"card_45a955a216#c3\"], \"reason\": \"6 close competitor(s) (0 strong): What the Font, Fontofweb, Font Finder; niche is rising. Evidence: [card_8b838f5aa8#c0], [card_97557f397a#c0], [card_573e1e8246#c0], [card_45a955a216#c3].\"}",
+     "valid": true,
+     "score": 2.0,
+     "evidence_ids": [
+      "card_97557f397a#c0",
+      "card_573e1e8246#c0",
+      "card_45a955a216#c3"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-2d4a8d89bd",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_97557f397a#c0\", \"card_573e1e8246#c0\", \"card_45a955a216#c3\"], \"reason\": \"Estimated 140 h vs 40 h available (0.28x); skill match 50%. Evidence: [card_8b838f5aa8#c0], [card_97557f397a#c0], [card_573e1e8246#c0], [card_45a955a216#c3].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_97557f397a#c0",
+      "card_573e1e8246#c0",
+      "card_45a955a216#c3"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-2c6f7b43a2",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_97557f397a#c0\", \"card_573e1e8246#c0\", \"card_45a955a216#c3\"], \"reason\": \"Covers 0 skill(s) the student wants and 1 new one(s); depth 0; rising niche. Evidence: [card_8b838f5aa8#c0], [card_97557f397a#c0], [card_573e1e8246#c0], [card_45a955a216#c3].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_97557f397a#c0",
+      "card_573e1e8246#c0",
+      "card_45a955a216#c3"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-605c7aa0fe",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_1a251808fd#c0\", \"card_97557f397a#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_1a251808fd#c0], [card_8b838f5aa8#c0], [card_97557f397a#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_1a251808fd#c0",
+      "card_97557f397a#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-3fdaa756c8",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_98c14d22b1#c1\", \"card_e0f7288967#c1\", \"card_cd7483caf0#c0\"], \"reason\": \"22 close competitor(s) (10 strong): Tabstack, We're building a desktop app for browser-based AI agents, Open-source browser for AI agents; niche is saturated. Evidence: [card_cbb8a17741#c0], [card_98c14d22b1#c1], [card_e0f7288967#c1], [card_cd7483caf0#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_98c14d22b1#c1",
+      "card_e0f7288967#c1",
+      "card_cd7483caf0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-f1e8ae88b0",
+     "dimension": "feasibility",
+     "label": 0.5,
+     "raw": "{\"score\": 0.5, \"confidence\": 0.8, \"evidence_ids\": [\"card_98c14d22b1#c1\", \"card_e0f7288967#c1\", \"card_cd7483caf0#c0\"], \"reason\": \"Estimated 151 h vs 120 h available (0.79x); skill match 33%. Evidence: [card_cbb8a17741#c0], [card_98c14d22b1#c1], [card_e0f7288967#c1], [card_cd7483caf0#c0].\"}",
+     "valid": true,
+     "score": 0.5,
+     "evidence_ids": [
+      "card_98c14d22b1#c1",
+      "card_e0f7288967#c1",
+      "card_cd7483caf0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-7f9f440054",
+     "dimension": "learning",
+     "label": 4.0,
+     "raw": "{\"score\": 4.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_98c14d22b1#c1\", \"card_e0f7288967#c1\", \"card_cd7483caf0#c0\"], \"reason\": \"Covers 1 skill(s) the student wants and 2 new one(s); depth 1. Evidence: [card_cbb8a17741#c0], [card_98c14d22b1#c1], [card_e0f7288967#c1], [card_cd7483caf0#c0].\"}",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [
+      "card_98c14d22b1#c1",
+      "card_e0f7288967#c1",
+      "card_cd7483caf0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-9e34c03a6c",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_0e23acf4b1#c0\", \"card_3e75a5c5e8#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_0e23acf4b1#c0], [card_3e75a5c5e8#c0], [card_cbb8a17741#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_0e23acf4b1#c0",
+      "card_3e75a5c5e8#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-635a0a8281",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_9495d204f8#c0\", \"card_544498d7b5#c1\", \"card_422b9d47da#c1\"], \"reason\": \"19 close competitor(s) (9 strong): moli, Open-source browser for AI agents, Obscura; niche is saturated. Evidence: [card_cd7483caf0#c0], [card_9495d204f8#c0], [card_544498d7b5#c1], [card_422b9d47da#c1].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_9495d204f8#c0",
+      "card_544498d7b5#c1",
+      "card_422b9d47da#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-7ef2b9cfe8",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_9495d204f8#c0\", \"card_544498d7b5#c1\", \"card_422b9d47da#c1\"], \"reason\": \"Estimated 108 h vs 240 h available (2.22x); skill match 100%. Evidence: [card_cd7483caf0#c0], [card_9495d204f8#c0], [card_544498d7b5#c1], [card_422b9d47da#c1].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_9495d204f8#c0",
+      "card_544498d7b5#c1",
+      "card_422b9d47da#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-3cf9be170b",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_9495d204f8#c0\", \"card_544498d7b5#c1\", \"card_422b9d47da#c1\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0. Evidence: [card_cd7483caf0#c0], [card_9495d204f8#c0], [card_544498d7b5#c1], [card_422b9d47da#c1].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_9495d204f8#c0",
+      "card_544498d7b5#c1",
+      "card_422b9d47da#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-a213f5832c",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_3e75a5c5e8#c0\", \"card_9495d204f8#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_3e75a5c5e8#c0], [card_9495d204f8#c0], [card_cd7483caf0#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_3e75a5c5e8#c0",
+      "card_9495d204f8#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-fc9679172c",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "{\"score\": 2.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_719f112f09#c0\", \"card_6b18d8b30c#c0\", \"card_06fe37bdda#c0\"], \"reason\": \"12 close competitor(s) (1 strong): We Implemented the IPv8 Internet-Draft in Linux, Libc, and BGP, BGP Scout, (bits) of a Libc, Optimized for Wasm; niche is flat. Evidence: [card_6163684039#c0], [card_719f112f09#c0], [card_6b18d8b30c#c0], [card_06fe37bdda#c0].\"}",
+     "valid": true,
+     "score": 2.0,
+     "evidence_ids": [
+      "card_719f112f09#c0",
+      "card_6b18d8b30c#c0",
+      "card_06fe37bdda#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-f3d830e69e",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_719f112f09#c0\", \"card_6b18d8b30c#c0\", \"card_06fe37bdda#c0\"], \"reason\": \"Estimated 108 h vs 960 h available (8.89x); skill match 100%. Evidence: [card_6163684039#c0], [card_719f112f09#c0], [card_6b18d8b30c#c0], [card_06fe37bdda#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_719f112f09#c0",
+      "card_6b18d8b30c#c0",
+      "card_06fe37bdda#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-a5cf794608",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_719f112f09#c0\", \"card_6b18d8b30c#c0\", \"card_06fe37bdda#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0. Evidence: [card_6163684039#c0], [card_719f112f09#c0], [card_6b18d8b30c#c0], [card_06fe37bdda#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_719f112f09#c0",
+      "card_6b18d8b30c#c0",
+      "card_06fe37bdda#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-ec997927f2",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_719f112f09#c0\", \"card_af45fded21#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_6163684039#c0], [card_719f112f09#c0], [card_af45fded21#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_719f112f09#c0",
+      "card_af45fded21#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-430c546284",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_92a3b9eb15#c0\", \"card_e63e913665#c0\", \"card_c11f1929bb#c0\"], \"reason\": \"12 close competitor(s) (5 strong): pasal, indonesia-gov-apis, LegalOS; niche is flat. Evidence: [card_c8db1264a7#c0], [card_92a3b9eb15#c0], [card_e63e913665#c0], [card_c11f1929bb#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_92a3b9eb15#c0",
+      "card_e63e913665#c0",
+      "card_c11f1929bb#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-a856f8ddb9",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_92a3b9eb15#c0\", \"card_e63e913665#c0\", \"card_c11f1929bb#c0\"], \"reason\": \"Estimated 108 h vs 960 h available (8.89x); skill match 100%. Evidence: [card_c8db1264a7#c0], [card_92a3b9eb15#c0], [card_e63e913665#c0], [card_c11f1929bb#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_92a3b9eb15#c0",
+      "card_e63e913665#c0",
+      "card_c11f1929bb#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-bf45f3cc43",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_92a3b9eb15#c0\", \"card_e63e913665#c0\", \"card_c11f1929bb#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0. Evidence: [card_c8db1264a7#c0], [card_92a3b9eb15#c0], [card_e63e913665#c0], [card_c11f1929bb#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_92a3b9eb15#c0",
+      "card_e63e913665#c0",
+      "card_c11f1929bb#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-422f2a0a38",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_06d126160b#c0\", \"card_dc654f0f75#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_06d126160b#c0], [card_c8db1264a7#c0], [card_dc654f0f75#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_06d126160b#c0",
+      "card_dc654f0f75#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-d3375e8253",
+     "dimension": "demand_pain",
+     "label": 4.0,
+     "raw": "{\"score\": 4.0, \"confidence\": 0.9, \"evidence_ids\": [\"card_cef0e8a41d#c3\", \"card_e9d179599c#c0\"], \"reason\": \"7 source(s) on 2 platform(s) describe the problem, 2 as direct requests; niche growth +10%. Evidence: [card_cef0e8a41d#c3], [card_e9d179599c#c0], [card_bb5c0a5b1c#c0].\"}",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [
+      "card_cef0e8a41d#c3",
+      "card_e9d179599c#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-4494805d54",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_1a2c9906bf#c0\", \"card_1e7808730e#c0\", \"card_511d03f9be#c0\"], \"reason\": \"12 close competitor(s) (8 strong): Floot, Floobits, Chordio; niche is saturated. Evidence: [card_bb5c0a5b1c#c0], [card_1a2c9906bf#c0], [card_1e7808730e#c0], [card_511d03f9be#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_1a2c9906bf#c0",
+      "card_1e7808730e#c0",
+      "card_511d03f9be#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-e641cb41b9",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_1a2c9906bf#c0\", \"card_1e7808730e#c0\", \"card_511d03f9be#c0\"], \"reason\": \"Estimated 140 h vs 40 h available (0.28x); skill match 50%. Evidence: [card_bb5c0a5b1c#c0], [card_1a2c9906bf#c0], [card_1e7808730e#c0], [card_511d03f9be#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_1a2c9906bf#c0",
+      "card_1e7808730e#c0",
+      "card_511d03f9be#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-803c45ee09",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_1a2c9906bf#c0\", \"card_1e7808730e#c0\", \"card_511d03f9be#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 1 new one(s); depth 0. Evidence: [card_bb5c0a5b1c#c0], [card_1a2c9906bf#c0], [card_1e7808730e#c0], [card_511d03f9be#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_1a2c9906bf#c0",
+      "card_1e7808730e#c0",
+      "card_511d03f9be#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-ea4ec5dd9f",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_236ace5d70#c0\", \"card_c3cc45d9a1#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_236ace5d70#c0], [card_bb5c0a5b1c#c0], [card_c3cc45d9a1#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_236ace5d70#c0",
+      "card_c3cc45d9a1#c0"
+     ],
+     "error": 0.0
+    }
+   ]
+  },
+  {
+   "backend": "hf-base",
+   "examples": 79,
+   "mae": 3.241,
+   "within_1": 0.278,
+   "valid_json": 0.684,
+   "real_evidence_ids": null,
+   "latency_ms": 6499.7,
+   "cost_per_score_usd": 0.0,
+   "details": [
+    {
+     "example_id": "ex-604e638186",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"competition_score\": 0.8,\n    \"overall_score\": 0.85\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-4ef6ec193f",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"reasons_for_score\": [\n      \"The student has identified a clear problem area (castle management of rental homes), which is well-defined.\",\n      \"The features list includes specific functionalities that align with the target market (real estate and construction).\",\n      \"The evidence provided supports the feasibility by showing similar products in the ",
+     "valid": true,
+     "score": 9.0,
+     "evidence_ids": [],
+     "error": 4.0
+    },
+    {
+     "example_id": "ex-734fffd290",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 2,\n  \"feedback\": [\n    {\n      \"category\": \"Skills\",\n      \"message\": \"The student has a strong foundation in Python, React, ML, and Docker, which are essential for building automation systems.\",\n      \"details\": [\"Python\", \"React\", \"ML\", \"Docker\"]\n    },\n    {\n      \"category\": \"Wants to Learn\",\n      \"message\": \"The student is interested in LLMs, which could be beneficial fo",
+     "valid": false
+    },
+    {
+     "example_id": "ex-946dc4d133",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The castle project appears to be a promising solution for managing rental homes using automation and on-demand labor. It has no identified legal, privacy, safety, or platform dependencies that would pose significant risks. The evidence provided suggests it could be beneficial in the real estate and construction sectors.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-59ed17f00b",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"competition_score\": 0.8,\n    \"overall_score\": 0.85\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-595b190977",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": 3,\n  \"feedback\": {\n    \"reasons_for_rejection\": [\n      \"The student's skill set is not directly relevant to continuous deployment.\",\n      \"There are no clear evidence or examples provided that align with the proposed solution.\"\n    ],\n    \"improvement_suggestions\": [\n      \"Identify a more closely aligned technology stack with Python and continuous deployment capabilities.\",",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [],
+     "error": 3.0
+    },
+    {
+     "example_id": "ex-20667c128e",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "```json\n{\n  \"score\": 3,\n  \"feedback\": {\n    \"learning_impact\": \"The student's interest in continuous deployment aligns well with current industry trends, but there is a need to expand their skill set beyond Python.\",\n    \"target_competency\": \"The student should focus on developing a deeper understanding of CI/CD principles and practices across different platforms and environments.\",\n    \"resource_",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-591c78c715",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The idea of an armory for continuous deployment across all developers is innovative and scalable. It addresses a common need in the tech industry without significant risks related to legality, privacy, safety, or platform dependencies.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-6f2661ec7c",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"competition_score\": 0.7,\n    \"overall_score\": 0.85\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-2e6cc1c3ce",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\n  \"score\": 3,\n  \"feedback\": {\n    \"reasoning\": \"The idea is feasible as it aligns well with current market trends in online shopping and marketplace platforms.\",\n    \"improvements\": [\n      \"Expand features to include more categories such as electronics, clothing, and accessories.\"\n      \"Consider adding a feature that allows users to rate products based on their quality and value.\"\n      \"Integ",
+     "valid": false
+    },
+    {
+     "example_id": "ex-1824091232",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "```json\n{\n  \"score\": 3,\n  \"feedback\": {\n    \"features\": {\n      \"depth\": 0,\n      \"n_candidates\": 4,\n      \"new_skills\": 1,\n      \"niche_rising\": 0,\n      \"wanted_skills_covered\": 0\n    },\n    \"evidence\": [\n      \"SimplyListed. Sell your stuff.\",\n      \"Vayable. We're building a marketplace for unique travel experiences.\",\n      \"Instacart. Marketplace for grocery delivery and pickup.\"\n    ],\n    ",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-3f15fe932e",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The idea of a backpack marketplace is generally considered low-risk due to its focus on consumer goods and services that are typically available online. There are no significant legal, privacy, safety, or platform-related concerns identified.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-b35afd58cf",
+     "dimension": "demand_pain",
+     "label": 3.0,
+     "raw": "{\n  \"score\": 8.5,\n  \"feedback\": {\n    \"features\": {\n      \"complaint_count\": 1,\n      \"engagement\": 5.34,\n      \"n_platforms\": 2,\n      \"n_sources\": 3,\n      \"recent_share\": 0.333,\n      \"trend_growth\": -0.047\n    },\n    \"overall_score\": 8.5,\n    \"reasoning\": [\n      \"The repository provides a comprehensive list of programming languages suitable for various use cases.\",\n      \"It includes features",
+     "valid": false
+    },
+    {
+     "example_id": "ex-8c498d973b",
+     "dimension": "competition",
+     "label": 0.5,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"strengths\": [\n      \"The IDEA has a strong niche status in the programming language repository space.\",\n      \"It stands out as a unique feature due to its focus on both code quality and architecture.\"\n    ],\n    \"weaknesses\": [\n      \"The saturation level is high, indicating that there are many competitors in this area.\",\n      \"While it has some stron",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 7.5
+    },
+    {
+     "example_id": "ex-f31be084eb",
+     "dimension": "differentiation",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": 4,\n  \"feedback\": {\n    \"strengths\": [\n      \"The IDEA of a 'Programming Language Repository' is innovative and could be useful for developers seeking specific programming languages.\"\n    ],\n    \"weaknesses\": [\n      \"The evidence provided does not fully support or elaborate on the features mentioned in the IDEA. It lacks detailed information about how the repository would func",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [],
+     "error": 4.0
+    },
+    {
+     "example_id": "ex-f9b6a47cb2",
+     "dimension": "feasibility",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"reasons_for_score\": [\n      \"The student has a clear learning objective and a feasible time frame.\",\n      \"The features proposed are relevant and can be achieved within the given constraints.\",\n      \"There is a balance between available hours and required effort.\"\n    ],\n    \"recommendations\": [\n      \"Ensure that the repository includes resources for",
+     "valid": true,
+     "score": 9.0,
+     "evidence_ids": [],
+     "error": 8.0
+    },
+    {
+     "example_id": "ex-5f0f09ffd7",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"Depth\": \"The repository provides a comprehensive overview of various programming languages and their features, which is quite useful for students looking to expand their skill set.\",\n    \"New Skills\": \"The repository includes new skills such as Python and machine learning, which aligns well with the student's goals of learning these topics.\",\n    \"Niche",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 5.0
+    },
+    {
+     "example_id": "ex-2d93c289a0",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The IDEA is well-thought-out and has a clear set of features that align with the given evidence. It addresses the need for a repository of programming languages by providing a platform for contributors to share their work. There are no apparent risks related to legal, privacy, safety, or platform dependencies as indicated in the risk summary.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1fc9e13674",
+     "dimension": "demand_pain",
+     "label": 4.0,
+     "raw": "{\n  \"score\": 4,\n  \"feedback\": {\n    \"features\": {\n      \"complaint_count\": 2,\n      \"engagement\": 6.19,\n      \"n_platforms\": 3,\n      \"n_sources\": 7,\n      \"recent_share\": 0.286,\n      \"trend_growth\": -0.276\n    },\n    \"idea_strength\": {\n      \"demand_pain\": 3,\n      \"market_tech\": 2,\n      \"business_model\": 2,\n      \"unique_value_proposition\": 2,\n      \"competitive_analysis\": 2,\n      \"scalabilit",
+     "valid": false
+    },
+    {
+     "example_id": "ex-28b817b3bd",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"strengths\": [\n      \"The idea presents a unique self-hosted solution for SaaS teams focusing on GRC.\",\n      \"It highlights features such as SOC 2, ISO 27001, and PCI DSS controls.\"\n    ],\n    \"weaknesses\": [\n      \"The niche status is declining, indicating potential saturation in the market.\",\n      \"There are strong competitors in this space, suggesti",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 8.0
+    },
+    {
+     "example_id": "ex-2c1a004f42",
+     "dimension": "differentiation",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 4,\n  \"feedback\": {\n    \"strengths\": [\n      \"The idea of creating a self-hosted GRC platform is innovative and addresses a real need in the market.\"\n    ],\n    \"weaknesses\": [],\n    \"recommendations\": []\n  }\n}\n```",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [],
+     "error": 3.0
+    },
+    {
+     "example_id": "ex-340a66bf83",
+     "dimension": "feasibility",
+     "label": 4.0,
+     "raw": "{\n  \"score\": {\n    \"feasibility\": 8,\n    \"overall_score\": 8\n  },\n  \"feedback\": [\n    \"The idea has strong potential as it addresses a real need in the market.\",\n    \"The student has identified relevant features and evidence supporting their concept.\",\n    \"However, there are some areas where improvements can be made to make the project more feasible.\"\n  ]\n}",
+     "valid": false
+    },
+    {
+     "example_id": "ex-1d4eef9354",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 3,\n  \"feedback\": {\n    \"learning\": \"The student has identified a niche in providing self-hosted GRC solutions specifically tailored for SaaS teams. This aligns well with the need for secure compliance management.\",\n    \"skills\": \"The student has listed Python and React as relevant skills, which are useful for developing web applications and integrating with other technologies.",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [],
+     "error": 2.0
+    },
+    {
+     "example_id": "ex-e9a58c7564",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 4,\n  \"details\": {\n    \"risk_score\": 3,\n    \"reasoning\": \"The idea is well-thought-out and has a strong focus on providing self-hosted solutions for compliance needs in the SaaS industry. The features mentioned are relevant to the target market and do not raise significant risks related to legal, privacy, safety, or platform dependencies.\"\n  }\n}\n```",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-95fc54e9d1",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": 2,\n  \"feedback\": {\n    \"features\": {\n      \"strengths\": [\"Modulari-T's focus on teaching the immune system to attack cancer\"],\n      \"weaknesses\": [\"Lack of a clear therapeutic target or mechanism\"]\n    },\n    \"competition\": {\n      \"impact\": [\"Parallel Bio's use of the immune system as a therapeutic approach\"],\n      \"effectiveness\": [\"Granza Bio's focus on building programma",
+     "valid": true,
+     "score": 2.0,
+     "evidence_ids": [],
+     "error": 2.0
+    },
+    {
+     "example_id": "ex-90258f20ce",
+     "dimension": "feasibility",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"feasibility\": \"The idea is feasible as it aligns well with current trends in immunotherapy and AI-driven drug development.\",\n    \"improvements\": [\n      \"Expand the skill set by learning more advanced programming languages like Python or R.\"\n      , \"Consider partnering with a university lab to gain hands-on experience in biotech research.\"\n      , \"Exp",
+     "valid": true,
+     "score": 9.0,
+     "evidence_ids": [],
+     "error": 8.0
+    },
+    {
+     "example_id": "ex-1f4908eb02",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"Depth\": \"The student has identified a niche in the field of immunotherapy by focusing on engaging the immune system to combat tumors, which is an important area of research.\",\n    \"New Skills\": \"The student plans to learn Python and machine learning, which are valuable skills that can be applied in various aspects of biotech development.\",\n    \"Niche Ri",
+     "valid": true,
+     "score": 9.0,
+     "evidence_ids": [],
+     "error": 6.0
+    },
+    {
+     "example_id": "ex-4db7c65a0d",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The idea is well-thought-out and has clear features that address patient needs in the field of immunotherapy for tumors. The evidence provided includes credible sources from YCombinator, which supports the potential impact and innovation of the proposed technology.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-56a30c7b7e",
+     "dimension": "competition",
+     "label": 0.5,
+     "raw": "```json\n{\n  \"score\": 3,\n  \"feedback\": {\n    \"features\": {\n      \"description\": \"The feature 'Vibe Coding a static site on a $25 Walmart Phone' is not as specific or unique compared to other similar ideas in the market.\"\n    },\n    \"evidence\": [\n      \"The evidence provided does not offer enough detail about the features or benefits of this concept.\",\n      \"There are multiple competitors already o",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [],
+     "error": 2.5
+    },
+    {
+     "example_id": "ex-3c62c78dfb",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"reasons_for_score\": [\n      \"The student has identified a feasible project that aligns well with their learning goals.\",\n      \"They have provided evidence showing interest in related projects and technologies.\"\n    ],\n    \"areas_for_improvement\": [\n      \"Further detail could be added regarding the specific features they aim to implement or improve upo",
+     "valid": true,
+     "score": 9.0,
+     "evidence_ids": [],
+     "error": 4.0
+    },
+    {
+     "example_id": "ex-d35dad7363",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 3,\n  \"feedback\": {\n    \"learning\": \"The student has identified an interesting project that combines static site creation with Kubernetes deployment, which is relevant to their skill set and goals.\",\n    \"teamwork\": \"The student mentions having a team of 2, indicating they are considering collaboration, which could be beneficial for learning and execution.\",\n    \"budget\": \"The ",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [],
+     "error": 2.0
+    },
+    {
+     "example_id": "ex-fe859ca02d",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The idea is straightforward and does not present any significant risks related to legality, privacy, safety, or platform dependencies.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-cba4f56407",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"features\": {\n      \"n_candidates\": 20,\n      \"n_competitors\": 5,\n      \"niche_status\": \"rising\",\n      \"saturation_percentile\": 0.741,\n      \"strong_competitors\": 1,\n      \"top_similarity\": 0.995\n    },\n    \"evidence\": [\n      \"FeyNoBg. Automatic background removal model and training library\",\n      \"SnapOtter. Free, open-source file toolkit for PDFs, i",
+     "valid": false
+    },
+    {
+     "example_id": "ex-eec624c6f5",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"features\": {\n      \"description\": \"The features are well-defined and align with the startup's goals.\",\n      \"effort_estimation\": \"The effort estimation seems reasonable given the scope and available hours.\"\n    },\n    \"evidence\": {\n      \"relevance\": \"The evidence provided includes relevant links and tags related to image processing and machine learnin",
+     "valid": false
+    },
+    {
+     "example_id": "ex-fc8bb15956",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"features\": {\n      \"depth\": 0,\n      \"n_candidates\": 4,\n      \"new_skills\": 0,\n      \"niche_rising\": 1,\n      \"wanted_skills_covered\": 0\n    },\n    \"evidence\": [\n      \"FeyNoBg's work on automatic background removal models\",\n      \"SnapOtter's free, open-source toolkit for image processing\",\n      \"OpenPipe's SDK for fine-tuning custom models\"\n    ],\n  ",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 7.0
+    },
+    {
+     "example_id": "ex-a0ef4547c8",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 4,\n  \"reasoning\": \"The idea of MultiMatte, a Promptable Image Background Removal Model, appears to have minimal risks related to legality, privacy, safety, platform dependencies, or personal data concerns.\"\n}\n```",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-91b40a126b",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "```json\n{\n  \"score\": 2,\n  \"feedback\": {\n    \"features\": {\n      \"description\": \"The features are generally well-defined but lack depth and differentiation from competitors.\",\n      \"specifics\": [\n        \"Curious Fictions\" focuses on providing professional authoring tools rather than direct consumption or storytelling experiences.\"\n      ]\n    },\n    \"evidence\": {\n      \"relevance\": \"Most evidence",
+     "valid": false
+    },
+    {
+     "example_id": "ex-57f798ce96",
+     "dimension": "feasibility",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 7,\n  \"feedback\": {\n    \"reasons_for_score\": [\n      \"The idea is feasible in terms of time management and skill acquisition.\",\n      \"It has a clear target audience and scope.\"\n    ],\n    \"areas_for_improvement\": [\n      \"Skill match could be improved by focusing more on Python and ML learning.\",\n      \"Additional features or improvements are needed to make it stand out from e",
+     "valid": true,
+     "score": 7.0,
+     "evidence_ids": [],
+     "error": 6.0
+    },
+    {
+     "example_id": "ex-0b4b68f190",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "```json\n{\n  \"score\": 7,\n  \"feedback\": {\n    \"Depth\": \"The project is well-thought-out but lacks depth in its niche focus and features.\",\n    \"New Skills\": \"The student has identified relevant skills that can be beneficial for their future career growth.\",\n    \"Niche Rising\": \"There are no clear indications of how this project will contribute to or rise within a specific niche market.\",\n    \"Wanted",
+     "valid": true,
+     "score": 7.0,
+     "evidence_ids": [],
+     "error": 4.0
+    },
+    {
+     "example_id": "ex-1d53c77eac",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The idea of Curious Fictions is well-thought-out and has a strong foundation in existing market trends. The features proposed are innovative and could attract both consumers and professionals alike. There are no significant risks identified in terms of legality, privacy, safety, platform dependence, or safety flags.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-68e0f45c5c",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"features\": {\n      \"description\": \"The idea effectively combines the concept of Gaussian splats with gaming elements, making it appealing to both technical and casual gamers.\",\n      \"potential impact\": \"This could lead to innovative gameplay experiences where players can interact with virtual environments created through Gaussian splats, potentially ex",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 8.0
+    },
+    {
+     "example_id": "ex-76dbf0eb76",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"features\": [\n      \"The features provided seem relevant and detailed enough to support the creation of a game based on Gaussian Splats.\",\n      \"However, there's a need for more specific details regarding the gameplay mechanics, level design, and user interface.\"\n    ],\n    \"efforts\": [\n      \"The student has set up an achievable schedule with available",
+     "valid": true,
+     "score": 9.0,
+     "evidence_ids": [],
+     "error": 4.0
+    },
+    {
+     "example_id": "ex-c16af7e00a",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 2,\n  \"feedback\": [\n    \"The student has identified an interesting intersection between computer vision techniques like Gaussian Splatting and game development.\",\n    \"The project proposal outlines clear goals and objectives, including creating a playable video game based on Gaussian Splatting.\",\n    \"While the student mentions Kubernetes, it's not directly related to the core ",
+     "valid": true,
+     "score": 2.0,
+     "evidence_ids": [],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-dce2f983cd",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The idea is straightforward and does not present any significant risks related to legality, privacy, safety, platform dependencies, or potential harm.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-be45a8a493",
+     "dimension": "competition",
+     "label": 3.0,
+     "raw": "```json\n{\n  \"score\": 2,\n  \"feedback\": {\n    \"strengths\": [\n      \"Circuit Artist\" has unique features like a circuit simulator with propagation animation and rewind functionality, which sets it apart from existing tools.\"\n    ],\n    \"weaknesses\": [\n      \"The niche status is flat, indicating that there are already many similar products available in the market.\"\n    ]\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-ce3b523adb",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"feasibility\": 9,\n    \"total_score\": 10\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-b71dbe806d",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"learning_impact\": \"The Circuit Artist project aligns well with the student's goals as it involves creating an interactive tool that simulates circuits and includes features like propagation animations and rewinding. This will help the student develop essential programming and electronics skills.\",\n    \"skill_coverage\": \"The student has identified Python",
+     "valid": true,
+     "score": 9.0,
+     "evidence_ids": [],
+     "error": 6.0
+    },
+    {
+     "example_id": "ex-31720903a8",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The IDEA of Circuit Artist is well-thought-out and has a strong foundation in existing technology. The features proposed are innovative and could be valuable for both educational purposes and professional use. There are no apparent risks identified in terms of legality, privacy, safety, or platform dependencies.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1f0773179d",
+     "dimension": "demand_pain",
+     "label": 5.0,
+     "raw": "{\n  \"score\": 8,\n  \"feedback\": {\n    \"features\": {\n      \"complaint_count\": 2,\n      \"engagement\": 7.49,\n      \"n_platforms\": 2,\n      \"n_sources\": 7,\n      \"recent_share\": 0.286,\n      \"trend_growth\": 0.618\n    },\n    \"idea_strength\": {\n      \"demand_pain\": 8,\n      \"potential_market_size\": 8,\n      \"unique_value_proposition\": 8,\n      \"competitive_advantage\": 8,\n      \"scalability_and_growth\": 8,",
+     "valid": false
+    },
+    {
+     "example_id": "ex-ee9e5301e4",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"competition_score\": 0.8,\n    \"strengths\": [\n      \"Niche status: Rising\",\n      \"Strong competitors: 10 out of 27 candidates\"\n    ],\n    \"weaknesses\": [\n      \"Top similarity score: 0.928\"\n    ]\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-4467186056",
+     "dimension": "differentiation",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": \"The idea of Aklimate is innovative and relevant for businesses focusing on Supply Chain and Logistics. The features provided are comprehensive and address real pain points related to tracking and reducing supply chain emissions. However, the evidence section could be expanded to include more detailed examples or case studies demonstrating how similar tools wo",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 8.0
+    },
+    {
+     "example_id": "ex-0e7110b19b",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"feasibility\": 9,\n    \"total_score\": 10\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-0fefe68ff7",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"features\": \"The features are well-thought-out and cover a niche in the market.\",\n    \"evidence\": \"The evidence provided includes relevant examples from successful startups in the same industry, which adds credibility to the project.\"\n  }\n}\n```",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 7.0
+    },
+    {
+     "example_id": "ex-54fbfd2363",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The IDEA is well-thought-out and has no significant risks identified based on the provided evidence.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-17676e1e27",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"features\": {\n      \"n_candidates\": 21,\n      \"n_competitors\": 6,\n      \"niche_status\": \"rising\",\n      \"saturation_percentile\": 0.586,\n      \"strong_competitors\": 0,\n      \"top_similarity\": 0.994\n    },\n    \"evidence\": [\n      \"Fontofweb. Discover Fonts Used on a Website or Websites Using Font(s)\",\n      \"Font Finder. Find and copy fonts from any webpag",
+     "valid": false
+    },
+    {
+     "example_id": "ex-2d4a8d89bd",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\n  \"score\": 8,\n  \"feedback\": {\n    \"description\": \"The idea is feasible as it involves learning Python and working on a project that can be completed within the given timeframe.\",\n    \"recommendations\": [\n      \"Ensure you have access to a laptop with sufficient computing power to run the necessary software.\",\n      \"Consider enlisting additional help if needed to manage the project's scope and d",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 8.0
+    },
+    {
+     "example_id": "ex-2c6f7b43a2",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"learning_impact\": \"The student has identified an interesting niche in font discovery that aligns well with their skill set and goals.\",\n    \"resource_quality\": \"The evidence provided includes relevant resources such as articles about font discovery techniques, which can be valuable for learning.\",\n    \"motivation_and_goals\": \"The student's goal is clear",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 5.0
+    },
+    {
+     "example_id": "ex-605c7aa0fe",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 4,\n  \"reasoning\": \"The idea of discovering and identifying fonts from images is generally considered low-risk due to its focus on web content analysis without direct access to user data or personal information.\"\n}\n```",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-3fdaa756c8",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"strength\": \"Strong\",\n    \"potential\": \"High\",\n    \"impact\": \"Medium\"\n  }\n}\n```",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 8.0
+    },
+    {
+     "example_id": "ex-f1e8ae88b0",
+     "dimension": "feasibility",
+     "label": 0.5,
+     "raw": "```json\n{\n  \"score\": {\n    \"feasibility\": 7,\n    \"reasoning\": [\n      \"The student has a strong background in JavaScript and React, which are essential for developing web applications.\",\n      \"They have identified Python and machine learning as areas they want to learn, indicating interest in expanding their skill set.\",\n      \"The project aligns well with the student's goals of building a portfo",
+     "valid": false
+    },
+    {
+     "example_id": "ex-7f9f440054",
+     "dimension": "learning",
+     "label": 4.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"learning_plan\": \"The student has a well-defined plan with clear goals and milestones, which aligns with the need to build a portfolio.\",\n    \"skill_coverage\": \"The student covers new skills such as JavaScript and React, which are essential for web development and AI agent development.\",\n    \"team_size\": \"Having a team of 1 is manageable and allows for f",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 4.0
+    },
+    {
+     "example_id": "ex-9e34c03a6c",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The IDEA is scored as having no significant risks based on the provided evidence and features.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-635a0a8281",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"strength\": \"The idea of a lightweight, fast, high-compatibility headless browser for AI agents is strong but faces saturation due to existing competitors.\",\n    \"competition_score\": 7,\n    \"features_score\": 8,\n    \"evidence_score\": 7\n  }\n}\n```",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 8.0
+    },
+    {
+     "example_id": "ex-7ef2b9cfe8",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"feasibility\": \"The idea is feasible as it addresses a specific need in the market for high-performance, low-complexity AI agents. The use of Rust for performance optimization aligns well with the target audience's requirements.\",\n    \"recommendations\": [\n      \"Expand the list of features to include more advanced AI capabilities such as natural language",
+     "valid": true,
+     "score": 9.0,
+     "evidence_ids": [],
+     "error": 4.0
+    },
+    {
+     "example_id": "ex-3cf9be170b",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 3,\n  \"feedback\": {\n    \"features\": {\n      \"depth\": 1,\n      \"n_candidates\": 4,\n      \"new_skills\": 0,\n      \"niche_rising\": 0,\n      \"wanted_skills_covered\": 0\n    },\n    \"evidence\": [\n      \"The evidence provided includes a card from Hacker News discussing an alternative headless browser called Obscura, which is powered by V8 and suitable for AI agents.\"\n      \"Another card ",
+     "valid": false
+    },
+    {
+     "example_id": "ex-a213f5832c",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The idea is well-thought-out and has a strong focus on performance and compatibility without any apparent risks related to legality, privacy, safety, or platform dependencies.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-fc9679172c",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "```json\n{\n  \"score\": 3,\n  \"feedback\": {\n    \"competition_score\": 0.85,\n    \"reasons_for_low_score\": [\n      \"The idea is not as unique or innovative compared to other similar projects.\",\n      \"It lacks specific details about how it differs from existing solutions.\"\n    ]\n  }\n}\n```",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-f3d830e69e",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"feasibility\": \"The proposed idea is feasible as it involves implementing an existing internet draft (IPv8) in various open-source software components like Linux, libc, and BGP. The student has relevant skills in Python, React, ML, Docker, and experience in learning LLMs. They have sufficient available hours and can work within a tight deadline. The team",
+     "valid": true,
+     "score": 9.0,
+     "evidence_ids": [],
+     "error": 4.0
+    },
+    {
+     "example_id": "ex-a5cf794608",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 2,\n  \"feedback\": {\n    \"learning_impact\": \"The proposed project is innovative as it integrates the implementation of the IPv8 internet draft into various components such as Linux, libc, and BGP. This demonstrates an understanding of networking protocols and their integration within different software environments.\",\n    \"skill_coverage\": \"While the student has listed Python, R",
+     "valid": false
+    },
+    {
+     "example_id": "ex-ec997927f2",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The implementation of the IPv8 Internet-Draft in Linux, Libc, and BGP is a significant step towards creating an alternative to traditional internet protocols. The lack of any identified legal, privacy, safety, or platform dependencies suggests that this project has minimal risks associated with it.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-430c546284",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"competition_score\": 0.85,\n    \"overall_score\": 0.85\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-a856f8ddb9",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"feasibility\": 7,\n    \"total_score\": 10\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-bf45f3cc43",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"idea\": \"The idea is innovative as it aims to create an AI-native platform for accessing Indonesian laws through a web application. However, there are some areas that could be improved.\",\n    \"learning\": \"Learning should focus on Python, React, ML, Docker, and LLM. The student has basic knowledge in these areas but lacks hands-on experience. They need mo",
+     "valid": true,
+     "score": 8.0,
+     "evidence_ids": [],
+     "error": 7.0
+    },
+    {
+     "example_id": "ex-422f2a0a38",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The idea is well-thought-out and has a clear focus on creating an AI-native platform for accessing Indonesian laws. There are no apparent risks related to legal, privacy, safety, or platform dependencies.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-d3375e8253",
+     "dimension": "demand_pain",
+     "label": 4.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"complaint_count\": 2,\n    \"engagement\": 8.18,\n    \"n_platforms\": 2,\n    \"n_sources\": 7,\n    \"recent_share\": 0.714,\n    \"trend_growth\": 0.1\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-4494805d54",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"competition_score\": 0.8,\n    \"overall_score\": 0.85\n  }\n}\n```",
+     "valid": false
+    },
+    {
+     "example_id": "ex-e641cb41b9",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\n  \"score\": 3,\n  \"feedback\": {\n    \"reasoning\": \"The proposed idea is feasible as it aligns well with the existing capabilities of Claude and ChatGPT in terms of engineering, product, and design domains. However, there are some areas that could be improved upon.\",\n    \"improvements\": [\n      \"Expand the scope of features to include more advanced functionalities such as real-time collaboration too",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [],
+     "error": 3.0
+    },
+    {
+     "example_id": "ex-803c45ee09",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "```json\n{\n  \"score\": {\n    \"total_score\": 3,\n    \"details\": [\n      {\n        \"feature\": \"Depth\",\n        \"score\": 1,\n        \"comment\": \"The features provided are not detailed enough to be considered a full-fledged course project.\"\n      },\n      {\n        \"candidate_count\": \"4\",\n        \"score\": 1,\n        \"comment\": \"There are multiple candidates available in the YC database, indicating competi",
+     "valid": false
+    },
+    {
+     "example_id": "ex-ea4ec5dd9f",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "```json\n{\n  \"score\": 5,\n  \"reasoning\": \"The proposed idea of integrating a floor-based application platform into Claude and ChatGPT is well-researched and has no identified risks related to legality, privacy, safety, platform dependencies, or safety flags.\"\n}\n```",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [],
+     "error": 0.0
+    }
+   ]
+  },
+  {
+   "backend": "hf-ft",
+   "examples": 79,
+   "mae": 0.316,
+   "within_1": 0.911,
+   "valid_json": 1.0,
+   "real_evidence_ids": 0.989,
+   "latency_ms": 13619.8,
+   "cost_per_score_usd": 0.0,
+   "details": [
+    {
+     "example_id": "ex-604e638186",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_827f932401#c0\", \"card_b821c6aac8#c0\", \"card_9cf1950ec0#c0\"], \"reason\": \"12 close competitor(s) (8 strong): Castle, Cobblestone, Zeus; niche is flat. Evidence: [card_101ad5401a#c0], [card_827f932401#c0], [card_b821c6aac8#c0], [card_9cf1950ec0#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_827f932401#c0",
+      "card_b821c6aac8#c0",
+      "card_9cf1950ec0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-4ef6ec193f",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_827f932401#c0\", \"card_b821c6aac8#c0\", \"card_9cf1950ec0#c0\"], \"reason\": \"Estimated 108 h vs 960 h available (8.89x); skill match 100%. Evidence: [card_1a4d4566fc#c0], [card_827f932401#c0], [card_b821c6aac8#c0], [card_9cf1950ec0#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_827f932401#c0",
+      "card_b821c6aac8#c0",
+      "card_9cf1950ec0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-734fffd290",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_827f932401#c0\", \"card_b821c6aac8#c0\", \"card_9cf1950ec0#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0. Evidence: [card_1a2d4160dc#c0], [card_827f932401#c0], [card_b821c6aac8#c0], [card_9cf1950ec0#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_827f932401#c0",
+      "card_b821c6aac8#c0",
+      "card_9cf1950ec0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-946dc4d133",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_936341ed82#c0\", \"card_cb5581b995#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_936341ed82#c0], [card_c5a2d4c4f4#c0], [card_cb5581b995#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_936341ed82#c0",
+      "card_cb5581b995#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-59ed17f00b",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_6c5e4a16ad#c0\", \"card_fbf4c670fa#c0\", \"card_284ba4e921#c0\"], \"reason\": \"12 close competitor(s) (10 strong): Armory, Blacksmith, Reploy; niche is declining. Evidence: [card_1c4f2044da#c0], [card_6c5e4a16ad#c0], [card_fbf4c670fa#c0], [card_284ba4e921#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_6c5e4a16ad#c0",
+      "card_fbf4c670fa#c0",
+      "card_284ba4e921#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-595b190977",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_6c5e4a16ad#c0\", \"card_fbf4c670fa#c0\", \"card_284ba4e921#c0\"], \"reason\": \"Estimated 151 h vs 40 h available (0.26x); skill match 33%. Evidence: [card_1d4f25ebdc#c0], [card_6c5e4a16ad#c0], [card_fbf4c670fa#c0], [card_284ba4e921#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_6c5e4a16ad#c0",
+      "card_fbf4c670fa#c0",
+      "card_284ba4e921#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-20667c128e",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_6c5e4a16ad#c0\", \"card_fbf4c670fa#c0\", \"card_284ba4e921#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 2 new one(s); depth 1; rising niche. Evidence: [card_0d4f25ebc4#c0], [card_6c5e4a16ad#c0], [card_fbf4c670fa#c0], [card_284ba4e921#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_6c5e4a16ad#c0",
+      "card_fbf4c670fa#c0",
+      "card_284ba4e921#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-591c78c715",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_36bf0a4dfa#c0\", \"card_e1ba69cff9#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_36bf0a4dfa#c0], [card_e1ba69cff9#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_36bf0a4dfa#c0",
+      "card_e1ba69cff9#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-6f2661ec7c",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_ce24252f78#c0\", \"card_79b54c9132#c0\", \"card_bc5cdcce8b#c0\"], \"reason\": \"13 close competitor(s) (9 strong): Backpack, Godpack, Duffel; niche is flat. Evidence: [card_0a5d40dd5a#c0], [card_ce24252f78#c0], [card_79b54c9132#c0], [card_bc5cdcce8b#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_ce24252f78#c0",
+      "card_79b54c9132#c0",
+      "card_bc5cdcce8b#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-2e6cc1c3ce",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_ce24252f78#c0\", \"card_79b54c9132#c0\", \"card_bc5cdcce8b#c0\"], \"reason\": \"Estimated 176 h vs 40 h available (0.228x); skill match 50%. Evidence: [card_2a0d54fc4a#c0], [card_ce24252f78#c0], [card_79b54c9132#c0], [card_bc5cdcce8b#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_ce24252f78#c0",
+      "card_79b54c9132#c0",
+      "card_bc5cdcce8b#c0"
+     ],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-1824091232",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_ce24252f78#c0\", \"card_79b54c9132#c0\", \"card_bc5cdcce8b#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 1 new one(s); depth 0; rising niche. Evidence: [card_2a5d44dd3a#c0], [card_ce24252f78#c0], [card_79b54c9132#c0], [card_bc5cdcce8b#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_ce24252f78#c0",
+      "card_79b54c9132#c0",
+      "card_bc5cdcce8b#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-3f15fe932e",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_c4bc7c9114#c0\", \"card_d0aa70f5ce#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_0a5d5414c0#c0], [card_c4bc7c9114#c0], [card_d0aa70f5ce#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_c4bc7c9114#c0",
+      "card_d0aa70f5ce#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-b35afd58cf",
+     "dimension": "demand_pain",
+     "label": 3.0,
+     "raw": "{\"score\": 4.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_6cc030b1c2#c0\"], \"reason\": \"3 source(s) on 2 platform(s) describe the problem, 1 as direct requests; niche growth -4%. Evidence: [card_6cc030b1c2#c0], [card_1a0d5f004a#c0].\"}",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [
+      "card_6cc030b1c2#c0"
+     ],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-8c498d973b",
+     "dimension": "competition",
+     "label": 0.5,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_7e7e21cc61#c1\"], \"reason\": \"14 close competitor(s) (14 strong): Codigo; niche is saturated. Evidence: [card_1c4b4f25ad#c0], [card_7e7e21cc61#c1].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_7e7e21cc61#c1"
+     ],
+     "error": 0.5
+    },
+    {
+     "example_id": "ex-f31be084eb",
+     "dimension": "differentiation",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_6cc030b1c2#c0\"], \"reason\": \"Nearest product similarity 0.99; 0 documented gap(s) match; 0% of the idea's features are not covered by the nearest products. Evidence: [card_6cc030b1c2#c0], [card_4f20000000#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_6cc030b1c2#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-f9b6a47cb2",
+     "dimension": "feasibility",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_7e7e21cc61#c1\"], \"reason\": \"Estimated 140 h vs 120 h available (0.85x); skill match 50%. Evidence: [card_7e7e21cc61#c1], [card_9a0d5c4b4f#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_7e7e21cc61#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-5f0f09ffd7",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"card_7e7e21cc61#c1\"], \"reason\": \"Covers 1 skill(s) the student wants and 1 new one(s); depth 0; rising niche. Evidence: [card_7e7e21cc61#c1], [card_9a0d4b4c4f#c0].\"}",
+     "valid": true,
+     "score": 3.5,
+     "evidence_ids": [
+      "card_7e7e21cc61#c1"
+     ],
+     "error": 0.5
+    },
+    {
+     "example_id": "ex-2d93c289a0",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_32dff3a79d#c0\", \"card_7e7e21cc61#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_32dff3a79d#c0], [card_7e7e21cc61#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_32dff3a79d#c0",
+      "card_7e7e21cc61#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1fc9e13674",
+     "dimension": "demand_pain",
+     "label": 4.0,
+     "raw": "{\"score\": 4.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_6cd04b2137#c1\", \"card_b82a6a06fc#c0\"], \"reason\": \"7 source(s) on 3 platform(s) describe the problem, 2 as direct requests; niche growth -28%. Evidence: [card_6cd04b2137#c1], [card_b82a6a06fc#c0].\"}",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [
+      "card_6cd04b2137#c1",
+      "card_b82a6a06fc#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-28b817b3bd",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_aecaea2d25#c0\", \"card_0c27008aa7#c2\"], \"reason\": \"11 close competitor(s) (6 strong): Conformiti, Gigacatalyst, Okteto; niche is declining. Evidence: [card_0c27008aa7#c2], [card_c04f204445#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_aecaea2d25#c0",
+      "card_0c27008aa7#c2"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-2c1a004f42",
+     "dimension": "differentiation",
+     "label": 1.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_b82a6a06fc#c0\"], \"reason\": \"Nearest product similarity 0.86; 0 documented gap(s) match; 0% of the idea's features are not covered by the nearest products. Evidence: [card_4b0c4f20ad#c0], [card_b82a6a06fc#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_b82a6a06fc#c0"
+     ],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-340a66bf83",
+     "dimension": "feasibility",
+     "label": 4.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_aecaea2d25#c0\", \"card_0c27008aa7#c2\", \"card_b066d2d9a9#c1\"], \"reason\": \"Estimated 134 h vs 240 h available (1.79x); skill match 100%. Evidence: [card_0f00000000#c0], [card_aecaea2d25#c0], [card_0c27008aa7#c2], [card_b066d2d9a9#c1].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_aecaea2d25#c0",
+      "card_0c27008aa7#c2",
+      "card_b066d2d9a9#c1"
+     ],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-1d4eef9354",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_aecaea2d25#c0\", \"card_0c27008aa7#c2\", \"card_b066d2d9a9#c1\"], \"reason\": \"Nearest product(s) on the skill(s) the student wants: 0; covers 0; depth 0. Evidence: [card_05f21a04c4#c0], [card_aecaea2d25#c0], [card_0c27008aa7#c2], [card_b066d2d9a9#c1].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_aecaea2d25#c0",
+      "card_0c27008aa7#c2",
+      "card_b066d2d9a9#c1"
+     ],
+     "error": 2.0
+    },
+    {
+     "example_id": "ex-e9a58c7564",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_b066d2d9a9#c0\", \"card_a873cd7a11#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_4b4c4f0a00#c0], [card_b066d2d9a9#c0], [card_a873cd7a11#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_b066d2d9a9#c0",
+      "card_a873cd7a11#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-95fc54e9d1",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_8ea46af654#c0\", \"card_34be045e35#c0\", \"card_6e37c1ec8a#c0\"], \"reason\": \"15 close competitor(s) (13 strong): Eris Biotech, Modulari-T, SFA Therapeutics; niche is flat. Evidence: [card_1b00000000#c0], [card_8ea46af654#c0], [card_34be045e35#c0], [card_6e37c1ec8a#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_8ea46af654#c0",
+      "card_34be045e35#c0",
+      "card_6e37c1ec8a#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-90258f20ce",
+     "dimension": "feasibility",
+     "label": 1.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_8ea46af654#c0\", \"card_34be045e35#c0\", \"card_6e37c1ec8a#c0\"], \"reason\": \"Estimated 140 h vs 120 h available (0.85x); skill match 50%. Evidence: [card_9d4b5f25ad#c0], [card_8ea46af654#c0], [card_34be045e35#c0], [card_6e37c1ec8a#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_8ea46af654#c0",
+      "card_34be045e35#c0",
+      "card_6e37c1ec8a#c0"
+     ],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-1f4908eb02",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_8ea46af654#c0\", \"card_34be045e35#c0\", \"card_6e37c1ec8a#c0\"], \"reason\": \"Covers 1 skill(s) the student wants and 1 new one(s); depth 0; rising niche. Evidence: [card_9d4b4fbd5a#c0], [card_8ea46af654#c0], [card_34be045e35#c0], [card_6e37c1ec8a#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_8ea46af654#c0",
+      "card_34be045e35#c0",
+      "card_6e37c1ec8a#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-4db7c65a0d",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_b44789edaf#c0\", \"card_34be045e35#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_0a0c0bdcf#c0], [card_b44789edaf#c0], [card_34be045e35#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_b44789edaf#c0",
+      "card_34be045e35#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-56a30c7b7e",
+     "dimension": "competition",
+     "label": 0.5,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_b1c8b7fa6e#c0\", \"card_36bbcf3995#c1\"], \"reason\": \"14 close competitor(s) (3 strong): Vibe Coding a static site on a $25 Walmart Phone, Vibe Coding a $20k /Year Enterprise Logistics Platform, Creao; niche is saturated. Evidence: [card_0f00000000#c0], [card_b1c8b7fa6e#c0], [card_36bbcf3995#c1].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_b1c8b7fa6e#c0",
+      "card_36bbcf3995#c1"
+     ],
+     "error": 0.5
+    },
+    {
+     "example_id": "ex-3c62c78dfb",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_b1c8b7fa6e#c0\", \"card_36bbcf3995#c1\", \"card_da313d6e07#c0\"], \"reason\": \"Estimated 108 h vs 240 h available (2.22x); skill match 100%. Evidence: [card_0a0f2044c2#c0], [card_b1c8b7fa6e#c0], [card_36bbcf3995#c1].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_b1c8b7fa6e#c0",
+      "card_36bbcf3995#c1",
+      "card_da313d6e07#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-d35dad7363",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_b1c8b7fa6e#c0\", \"card_36bbcf3995#c1\", \"card_da313d6e07#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0; rising niche. Evidence: [card_0a5f0544c2#c0], [card_b1c8b7fa6e#c0], [card_36bbcf3995#c1], [card_da313d6e07#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_b1c8b7fa6e#c0",
+      "card_36bbcf3995#c1",
+      "card_da313d6e07#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-fe859ca02d",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_2b36dfdada#c0\", \"card_e0d7b2b1d9#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_2b36dfdada#c0], [card_c8a5c4f2ad#c0], [card_e0d7b2b1d9#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_2b36dfdada#c0",
+      "card_e0d7b2b1d9#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-cba4f56407",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "{\"score\": 3.5, \"confidence\": 0.85, \"evidence_ids\": [\"card_9631b7af2e#c0\", \"card_6b57bc794b#c0\"], \"reason\": \"5 close competitor(s) (1 strong): MultiMatte, FeyNoBg; niche is rising. Evidence: [card_1a4144eb3a#c0], [card_9631b7af2e#c0], [card_6b57bc794b#c0].\"}",
+     "valid": true,
+     "score": 3.5,
+     "evidence_ids": [
+      "card_9631b7af2e#c0",
+      "card_6b57bc794b#c0"
+     ],
+     "error": 1.5
+    },
+    {
+     "example_id": "ex-eec624c6f5",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_9631b7af2e#c0\", \"card_6b57bc794b#c0\", \"card_7aa0cc0b3d#c1\"], \"reason\": \"Estimated 108 h vs 960 h available (8.89x); skill match 100%. Evidence: [card_1a0c4f05da#c0], [card_9631b7af2e#c0], [card_6b57bc794b#c0], [card_7aa0cc0b3d#c1].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_9631b7af2e#c0",
+      "card_6b57bc794b#c0",
+      "card_7aa0cc0b3d#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-fc8bb15956",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_9631b7af2e#c0\", \"card_6b57bc794b#c0\", \"card_7aa0cc0b3d#c1\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0; rising niche. Evidence: [card_8a1c4f48ad#c0], [card_9631b7af2e#c0], [card_6b57bc794b#c0], [card_7aa0cc0b3d#c1].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_9631b7af2e#c0",
+      "card_6b57bc794b#c0",
+      "card_7aa0cc0b3d#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-a0ef4547c8",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_9631b7af2e#c0\", \"card_b21d21981c#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_4aebf014dc#c0], [card_9631b7af2e#c0], [card_b21d21981c#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_9631b7af2e#c0",
+      "card_b21d21981c#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-91b40a126b",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_ecb9dfe815#c0\", \"card_b859331559#c0\"], \"reason\": \"6 close competitor(s) (2 strong): Curious Fictions, Y/n; niche is flat. Evidence: [card_0c4f2046ad#c0], [card_ecb9dfe815#c0], [card_b859331559#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_ecb9dfe815#c0",
+      "card_b859331559#c0"
+     ],
+     "error": 2.0
+    },
+    {
+     "example_id": "ex-57f798ce96",
+     "dimension": "feasibility",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_ecb9dfe815#c0\", \"card_b859331559#c0\", \"card_1bd8903868#c0\"], \"reason\": \"Estimated 140 h vs 120 h available (0.85x); skill match 50%. Evidence: [card_7a0c4f215a#c0], [card_ecb9dfe815#c0], [card_b859331559#c0], [card_1bd8903868#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_ecb9dfe815#c0",
+      "card_b859331559#c0",
+      "card_1bd8903868#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-0b4b68f190",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_ecb9dfe815#c0\", \"card_b859331559#c0\", \"card_1bd8903868#c0\"], \"reason\": \"Covers 1 skill(s) the student wants and 1 new one(s); depth 0; rising niche. Evidence: [card_0a5c4f21c0#c0], [card_ecb9dfe815#c0], [card_b859331559#c0], [card_1bd8903868#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_ecb9dfe815#c0",
+      "card_b859331559#c0",
+      "card_1bd8903868#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1d53c77eac",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_882963b889#c0\", \"card_ecb9dfe815#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_882963b889#c0], [card_c5a0c4f24a#c0], [card_882963b889#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_882963b889#c0",
+      "card_ecb9dfe815#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-68e0f45c5c",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_2510b308d7#c1\", \"card_e856744bd0#c3\"], \"reason\": \"11 close competitor(s) (6 strong): Turning a Gaussian Splat into a videogame, Real-Time Gaussian Splatting: LiveSplat, Blurry; niche is flat. Evidence: [card_2510b308d7#c1], [card_e856744bd0#c3].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_2510b308d7#c1",
+      "card_e856744bd0#c3"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-76dbf0eb76",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_2510b308d7#c1\", \"card_e856744bd0#c3\", \"card_914569e432#c0\"], \"reason\": \"Estimated 108 h vs 240 h available (2.22x); skill match 100%. Evidence: [card_2510b308d7#c1], [card_e856744bd0#c3], [card_914569e432#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_2510b308d7#c1",
+      "card_e856744bd0#c3",
+      "card_914569e432#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-c16af7e00a",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_2510b308d7#c1\", \"card_e856744bd0#c3\", \"card_914569e432#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0; rising niche. Evidence: [card_1aebc4faa2#c0], [card_2510b308d7#c1], [card_e856744bd0#c3], [card_914569e432#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_2510b308d7#c1",
+      "card_e856744bd0#c3",
+      "card_914569e432#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-dce2f983cd",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_2510b308d7#c0\", \"card_8d4c34d570#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_2510b308d7#c0], [card_8d4c34d570#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_2510b308d7#c0",
+      "card_8d4c34d570#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-be45a8a493",
+     "dimension": "competition",
+     "label": 3.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_c31e1d8433#c0\"], \"reason\": \"3 close competitor(s) (1 strong): Circuit Artist, CircuitLab, Glitchy camera; niche is flat. Evidence: [card_0a5c4f25dc#c0], [card_c31e1d8433#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_c31e1d8433#c0"
+     ],
+     "error": 3.0
+    },
+    {
+     "example_id": "ex-ce3b523adb",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_c31e1d8433#c0\"], \"reason\": \"Estimated 140 h vs 40 h available (0.28x); skill match 50%. Evidence: [card_9c4a5444df#c0], [card_c31e1d8433#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_c31e1d8433#c0"
+     ],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-b71dbe806d",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_c31e1d8433#c0\", \"card_f35346e0fc#c0\", \"card_2e8f27cff2#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 1 new one(s); depth 0; rising niche. Evidence: [card_9a4c444444#c0], [card_c31e1d8433#c0], [card_f35346e0fc#c0], [card_2e8f27cff2#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_c31e1d8433#c0",
+      "card_f35346e0fc#c0",
+      "card_2e8f27cff2#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-31720903a8",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_c31e1d8433#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_59fc1bd71e#c0], [card_c31e1d8433#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_c31e1d8433#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-1f0773179d",
+     "dimension": "demand_pain",
+     "label": 5.0,
+     "raw": "{\"score\": 4.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_e1b6111977#c0\", \"card_0cc0e01310#c0\"], \"reason\": \"7 source(s) on 2 platform(s) describe the problem, 2 as direct requests; niche growth +62%. Evidence: [card_e1b6111977#c0], [card_0cc0e01310#c0].\"}",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [
+      "card_e1b6111977#c0",
+      "card_0cc0e01310#c0"
+     ],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-ee9e5301e4",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_e94dfad389#c0\", \"card_779c74f530#c0\"], \"reason\": \"12 close competitor(s) (10 strong): Aklimate, Rose Rocket, Rebulk; niche is rising. Evidence: [card_0d4040dd5a#c0], [card_e94dfad389#c0], [card_779c74f530#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_e94dfad389#c0",
+      "card_779c74f530#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-4467186056",
+     "dimension": "differentiation",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_0cc0e01310#c0\"], \"reason\": \"Nearest product similarity 0.93; 0 documented gap(s) match; 0% of the idea's features are not covered by the nearest products. Evidence: [card_0cc0e01310#c0], [card_0c4d0f2110#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_0cc0e01310#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-0e7110b19b",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_e94dfad389#c0\", \"card_779c74f530#c0\", \"card_36ed536db7#c0\"], \"reason\": \"Estimated 108 h vs 960 h available (8.89x); skill match 100%. Evidence: [card_3a2d54dd5a#c0], [card_e94dfad389#c0], [card_779c74f530#c0], [card_36ed536db7#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_e94dfad389#c0",
+      "card_779c74f530#c0",
+      "card_36ed536db7#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-0fefe68ff7",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_e94dfad389#c0\", \"card_779c74f530#c0\", \"card_36ed536db7#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0; rising niche. Evidence: [card_0a0d50dd5a#c0], [card_e94dfad389#c0], [card_779c74f530#c0], [card_36ed536db7#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_e94dfad389#c0",
+      "card_779c74f530#c0",
+      "card_36ed536db7#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-54fbfd2363",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_b6db97a716#c0\", \"card_f76de9cf21#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_0c4d5f06cb#c0], [card_b6db97a716#c0], [card_f76de9cf21#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_b6db97a716#c0",
+      "card_f76de9cf21#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-17676e1e27",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "{\"score\": 3.5, \"confidence\": 0.85, \"evidence_ids\": [\"card_97557f397a#c0\", \"card_573e1e8246#c0\"], \"reason\": \"6 close competitor(s) (0 strong): What the Font; Fontofweb; Font Finder; ASCII Automata; Find and download fonts from any website (weekend project); I Made Bagel Font: by Apple\u2019s color fonts)!; niche is rising. Evidence: [card_1c4b5d44df#c0], [card_97557f397a#c0], [card_573e1e8246#c0].\"}",
+     "valid": true,
+     "score": 3.5,
+     "evidence_ids": [
+      "card_97557f397a#c0",
+      "card_573e1e8246#c0"
+     ],
+     "error": 1.5
+    },
+    {
+     "example_id": "ex-2d4a8d89bd",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_97557c3b7a#c0\", \"card_97557c3b7a#c0\", \"card_573e1e8246#c0\"], \"reason\": \"Estimated 140 h vs 40 h available (0.28x); skill match 50%. Evidence: [card_45a955a216#c3], [card_97557c3b7a#c0], [card_97557c3b7a#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_97557c3b7a#c0",
+      "card_97557c3b7a#c0",
+      "card_573e1e8246#c0"
+     ],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-2c6f7b43a2",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_97557f397a#c0\", \"card_573e1e8246#c0\", \"card_45a955a216#c3\"], \"reason\": \"Covers 0 skill(s) the student wants and 1 new one(s); depth 0; rising niche. Evidence: [card_1c4d5bdf4a#c0], [card_97557f397a#c0], [card_573e1e8246#c0], [card_45a955a216#c3].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_97557f397a#c0",
+      "card_573e1e8246#c0",
+      "card_45a955a216#c3"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-605c7aa0fe",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_97557f397a#c0\", \"card_1a251808fd#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_46c4b4d4ad#c0], [card_97557f397a#c0], [card_1a251808fd#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_97557f397a#c0",
+      "card_1a251808fd#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-3fdaa756c8",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_98c14d22b1#c1\", \"card_e0f7288967#c1\", \"card_cd7483caf0#c0\"], \"reason\": \"22 close competitor(s) (10 strong): Tabstack, Notte, oya-browser; niche is saturated. Evidence: [card_0000000001#c0], [card_98c14d22b1#c1], [card_e0f7288967#c1], [card_cd7483caf0#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_98c14d22b1#c1",
+      "card_e0f7288967#c1",
+      "card_cd7483caf0#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-f1e8ae88b0",
+     "dimension": "feasibility",
+     "label": 0.5,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_98c14d22b1#c1\", \"card_e0f7288967#c1\", \"card_cd7483caf0#c0\"], \"reason\": \"Estimated 151 h vs 120 h available (0.79x); skill match 33%. Evidence: [card_1a5045ebc4#c0], [card_98c14d22b1#c1], [card_e0f7288967#c1], [card_cd7483caf0#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_98c14d22b1#c1",
+      "card_e0f7288967#c1",
+      "card_cd7483caf0#c0"
+     ],
+     "error": 0.5
+    },
+    {
+     "example_id": "ex-7f9f440054",
+     "dimension": "learning",
+     "label": 4.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_98c14d22b1#c1\", \"card_e0f7288967#c1\", \"card_cd7483caf0#c0\"], \"reason\": \"Covers 1 skill(s) the student wants and 2 new one(s); depth 1; rising niche. Evidence: [card_1a5025ebad#c0], [card_98c14d22b1#c1], [card_e0f7288967#c1], [card_cd7483caf0#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_98c14d22b1#c1",
+      "card_e0f7288967#c1",
+      "card_cd7483caf0#c0"
+     ],
+     "error": 1.0
+    },
+    {
+     "example_id": "ex-9e34c03a6c",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_0e23acf4b1#c0\", \"card_3e75a5c5e8#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_0e23acf4b1#c0], [card_3e75a5c5e8#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_0e23acf4b1#c0",
+      "card_3e75a5c5e8#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-635a0a8281",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_9495d204f8#c0\", \"card_544498d7b5#c1\", \"card_422b9d47da#c1\"], \"reason\": \"19 close competitor(s) (9 strong): moli, smooth-cli, obscura; niche is saturated. Evidence: [card_1c4a1045ad#c0], [card_9495d204f8#c0], [card_544498d7b5#c1], [card_422b9d47da#c1].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_9495d204f8#c0",
+      "card_544498d7b5#c1",
+      "card_422b9d47da#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-7ef2b9cfe8",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_9495d204f8#c0\", \"card_544498d7b5#c1\", \"card_422b9d47da#c1\"], \"reason\": \"Estimated 108 h vs 240 h available (2.22x); skill match 100%. Evidence: [card_1c4a1054ad#c0], [card_9495d204f8#c0], [card_544498d7b5#c1], [card_422b9d47da#c1].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_9495d204f8#c0",
+      "card_544498d7b5#c1",
+      "card_422b9d47da#c1"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-3cf9be170b",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_9495d204f8#c0\", \"card_544498d7b5#c1\", \"card_422b9d47da#c1\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0; rising niche. Evidence: [card_1a4c45ebfa#c0], [card_9495d204f8#c0], [card_544498d7b5#c1], [card_422b9d47da#c1].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_9495d204f8#c0",
+      "card_544498d7b5#c1",
+      "card_422b9d47da#c1"
+     ],
+     "error": 2.0
+    },
+    {
+     "example_id": "ex-a213f5832c",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_3e75a5c5e8#c0\", \"card_9495d204f8#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_3e75a5c5e8#c0], [card_9495d204f8#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_3e75a5c5e8#c0",
+      "card_9495d204f8#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-fc9679172c",
+     "dimension": "competition",
+     "label": 2.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_719f112f09#c0\"], \"reason\": \"12 close competitor(s) (1 strong): We Implemented the IPv8 Internet-Draft in Linux, Libc, and BGP; Protocol Labs. niche is flat. Evidence: [card_719f112f09#c0], [card_6b18d8b30c#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_719f112f09#c0"
+     ],
+     "error": 2.0
+    },
+    {
+     "example_id": "ex-f3d830e69e",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_719f112f09#c0\", \"card_6b18d8b30c#c0\", \"card_06fe37bdda#c0\"], \"reason\": \"Estimated 108 h vs 960 h available (8.89x); skill match 100%. Evidence: [card_105440df0a#c0], [card_719f112f09#c0], [card_6b18d8b30c#c0], [card_06fe37bdda#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_719f112f09#c0",
+      "card_6b18d8b30c#c0",
+      "card_06fe37bdda#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-a5cf794608",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_719f112f09#c0\", \"card_6b18d8b30c#c0\", \"card_06fe37bdda#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0; rising niche. Evidence: [card_105440df0a#c0], [card_719f112f09#c0], [card_6b18d8b30c#c0], [card_06fe37bdda#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_719f112f09#c0",
+      "card_6b18d8b30c#c0",
+      "card_06fe37bdda#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-ec997927f2",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_719f112f09#c0\", \"card_af45fded21#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_719f112f09#c0], [card_c5a0d0410a#c0], [card_af45fded21#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_719f112f09#c0",
+      "card_af45fded21#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-430c546284",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_92a3b9eb15#c0\", \"card_e63e913665#c0\"], \"reason\": \"12 close competitor(s) (5 strong): pasal, Pasito, LegalOS; niche is flat. Evidence: [card_1c4d41445a#c0], [card_92a3b9eb15#c0], [card_e63e913665#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_92a3b9eb15#c0",
+      "card_e63e913665#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-a856f8ddb9",
+     "dimension": "feasibility",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_92a3b9eb15#c0\", \"card_e63e913665#c0\", \"card_c11f1929bb#c0\"], \"reason\": \"Estimated 108 h vs 960 h available (8.89x); skill match 100%. Evidence: [card_7c4d5555ad#c0], [card_92a3b9eb15#c0], [card_e63e913665#c0], [card_c11f1929bb#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_92a3b9eb15#c0",
+      "card_e63e913665#c0",
+      "card_c11f1929bb#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-bf45f3cc43",
+     "dimension": "learning",
+     "label": 1.0,
+     "raw": "{\"score\": 1.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_92a3b9eb15#c0\", \"card_e63e913665#c0\", \"card_c11f1929bb#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 0 new one(s); depth 0; rising niche. Evidence: [card_8d4c44dd5a#c0], [card_92a3b9eb15#c0], [card_e63e913665#c0], [card_c11f1929bb#c0].\"}",
+     "valid": true,
+     "score": 1.0,
+     "evidence_ids": [
+      "card_92a3b9eb15#c0",
+      "card_e63e913665#c0",
+      "card_c11f1929bb#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-422f2a0a38",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_06d126160b#c0\", \"card_dc654f0f75#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_06d126160b#c0], [card_89a0c0640b#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_06d126160b#c0",
+      "card_dc654f0f75#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-d3375e8253",
+     "dimension": "demand_pain",
+     "label": 4.0,
+     "raw": "{\"score\": 4.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_cef0e8a41d#c3\", \"card_e9d179599c#c0\"], \"reason\": \"7 source(s) on 2 platform(s) describe the problem, 2 as direct requests; niche growth +10%. Evidence: [card_cef0e8a41d#c3], [card_e9d179599c#c0].\"}",
+     "valid": true,
+     "score": 4.0,
+     "evidence_ids": [
+      "card_cef0e8a41d#c3",
+      "card_e9d179599c#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-4494805d54",
+     "dimension": "competition",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.85, \"evidence_ids\": [\"card_1a2c9906bf#c0\", \"card_1e7808730e#c0\", \"card_511d03f9be#c0\"], \"reason\": \"12 close competitor(s) (8 strong): Floot, Fungible, Lingo.dev; niche is saturated. Evidence: [card_1a2c9906bf#c0], [card_1e7808730e#c0], [card_511d03f9be#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_1a2c9906bf#c0",
+      "card_1e7808730e#c0",
+      "card_511d03f9be#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-e641cb41b9",
+     "dimension": "feasibility",
+     "label": 0.0,
+     "raw": "{\"score\": 0.0, \"confidence\": 0.8, \"evidence_ids\": [\"card_1a2c9906bf#c0\", \"card_1e7808730e#c0\", \"card_511d03f9be#c0\"], \"reason\": \"Estimated 140 h vs 40 h available (0.28x); skill match 50%. Evidence: [card_1c40000000#c0], [card_1a2c9906bf#c0], [card_1e7808730e#c0], [card_511d03f9be#c0].\"}",
+     "valid": true,
+     "score": 0.0,
+     "evidence_ids": [
+      "card_1a2c9906bf#c0",
+      "card_1e7808730e#c0",
+      "card_511d03f9be#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-803c45ee09",
+     "dimension": "learning",
+     "label": 3.0,
+     "raw": "{\"score\": 3.0, \"confidence\": 0.7, \"evidence_ids\": [\"card_1a2c9906bf#c0\", \"card_1e7808730e#c0\", \"card_511d03f9be#c0\"], \"reason\": \"Covers 0 skill(s) the student wants and 1 new one(s); depth 0; rising niche. Evidence: [card_1c44454444#c0], [card_1a2c9906bf#c0], [card_1e7808730e#c0], [card_511d03f9be#c0].\"}",
+     "valid": true,
+     "score": 3.0,
+     "evidence_ids": [
+      "card_1a2c9906bf#c0",
+      "card_1e7808730e#c0",
+      "card_511d03f9be#c0"
+     ],
+     "error": 0.0
+    },
+    {
+     "example_id": "ex-ea4ec5dd9f",
+     "dimension": "risk",
+     "label": 5.0,
+     "raw": "{\"score\": 5.0, \"confidence\": 0.75, \"evidence_ids\": [\"card_236ace5d70#c0\", \"card_c3cc45d9a1#c0\"], \"reason\": \"No legal, privacy, safety or platform-dependency concern found. Evidence: [card_236ace5d70#c0], [card_c3cc45d9a1#c0].\"}",
+     "valid": true,
+     "score": 5.0,
+     "evidence_ids": [
+      "card_236ace5d70#c0",
+      "card_c3cc45d9a1#c0"
+     ],
+     "error": 0.0
+    }
+   ]
+  }
+ ]
+}
