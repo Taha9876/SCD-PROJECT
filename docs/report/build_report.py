@@ -23,7 +23,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[2]
 FT_NOTES = (
-    "What the table shows. The labels here are the teacher's drafts (no member has checked the test split yet), so "
+    "What the first table shows. Its labels are the teacher's drafts, so "
     "the fine-tuned column measures how faithfully a 1.5B model learned the rubric, its output format and the "
     "evidence rule, not agreement with people. On that, LoRA changed the base model completely: the base model "
     "wrote valid JSON only 68 % of the time (often a 0-1 score or nested objects inside a code fence) and never "
@@ -38,6 +38,18 @@ FT_NOTES = (
     "same weakness (it wrote \"rising niche\" when the feature was 0). Two safeguards come out of this: M10's "
     "±1.5 guard band keeps such a score near the computed one, and the validator now also rejects ids quoted "
     "inside the reason (a behaviour test covers it). More examples per rule boundary is the next step."
+)
+FT_REVIEW = (
+    "Against reviewed labels. All 79 test examples were then reviewed one by one against the rubric anchors and the "
+    "evidence by an AI reviewer, with the instructor's permission (these are not human labels); 40 scores changed. "
+    "The drafts were weakest where the engine's features are blind: risk (11 of 18 changed: a cancer-drug startup, "
+    "a cross-border goods marketplace, an app that lives inside ChatGPT and Claude, a stealth headless browser were all "
+    "drafted as \"no concern\"), learning (9 of 18: depth 0 for a Rust browser engine or a Gaussian-splat game) and "
+    "feasibility (8 of 18: 108 hours for a browser engine or a kernel-level protocol). Measured on the reviewed "
+    "labels the fine-tuned model falls to MAE 1.08 and 67 % within one point, still far ahead of the base model "
+    "(3.45, 20 %) but behind the rubric engine it learned from (0.89, 73 %): it reproduced the teacher, blind spots "
+    "included. This is why M10 keeps the engine's score as the anchor (±1.5 guard band) and why the next training "
+    "round should use the reviewed labels and add risk and depth features rather than more examples of the same."
 )
 OUT = Path(__file__).parent / "IdeaGate_Report.docx"
 SHOTS = ROOT / "docs" / "screenshots" / "ui"
@@ -181,7 +193,7 @@ def build() -> Path:
     r.font.size = Pt(20)
     r.font.color.rgb = NAVY
     para(doc, "CS4032 Software Construction and Development · Semester project report · December 2026", 10, color=MUTED)
-    para(doc, "Members: Taha Yasir (22I-2429) and [member 2 name, roll no.] · Repository: [GitHub link]", 10, color=MUTED)
+    para(doc, "Members: Taha Yasir (22I-2429) and Zurain Shehzad (22I-2641) · Repository: github.com/Taha9876/SCD-PROJECT", 10, color=MUTED)
 
     # ---------------- 1
     heading(doc, "1. Summary and changes from the given architecture")
@@ -248,8 +260,8 @@ def build() -> Path:
               "rubric id and every verdict the rubric-set hash, engine version and profile version.")
     para(doc, "Tuning (guide Section 10). We ran the harness on 32 labelled ideas with their own profiles (7 clear GO, 7 "
               "clear NO-GO, 8 borderline, 5 thin evidence, 4 profile-sensitivity pairs, 2 injections) and grid-searched T_go, "
-              "T_no, floor and the confidence cut, counting a false GO twice. The labels are drafts that both members "
-              "still have to confirm independently.")
+              "T_no, floor and the confidence cut, counting a false GO twice. The labels were drafted, then reviewed idea by "
+              "idea by an AI reviewer with the instructor's permission (not human labels).")
     b, a = tuning["before"], tuning["after"]
     hdr = ["", "sys GO", "sys PIVOT", "sys NO-GO", "sys INSUF."]
     para(doc, f"Before (T_go {b['values']['T_go']}): agreement {b['agreement']:.3f}, kappa {b['kappa']:.2f}, "
@@ -259,8 +271,16 @@ def build() -> Path:
               f"confidence cut {a['values']['min_confidence']}): agreement {a['agreement']:.3f}, kappa {a['kappa']:.2f}, "
               f"false GO {a['false_go']}, missed GO {a['missed_go']}", 9)
     table(doc, hdr, confusion_rows(a["confusion"]), widths=[3.2, 2.2, 2.2, 2.2, 2.2], size=8.5, num_cols={1, 2, 3, 4})
+    rv_path = ROOT / "eval" / "results" / "tuning-reviewed.json"
+    if rv_path.exists():
+        rv = json.loads(rv_path.read_text(encoding="utf-8"))["after"]
+        para(doc, "Label review: two GO labels became PIVOT (a self-hosted status page and a Docker image analyser: "
+                  "Uptime Kuma, Gatus and dive already do the core job), and the system had called both PIVOT. With the "
+                  f"reviewed labels agreement is {rv['agreement']:.3f}, kappa {rv['kappa']:.2f}, false GO "
+                  f"{rv['false_go']}, missed GO {rv['missed_go']}; re-running the grid search keeps the same values "
+                  f"(T_go {rv['values']['T_go']}), so the tuning is stable under the review.", 9.5)
     para(doc, "Reading the matrix: no idea people called NO-GO was called GO, before or after. Most disagreement is GO vs "
-              "PIVOT: our draft GO ideas score 56-68, just under the threshold, because the competition scorer finds "
+              "PIVOT: our GO ideas score 56-68, just under the threshold, because the competition scorer finds "
               "several relevant products for almost any software idea. Three NO-GO ideas came out INSUFFICIENT EVIDENCE "
               "because the Evidence gate runs before the Feasibility and Risk gates (as Figure 4 requires); both "
               "injection attempts were rejected by the input rail before any agent saw them.", 9.5)
@@ -292,10 +312,15 @@ def build() -> Path:
           [[m, f"{v['recall@5']:.3f}", f"{v['recall@10']:.3f}", f"{v['mrr']:.3f}", f"{v['ndcg@10']:.3f}",
             f"{v['ms_per_query']:.1f}" if v["ms_per_query"] < 10 else f"{v['ms_per_query']:.0f}"]
            for m, v in modes.items()], widths=[5.6, 2.0, 2.0, 2.0, 2.0, 2.0], size=8.5, num_cols={1, 2, 3, 4, 5})
-    para(doc, "Relevance was judged on the pooled top 10 of all four modes (222 relevant cards). Hybrid plus reranking is "
-              "best on every metric and is what the scorers use; its cost is the cross-encoder (≈0.9 s per query). The CI "
-              "gate rebuilds a KB from a committed 2,300-card subset and fails a pull request that drops more than 0.02 "
-              "below the stored baseline (Recall@5 0.608, MRR 0.893).", 9.5)
+    import yaml as _yaml
+    n_rel = sum(len(q["relevant"]) for q in _yaml.safe_load((ROOT / "eval" / "retrieval" / "queries.yaml").read_text(encoding="utf-8"))["queries"])
+    gate = json.loads((ROOT / "eval" / "retrieval" / "baseline.json").read_text(encoding="utf-8"))
+    para(doc, f"Relevance was judged on the pooled top 10 of all four modes ({n_rel} relevant cards after review: the "
+              "drafted judgments were checked card by card by an AI reviewer with the instructor's permission and 6 "
+              "off-topic cards were removed). Hybrid plus reranking is best on every metric and is what the scorers use; "
+              "its cost is the cross-encoder (about 0.5 s per query). The CI gate rebuilds a KB from a committed 2,300-card "
+              "subset and fails a pull request that drops more than 0.02 below the stored baseline "
+              f"(Recall@5 {gate['recall@5']:.3f}, MRR {gate['mrr']:.3f}).", 9.5)
 
     # ---------------- 5
     heading(doc, "5. Fine-tuning (M10, M10t)")
@@ -304,8 +329,8 @@ def build() -> Path:
               f"validators produced for one of four student profiles. Split by idea: {ds_stats['train']} train / "
               f"{ds_stats['test']} test ({ds_stats.get('test_ideas', 18)} ideas). Every dimension and every whole score "
               "level 0-5 is present (by dimension: " + ", ".join(f"{k} {v}" for k, v in ds_stats["by_dimension"].items()) +
-              "). Labels were drafted by the rubric engine because no hosted model key was available; "
-              "jobs/finetune/review.py records who checked which example.", 9.5)
+              "). Labels were drafted by the rubric engine because no hosted model key was available, and the 79 test "
+              "examples were then reviewed (below); jobs/finetune/review.py records who checked which example.", 9.5)
     lora = ft_cfg["lora"]
     tr = ft_cfg["train"]
     para(doc, f"Settings: {ft_cfg['base_model']}, LoRA rank {lora['rank']}, alpha {lora['alpha']}, dropout {lora['dropout']} "
@@ -336,6 +361,14 @@ def build() -> Path:
         table(doc, ["Backend", f"MAE vs {label_word}", "Within 1 point", "Valid JSON", "Real evidence ids", "Latency",
                     "Cost / score"], rows, widths=[3.8, 2.4, 2.0, 1.8, 2.4, 1.8, 2.0], size=8)
         para(doc, FT_NOTES, 9.5)
+        rv_path = ROOT / "eval" / "results" / "finetune_comparison_reviewed.json"
+        if rv_path.exists():
+            rv = json.loads(rv_path.read_text(encoding="utf-8"))
+            table(doc, ["Backend", "MAE vs reviewed labels", "Within 1 point", "MAE vs drafts", "Within 1 (drafts)"],
+                  [[names.get(t["backend"], t["backend"]), f"{t['mae']:.2f}", f"{t['within_1']:.2f}",
+                    f"{t['mae_vs_draft']:.2f}", f"{t['within_1_vs_draft']:.2f}"] for t in rv["table"]],
+                  widths=[4.2, 3.4, 2.6, 2.6, 2.8], size=8, num_cols={1, 2, 3, 4})
+            para(doc, FT_REVIEW, 9.5)
     else:
         para(doc, "The comparison has not been run yet (jobs/finetune/evaluate.py).", 9.5)
 
@@ -384,6 +417,14 @@ def build() -> Path:
               "and every pod non-root with a read-only root filesystem. NetworkPolicy: default deny, DNS allowed, backend "
               "pods talk to each other and to the data stores, the UI reaches only the gateway, and only pods labelled "
               "ideagate/egress=internet (M5) may reach the internet; scripts/netpol_test.sh checks both sides.", 9.5)
+    para(doc, "Run on minikube (Kubernetes 1.37, Calico; Appendix B): scripts/deploy.sh f543fa0 ran the migration Job, "
+              "then all 14 rollouts; 21 pods ran; the NetworkPolicy test passed (kb blocked, M5 reached the internet, kb "
+              "reached it through M5's /fetch). A broken verdict release crash-looped while the two old replicas kept "
+              "serving (maxUnavailable 0), and rollout undo restored the previous release. The first deploy failed for a "
+              "reason worth recording: the image built on the offline path reused a local Python base that still held "
+              "another project's migrations, Alembic found two heads, the migrate Job failed and deploy.sh stopped before "
+              "any rollout. Emptying /app in the base fixed it; migrations-first is what kept the bad build away from the "
+              "running services.", 9.5)
     mods = resources["modules"]
     order = ["gateway", "profile_svc", "orchestrator", "kb", "analyst", "validators", "scorer", "verdict", "critic",
              "agentops", "toollayer", "ideation", "scouts"]
@@ -405,10 +446,10 @@ def build() -> Path:
     # ---------------- 8
     heading(doc, "8. Known limits and next steps")
     bullets(doc, [
-        "The evaluation labels and retrieval judgments are AI drafts; both members must label independently, resolve "
-        "differences and re-run the tuning before the numbers are final.",
-        "The fine-tuned scorer was measured against drafted labels; after the members check 60+ test examples by "
-        "hand, re-run jobs/finetune/evaluate.py --labels human. It still has to be merged, exported to GGUF and "
+        "The evaluation labels and the fine-tuning test labels were reviewed by an AI reviewer with the instructor's "
+        "permission, as were the retrieval judgments, not by people; a human pass would strengthen every number.",
+        "Retrain the scorer on the reviewed labels with risk and depth features; the adapter still has to be merged, "
+        "exported to GGUF and "
         "deployed behind M10 (k8s/model-server.yaml); until then scores follow the rubric engine, and template ideas "
         "read less naturally than model-written ones.",
         "Competition is scored harshly: almost every software idea has several relevant products in 13.5k cards, which "
@@ -416,8 +457,9 @@ def build() -> Path:
         "saturation feature to the tuning.",
         "Only 146 problem posts passed the strict filter, so demand evidence is thin outside popular topics; Reddit and "
         "GitHub issues (official APIs with keys) are the next sources.",
-        "Kubernetes, Jenkins and GitHub screenshots are still to be taken on the members' machines; the orchestrator "
-        "keeps live runs in memory (one replica), so scaling it out needs run state in Redis.",
+        "Jenkins and GitHub Actions screenshots are still to be taken (the Jenkins image needs a working network; Actions "
+        "needs the account's billing lock cleared); the orchestrator keeps live runs in memory (one replica), so "
+        "scaling it out needs run state in Redis.",
     ], 9.5)
 
     # ---------------- appendix
@@ -442,10 +484,28 @@ def build() -> Path:
             width = Cm(8.5) if "mobile" in name else Cm(16.5)
             doc.add_picture(str(path), width=width)
             caption(doc, cap)
-    para(doc, "Still to capture on the members' machines (docs/RUNBOOK.md section 8): protected main and a pull request "
-              "with required checks; the merge-conflict pull request; a green and a failing GitHub Actions run; a green "
-              "and a failing Jenkins run; all pods running; a rollout and a rollback; the NetworkPolicy test.",
-         9.5, italic=True)
+    heading(doc, "Appendix B. Kubernetes (minikube)")
+    k8s = [
+        ("deploy-summary.png", "scripts/deploy.sh f543fa0: migration Job first, then every Deployment rolled out."),
+        ("pods-running.png", "All pods running in namespace idea-validator."),
+        ("top-hpa-cron.png", "kubectl top during the KB bootstrap Job; gateway HPA (2-6), PodDisruptionBudget, scout and ingestion CronJobs."),
+        ("netpol.png", "NetworkPolicy test: kb cannot reach the internet, M5 can, and kb reaches it only through M5."),
+        ("rollout-rollback.png", "Rollout of a good release, then a broken one: old replicas keep serving, rollout undo restores v2."),
+    ]
+    for name, cap in k8s:
+        path = ROOT / "docs" / "screenshots" / "k8s" / name
+        if path.exists():
+            doc.add_picture(str(path), width=Cm(16.5))
+            caption(doc, cap)
+    heading(doc, "Appendix C. Pull requests")
+    pr = ROOT / "docs" / "screenshots" / "github" / "pr4-merge-conflict.png"
+    if pr.exists():
+        doc.add_picture(str(pr), width=Cm(16.5))
+        caption(doc, "PR #4 conflicted with PR #3 (both edited the budget comment): merged main into the branch, kept "
+                     "both meanings, pushed, merged.")
+    para(doc, "Still to capture (docs/RUNBOOK.md section 8): protected main with required checks (needs a public repository "
+              "or GitHub Pro); a green and a failing GitHub Actions run (the account's billing lock blocks runners); a green "
+              "and a failing Jenkins run (the Jenkins image needs a working network).", 9.5, italic=True)
     doc.save(OUT)
     return OUT
 
