@@ -1,0 +1,52 @@
+{
+ "generated_at": "2026-12-06T04:42:43.846381+00:00",
+ "index_version": "20261205125601-13528",
+ "cards": 13528,
+ "cards_change": null,
+ "freshness": {
+  "github": {
+   "cards": 1979,
+   "newest_fetch": "2026-12-04T06:14:46.965580+00:00",
+   "hours_since_fetch": 46.5,
+   "fetched_last_7d": 1.0,
+   "median_age_days": 278,
+   "stale": false
+  },
+  "hackernews": {
+   "cards": 5232,
+   "newest_fetch": "2026-12-04T06:11:27.150230+00:00",
+   "hours_since_fetch": 46.5,
+   "fetched_last_7d": 1.0,
+   "median_age_days": 336.0,
+   "stale": false
+  },
+  "ycombinator": {
+   "cards": 6317,
+   "newest_fetch": "2026-12-04T06:14:59.194730+00:00",
+   "hours_since_fetch": 46.5,
+   "fetched_last_7d": 1.0,
+   "median_age_days": 1787,
+   "stale": false
+  }
+ },
+ "coverage": {
+  "niches": 58,
+  "with_20_plus_cards": 58,
+  "smallest": 82,
+  "largest": 968,
+  "cards_on_multiple_platforms": 131
+ },
+ "verdicts": {
+  "window_days": 7,
+  "current": {
+   "GO": 6,
+   "INSUFFICIENT_EVIDENCE": 19,
+   "NO-GO": 7,
+   "PIVOT": 37
+  },
+  "previous": {},
+  "psi": 0.4939
+ },
+ "alerts": [],
+ "status": "ok"
+}
