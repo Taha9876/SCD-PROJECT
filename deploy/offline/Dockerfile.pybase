@@ -1,0 +1,21 @@
+# The base image's own /app is emptied so its files never mix with ours.
+# Offline build path (slow or no internet): reuse a local Python 3.12 image that
+# already holds FastAPI, Pydantic, SQLAlchemy, Alembic, httpx, Redis and uvicorn
+# at the pinned versions, and add only what is missing from wheels downloaded
+# on the host first (Docker's network can be far slower than the host's):
+#   pip download --dest deploy/offline/wheels --only-binary=:all: --platform manylinux_2_28_x86_64 \
+#     --platform manylinux2014_x86_64 --platform manylinux_2_17_x86_64 --python-version 3.12 \
+#     --implementation cp numpy==2.5.3 onnxruntime==1.24.4 tokenizers==0.22.2 "psycopg[binary]==3.3.8" \
+#     PyJWT==2.15.1 bcrypt==4.0.1 email-validator==2.3.0
+ARG BASE=civicpulse-backend:dev
+FROM ${BASE}
+USER root
+COPY wheels /tmp/wheels
+RUN /opt/venv/bin/pip install --no-cache-dir --no-index --find-links /tmp/wheels \
+      numpy==2.5.3 onnxruntime==1.24.4 tokenizers==0.22.2 "psycopg[binary]==3.3.8" \
+      PyJWT==2.15.1 bcrypt==4.0.1 email-validator==2.3.0 \
+ && rm -rf /tmp/wheels \
+ && rm -rf /app && mkdir /app \
+ && (id -u app >/dev/null 2>&1 || useradd --system --uid 10001 --no-create-home app)
+ENV PATH="/opt/venv/bin:$PATH" PYTHONPATH=/app PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app

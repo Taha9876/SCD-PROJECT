@@ -37,3 +37,4 @@ jobs/finetune/outputs/
 .idea/
 .DS_Store
 Thumbs.db
+deploy/offline/wheels/
