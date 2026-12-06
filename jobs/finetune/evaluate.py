@@ -77,11 +77,13 @@ class HFModel:
         self.model = model.eval()
 
     def __call__(self, messages: list[dict[str, str]]) -> tuple[str, int, int]:
-        ids = self.tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt").to(self.model.device)
+        enc = self.tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt",
+                                           return_dict=True).to(self.model.device)
+        prompt_len = enc["input_ids"].shape[1]
         with self.torch.no_grad():
-            out = self.model.generate(ids, max_new_tokens=200, do_sample=False, pad_token_id=self.tok.eos_token_id)
-        new = out[0][ids.shape[1]:]
-        return self.tok.decode(new, skip_special_tokens=True), int(ids.shape[1]), int(new.shape[0])
+            out = self.model.generate(**enc, max_new_tokens=200, do_sample=False, pad_token_id=self.tok.eos_token_id)
+        new = out[0][prompt_len:]
+        return self.tok.decode(new, skip_special_tokens=True), int(prompt_len), int(new.shape[0])
 
 
 def engine_score(example: dict[str, Any]) -> str:
