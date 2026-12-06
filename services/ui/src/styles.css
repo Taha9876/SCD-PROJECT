@@ -163,7 +163,11 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
 .brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; }
 .nav { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
-.nav button { border: 0; background: transparent; color: var(--ink-2); padding: 8px 12px; }
+.nav button { border: 0; background: transparent; color: var(--ink-2); padding: 8px 12px; white-space: nowrap; }
+@media (max-width: 720px) {
+  .topbar { flex-wrap: wrap; row-gap: 8px; }
+  .nav { order: 3; flex-basis: 100%; }
+}
 .nav button[aria-current='page'] { background: var(--accent-soft); color: var(--accent); }
 .main { width: min(1180px, 100%); margin: 0 auto; padding: 28px clamp(14px, 3vw, 32px) 64px; display: grid; gap: 22px; align-content: start; }
 

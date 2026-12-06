@@ -60,8 +60,13 @@ def _customer(text: str, profile: StudentProfile) -> str:
     return "small teams"
 
 
+NAME_SKIP = set("""handle learn find make keep build manage using work deal need want help start stop best good
+    there alternatives based people interested easy simple free open source self hosted""".split())
+
+
 def _name(need: str, seed: str) -> str:
-    words = [w for w in re.findall(r"[a-zA-Z]{4,}", need) if w.lower() not in STOPWORDS][:2]
+    words = [w for w in re.findall(r"[a-zA-Z]{4,}", need)
+             if w.lower() not in STOPWORDS and w.lower() not in NAME_SKIP][:2]
     suffix = SUFFIXES[int(hashlib.sha1(seed.encode()).hexdigest(), 16) % len(SUFFIXES)]
     base = "".join(w.capitalize() for w in words) or "Idea"
     return f"{base}{suffix}"

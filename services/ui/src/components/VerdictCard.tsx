@@ -34,7 +34,7 @@ function Gauge({ score, tGo, tNo }: { score: number | null; tGo: number; tNo: nu
       })}
       {score !== null && <circle cx={nx} cy={ny} r="6" fill="var(--accent)" stroke="var(--surface)" strokeWidth="2" />}
       <text x="100" y="88" textAnchor="middle" style={{ fontSize: 26, fontWeight: 800, fill: 'var(--ink)' }}>{score === null ? '—' : score.toFixed(1)}</text>
-      <text x="100" y="108" textAnchor="middle">NO-GO below {tNo} · GO from {tGo}</text>
+      <text x="100" y="110" textAnchor="middle">NO-GO &lt; {tNo} · GO ≥ {tGo}</text>
     </svg>
   )
 }

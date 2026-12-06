@@ -70,19 +70,24 @@ export function ValidateView() {
     }
   }
 
+  const { run, events } = useRun(runId)
+  const card = run?.result && run.result.verdict ? (run.result as Card) : null
   return (
-    <div className="split">
-      <IdeaForm onSubmit={start} busy={busy} />
-      <div className="stack">
-        {error && <div className="error" role="alert">{error}</div>}
-        {runId ? <RunResult key={runId} runId={runId} onWhatIf={whatif} /> : (
-          <div className="card flat stack">
-            <h3>What you get</h3>
-            <p className="muted">A verdict from fixed, tested rules, not from a language model: four hard gates, six scores with
-              the evidence behind each, how stable the verdict is, and the smallest change that would make it GO.</p>
-          </div>
-        )}
+    <div className="stack">
+      <div className="split">
+        <IdeaForm onSubmit={start} busy={busy} />
+        <div className="stack">
+          {error && <div className="error" role="alert">{error}</div>}
+          {runId ? <RunView run={run} events={events} /> : (
+            <div className="card flat stack">
+              <h3>What you get</h3>
+              <p className="muted">A verdict from fixed, tested rules, not from a language model: four hard gates, six scores with
+                the evidence behind each, how stable the verdict is, and the smallest change that would make it GO.</p>
+            </div>
+          )}
+        </div>
       </div>
+      {card && <VerdictCard key={`${card.idea_id}-${card.version}`} card={card} onWhatIf={(pid) => whatif(card, pid)} />}
     </div>
   )
 }
