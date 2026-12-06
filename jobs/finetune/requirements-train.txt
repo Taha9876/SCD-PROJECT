@@ -1,9 +1,10 @@
-# Training only (Colab / Kaggle GPU). Not installed in any service image.
-torch>=2.4
-transformers==4.57.1
-datasets==3.2.0
-peft==0.13.2
-trl==0.24.0
-accelerate==1.2.1
-bitsandbytes==0.45.0
+# Training only (local GPU or Colab). Not installed in any service image.
+# Versions used for the run in eval/results/finetune_run.json (RTX 4060 Laptop, 9.6 min).
+torch==2.11.0  # CUDA 12.8 build: --index-url https://download.pytorch.org/whl/cu128
+transformers==5.26.0
+datasets==5.2.0
+peft==0.22.0
+trl==1.19.0
+accelerate==1.16.0
 PyYAML==6.0.3
+bitsandbytes>=0.45  # only for qlora: true

@@ -13,7 +13,7 @@ lora:
 train:                  # fits an 8 GB GPU (RTX 4060 Laptop) in bf16
   epochs: 3
   learning_rate: 2.0e-4
-  batch_size: 2
-  grad_accum: 8           # effective batch 16
+  batch_size: 1
+  grad_accum: 16          # effective batch 16 (batch 1 keeps the 152k-vocab logits inside 8 GB)
   gradient_checkpointing: true
   max_seq_len: 1536

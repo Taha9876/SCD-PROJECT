@@ -49,8 +49,10 @@ def main() -> None:
         from transformers import BitsAndBytesConfig
 
         quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
+    # use_kernels=False: hub kernels (liger) need Triton, which has no Windows build
     model = AutoModelForCausalLM.from_pretrained(cfg["base_model"], quantization_config=quant, dtype=torch.bfloat16,
-                                                 device_map={"": 0} if torch.cuda.is_available() else None)
+                                                 device_map={"": 0} if torch.cuda.is_available() else None,
+                                                 use_kernels=False)
     lora = LoraConfig(r=cfg["lora"]["rank"], lora_alpha=cfg["lora"]["alpha"], lora_dropout=cfg["lora"]["dropout"],
                       target_modules=cfg["lora"]["target_modules"], task_type="CAUSAL_LM")
     run_name = f"{cfg['run_name']}-{time.strftime('%Y%m%d-%H%M')}"
@@ -65,10 +67,17 @@ def main() -> None:
         "load_best_model_at_end": True, "metric_for_best_model": "eval_loss", "save_total_limit": 1,
         "report_to": [], "seed": cfg["seed"],
     }
-    params = inspect.signature(SFTConfig.__init__).parameters  # the length argument was renamed across trl versions
+    # Argument names moved between trl / transformers versions: map the renamed
+    # ones and refuse to silently drop anything else.
+    params = inspect.signature(SFTConfig.__init__).parameters
     kwargs["max_length" if "max_length" in params else "max_seq_length"] = tr["max_seq_len"]
     if "completion_only_loss" in params:
         kwargs["completion_only_loss"] = True
+    if "warmup_ratio" not in params:  # transformers 5: warmup_steps takes a ratio when below 1
+        kwargs["warmup_steps"] = kwargs.pop("warmup_ratio")
+    unknown = [k for k in kwargs if k not in params]
+    if unknown:
+        raise SystemExit(f"SFTConfig in this trl version does not accept {unknown}")
     args = SFTConfig(**kwargs)
 
     class Progress(TrainerCallback):
