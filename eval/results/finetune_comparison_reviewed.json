@@ -1,0 +1,43 @@
+{
+ "labels": "ai-review (instructor-permitted; not human)",
+ "examples": 79,
+ "changed_from_draft": 40,
+ "changed_by_dimension": {
+  "competition": "7/18",
+  "feasibility": "8/18",
+  "learning": "9/18",
+  "risk": "11/18",
+  "demand_pain": "2/4",
+  "differentiation": "3/3"
+ },
+ "table": [
+  {
+   "backend": "engine",
+   "mae": 0.89,
+   "within_1": 0.734,
+   "valid_json": 1.0,
+   "real_evidence_ids": 1.0,
+   "mae_vs_draft": 0.0,
+   "within_1_vs_draft": 1.0
+  },
+  {
+   "backend": "hf-base",
+   "mae": 3.45,
+   "within_1": 0.203,
+   "valid_json": 0.684,
+   "real_evidence_ids": null,
+   "mae_vs_draft": 3.241,
+   "within_1_vs_draft": 0.278
+  },
+  {
+   "backend": "hf-ft",
+   "mae": 1.08,
+   "within_1": 0.671,
+   "valid_json": 1.0,
+   "real_evidence_ids": 0.989,
+   "mae_vs_draft": 0.316,
+   "within_1_vs_draft": 0.911
+  }
+ ],
+ "method": "same as jobs/finetune/evaluate.py: MAE over valid JSON outputs, within-1 over all examples"
+}
