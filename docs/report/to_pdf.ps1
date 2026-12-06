@@ -4,8 +4,9 @@ $docx = Join-Path $here "IdeaGate_Report.docx"
 $pdf = Join-Path $here "IdeaGate_Report.pdf"
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
+$word.DisplayAlerts = 0   # a hidden dialog otherwise blocks the export
 try {
-  $doc = $word.Documents.Open($docx, $false, $true)
+  $doc = $word.Documents.Open($docx, $false, $false, $false)
   $doc.ExportAsFixedFormat($pdf, 17)
   "pages: " + $doc.ComputeStatistics(2)
   $doc.Close($false)

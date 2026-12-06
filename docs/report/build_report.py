@@ -273,7 +273,8 @@ def build() -> Path:
               "niches, all with 20+ cards. A 5 MB snapshot of the raw items rebuilds the KB with no internet.", 9.5)
     modes = retrieval["modes"]
     table(doc, ["Search mode (24 hand-written queries)", "Recall@5", "Recall@10", "MRR", "nDCG@10", "ms/query"],
-          [[m, f"{v['recall@5']:.3f}", f"{v['recall@10']:.3f}", f"{v['mrr']:.3f}", f"{v['ndcg@10']:.3f}", f"{v['ms_per_query']:.0f}"]
+          [[m, f"{v['recall@5']:.3f}", f"{v['recall@10']:.3f}", f"{v['mrr']:.3f}", f"{v['ndcg@10']:.3f}",
+            f"{v['ms_per_query']:.1f}" if v["ms_per_query"] < 10 else f"{v['ms_per_query']:.0f}"]
            for m, v in modes.items()], widths=[5.6, 2.0, 2.0, 2.0, 2.0, 2.0], size=8.5, num_cols={1, 2, 3, 4, 5})
     para(doc, "Relevance was judged on the pooled top 10 of all four modes (222 relevant cards). Hybrid plus reranking is "
               "best on every metric and is what the scorers use; its cost is the cross-encoder (≈0.9 s per query). The CI "
