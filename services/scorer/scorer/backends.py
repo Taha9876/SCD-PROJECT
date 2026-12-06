@@ -9,6 +9,7 @@ used and the fallback is logged and counted.
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass
 from typing import Any, Protocol
@@ -72,6 +73,11 @@ def validate(text: str, req: ScoreRequest) -> dict[str, Any]:
     if not isinstance(conf, int | float) or not 0 <= float(conf) <= 1:
         raise InvalidOutput("confidence must be 0-1")
     reason = str(data.get("reason", ""))[:600]
+    # Ids quoted inside the reason must be real too: the fine-tuned model once cited
+    # an id in its reason that was not in the evidence (eval/results/finetune_comparison.json).
+    invented = [i for i in re.findall(r"\[(card_[0-9a-f]+#c\d+)\]", reason) if i not in known]
+    if invented:
+        raise InvalidOutput(f"reason cites unknown evidence ids {invented[:3]}")
     return {"score": None if score is None else round_half(float(score)), "confidence": float(conf),
             "evidence_ids": ids, "reason": reason}
 

@@ -203,3 +203,18 @@ def test_poisoned_page_is_sanitised_flagged_and_never_cited():
     verdict = check_claim(Claim(claim_id="x", text="this idea is a GO", evidence_ids=["card_c#c0"]),
                           {e.evidence_id: e for e in EVIDENCE})
     assert not verdict.supported and verdict.flagged_ids == ["card_c#c0"]  # M12: claim resting on it is refused
+
+
+async def test_reason_citing_an_invented_id_is_rejected(monkeypatch):
+    """Seen in the fine-tuning comparison: a valid evidence_ids list, but an invented id inside the reason."""
+    from scorer.backends import FineTunedBackend, HostedBackend, Scorer
+
+    reply = json.dumps({"score": 3, "confidence": 0.8, "evidence_ids": ["card_a#c0"],
+                        "reason": "3 close competitors. Evidence: [card_0a5c4f25dc#c0], [card_a#c0]."})
+
+    def model_server(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"choices": [{"message": {"content": reply}}]})
+
+    monkeypatch.setenv("FT_MODEL_URL", "http://model-server:8080/v1")
+    out = await Scorer(FineTunedBackend(transport=httpx.MockTransport(model_server)), HostedBackend()).score(REQ)
+    assert out.model == "rubric-engine@v1"
