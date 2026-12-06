@@ -3,6 +3,7 @@
 # verdict) and needs a new evaluation run (guide Section 10).
 engine_version: m11@v1
 weights_version: w1
+thresholds_version: t2
 
 # Weights per goal; each row adds to 100 (description 5.3 starting presets).
 presets:
@@ -10,8 +11,11 @@ presets:
   portfolio:      {demand_pain: 15, competition: 15, differentiation: 15, feasibility: 25, risk: 10, learning: 20}
   course_project: {demand_pain: 10, competition: 10, differentiation: 15, feasibility: 35, risk: 10, learning: 20}
 
+# Tuned on the labelled set (eval/results/tuning.json): T_go 70 -> 67.5 raised
+# agreement from 0.516 to 0.548 with no false GO. T_no, floor and confidence
+# cut kept their starting values (the grid preferred them).
 thresholds:
-  T_go: 70
+  T_go: 67.5
   T_no: 50
   floor: 1.5          # applies to the first five dimensions
 
