@@ -3,7 +3,7 @@
 # cap M5 refuses further model calls for that run.
 version: b1
 run:
-  max_cost_usd: 0.02
+  max_cost_usd: 0.02        # USD per run
   hard_cost_usd: 0.20
   max_tokens: 80000
   max_pages: 40
