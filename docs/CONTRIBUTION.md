@@ -4,7 +4,7 @@ Template from guide 11.2. It must match the git history, so fill it in from
 `git shortlog -sne` and the merged pull requests after both members have
 pushed their own work.
 
-| Area | Member 1: Taha Yasir, 22I-2429 | Member 2: [name], [roll no.] |
+| Area | Member 1: Taha Yasir, 22I-2429 | Member 2: Zurain Shehzad, 22I-2641 |
 |---|---|---|
 | Modules owned | [ ] | [ ] |
 | Pull requests authored / reviewed | [ ] / [ ] | [ ] / [ ] |

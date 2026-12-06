@@ -19,8 +19,9 @@ applies the gates, weights and thresholds.
 | | |
 |---|---|
 | Knowledge base | 13,528 cards from Hacker News, GitHub and the YC directory; 31,243 embedded chunks; 58 niches; 98 gaps |
-| Retrieval (24 hand-written queries) | hybrid + rerank: Recall@5 0.608, MRR 0.889, nDCG@10 0.669 |
-| Verdict on the labelled set (32 ideas, draft labels) | agreement 0.548, kappa 0.40, false GO 0 (after tuning T_go 70 → 67.5) |
+| Retrieval (24 hand-written queries) | hybrid + rerank: Recall@5 0.616, MRR 0.835, nDCG@10 0.637 |
+| Verdict on the labelled set (32 ideas, reviewed labels) | agreement 0.613, kappa 0.47, false GO 0 (T_go tuned 70 → 67.5) |
+| Fine-tuned scorer (Qwen2.5-1.5B LoRA, 79 reviewed test examples) | MAE 1.08, within 1 point 67 %, valid JSON 100 % (base model: 3.45, 20 %, 68 %) |
 | Tests | 84 Python tests (incl. 39 for the Verdict Engine, 6 end-to-end workflows, 7 behaviour tests), retrieval gate, 12 UI component tests |
 | Deployment | 13 modules + UI, one container each, on Kubernetes with Postgres, Redis, CronJobs, HPA, NetworkPolicy |
 
@@ -108,9 +109,8 @@ schemas/       JSON Schema for every shared record
 
 ## Status and known limits
 
-- Labels in `eval/labelled/ideas.yaml` and the retrieval judgments are drafts; both
-  members must label independently and re-run `evaluation tune`.
-- The fine-tuning dataset is built; 60+ examples must be checked by hand and the LoRA
-  run done on a free GPU before the comparison table is filled.
-- The Kubernetes, Jenkins and GitHub screenshots must be taken on the members' machines
-  (checklist in the runbook).
+- The labelled ideas, the 79 fine-tuning test examples and the retrieval judgments were
+  drafted and then reviewed by an AI reviewer with the instructor's permission; they are
+  marked `ai-review`, not human labels.
+- Kubernetes ran on minikube (screenshots in `docs/screenshots/k8s`); the Jenkins and
+  GitHub Actions screenshots are still to be taken (checklist in the runbook).

@@ -28,13 +28,16 @@ line; this log records what AI wrote, what we changed and why.
 | 2026-12-05 | Claude Code | Evaluation harness on the labelled set | M2 commits before responding; harness uses one account and backs off on 429 | Race between registration and the next request; the gateway rate limit correctly refused 32 sign-ups a minute |
 | 2026-12-06 | Claude Code | Threshold tuning | T_go 70 → 67.5 applied; engine unit tests pinned to the description's starting values | Agreement 0.516 → 0.548 with no false GO |
 | 2026-12-06 | Claude Code | Web UI (React) and component tests | Test setup uses Vitest globals; verdict card full width; mobile nav scrolls | Linked `node_modules` loaded Vitest twice; header wrapped badly on phones |
-| 2026-12-06 | Claude Code | Retrieval evaluation (24 queries) | — | Relevance judgments were drafted by AI from pooled results: **members must re-check them** |
+| 2026-12-06 | Claude Code | Retrieval evaluation (24 queries) | Judgments reviewed card by card (instructor permitted AI review): 6 off-topic cards removed in q06, q08, q13, q21; baseline recomputed | Kubernetes cost query had only general monitoring tools marked relevant |
 | 2026-12-06 | Claude Code | Resource measurement | ONNX memory arena off; two concurrent model runs at most; requests/limits from measurements | KB peaked at 3.9 GB under load (now 634 MB) |
 | 2026-12-06 | Claude Code | Fine-tuning dataset, scripts, notebook | — | Labels are drafts from the rubric engine; **at least 60 must be checked by hand** (`review.py`) before training results are reported |
 | 2026-12-06 | Claude Code | Design decision records, README, report draft | — | Members to review and edit |
+| 2026-12-06 | Claude Code | LoRA training on the members' RTX 4060 and the comparison | Batch 1 × 16 accumulation; validator rejects evidence ids invented inside the reason | Batch 2 spilled out of the 8 GB GPU; the Circuit Artist case cited an id not in the evidence |
+| 2026-12-06 | Claude Code | Label review (instructor permitted AI labelling) | 32 ideas reviewed (go-03, go-07 GO → PIVOT); 79 fine-tuning test examples reviewed (40 changed) | Drafts said "no risk" for a cancer-drug startup and an app built inside ChatGPT; depth 0 for a Rust browser engine |
+| 2026-12-06 | Claude Code | Kubernetes on minikube | Offline image path (local base + host-downloaded wheels); /app emptied in the reused base | Docker's network ran at ~5 KB/s; the reused base carried another project's migrations, so the migrate Job failed and deploy.sh stopped before any rollout |
 
 ## What AI did not do
 
-- It did not label the evaluation set as a person would: every label in `eval/labelled/ideas.yaml` is marked `draft`.
-- It did not run the LoRA training (needs a GPU) or produce fine-tuning numbers.
-- It did not create the GitHub repository settings, pull requests, the merge-conflict pull request, Jenkins runs or the Kubernetes screenshots; those need the members' accounts and machines.
+- Labels: with the instructor's permission the labels were reviewed by AI. They are marked `ai-review` everywhere and the report says so; none is presented as a person's judgment.
+- It did not change GitHub account settings (billing, visibility, branch protection), and it did not commit under the partner's name: the partner's commits are the partner's own.
+- Jenkins runs are still to do (the Jenkins image needs a working network).
