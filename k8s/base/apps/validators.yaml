@@ -24,7 +24,7 @@ spec:
         ports: [{name: http, containerPort: 8000}]
         envFrom: [{configMapRef: {name: ideagate-env}}]
         resources:
-          requests: {cpu: 50m, memory: 128Mi}
+          requests: {cpu: 50m, memory: 96Mi}
           limits: {cpu: 1000m, memory: 256Mi}
         startupProbe: {httpGet: {path: /health, port: http}, periodSeconds: 2, failureThreshold: 30}
         livenessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 10, timeoutSeconds: 3}

@@ -1,0 +1,57 @@
+{
+ "method": "6 simulated users for 2.2 min (scripts/load.py) against the local dev runner; CPU and working set sampled every 5 s per module (Windows process counters)",
+ "modules": {
+  "agentops": {
+   "cpu_p95_millicores": 26,
+   "mem_peak_mb": 68.0
+  },
+  "analyst": {
+   "cpu_p95_millicores": 68,
+   "mem_peak_mb": 101.2
+  },
+  "critic": {
+   "cpu_p95_millicores": 5,
+   "mem_peak_mb": 73.6
+  },
+  "gateway": {
+   "cpu_p95_millicores": 28,
+   "mem_peak_mb": 78.5
+  },
+  "ideation": {
+   "cpu_p95_millicores": 6,
+   "mem_peak_mb": 68.3
+  },
+  "kb": {
+   "cpu_p95_millicores": 2258,
+   "mem_peak_mb": 634.1
+  },
+  "orchestrator": {
+   "cpu_p95_millicores": 206,
+   "mem_peak_mb": 83.9
+  },
+  "profile_svc": {
+   "cpu_p95_millicores": 40,
+   "mem_peak_mb": 89.7
+  },
+  "scorer": {
+   "cpu_p95_millicores": 14,
+   "mem_peak_mb": 69.7
+  },
+  "scouts": {
+   "cpu_p95_millicores": 4,
+   "mem_peak_mb": 63.0
+  },
+  "toollayer": {
+   "cpu_p95_millicores": 5,
+   "mem_peak_mb": 63.7
+  },
+  "validators": {
+   "cpu_p95_millicores": 30,
+   "mem_peak_mb": 74.3
+  },
+  "verdict": {
+   "cpu_p95_millicores": 10,
+   "mem_peak_mb": 61.7
+  }
+ }
+}

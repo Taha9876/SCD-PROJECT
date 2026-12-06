@@ -29,8 +29,8 @@ spec:
         - name: GITHUB_TOKEN
           valueFrom: {secretKeyRef: {name: ideagate-secrets, key: github-token, optional: true}}
         resources:
-          requests: {cpu: 50m, memory: 128Mi}
-          limits: {cpu: 500m, memory: 384Mi}
+          requests: {cpu: 10m, memory: 80Mi}
+          limits: {cpu: 500m, memory: 256Mi}
         startupProbe: {httpGet: {path: /health, port: http}, periodSeconds: 2, failureThreshold: 30}
         livenessProbe: {httpGet: {path: /health, port: http}, periodSeconds: 10, timeoutSeconds: 3}
         readinessProbe: {httpGet: {path: /ready, port: http}, periodSeconds: 5, timeoutSeconds: 3}
