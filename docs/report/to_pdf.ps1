@@ -3,7 +3,6 @@ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $docx = Join-Path $here "IdeaGate_Report.docx"
 $pdf = Join-Path $here "IdeaGate_Report.pdf"
 $word = New-Object -ComObject Word.Application
-$word.Visible = $false
 $word.DisplayAlerts = 0   # a hidden dialog otherwise blocks the export
 $word.AutomationSecurity = 3
 try {

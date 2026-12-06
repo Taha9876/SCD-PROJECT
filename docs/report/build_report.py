@@ -503,8 +503,12 @@ def build() -> Path:
         doc.add_picture(str(pr), width=Cm(16.5))
         caption(doc, "PR #4 conflicted with PR #3 (both edited the budget comment): merged main into the branch, kept "
                      "both meanings, pushed, merged.")
-    para(doc, "Still to capture (docs/RUNBOOK.md section 8): protected main with required checks (needs a public repository "
-              "or GitHub Pro); a green and a failing GitHub Actions run (the account's billing lock blocks runners); a green "
+    bp = ROOT / "docs" / "screenshots" / "github" / "branch-protection.png"
+    if bp.exists():
+        doc.add_picture(str(bp), width=Cm(16.5))
+        caption(doc, "main is protected: changes arrive by pull request with one approval and four required checks; no "
+                     "force pushes or deletion.")
+    para(doc, "Still to capture (docs/RUNBOOK.md section 8): a green and a failing GitHub Actions run (the account's billing lock blocks runners); a green "
               "and a failing Jenkins run (the Jenkins image needs a working network).", 9.5, italic=True)
     doc.save(OUT)
     return OUT
