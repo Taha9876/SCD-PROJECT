@@ -201,12 +201,17 @@ def recompute(session: Session, k: int | None = None) -> RecomputeReport:
     sat_cut = float(np.percentile(list(launches_12.values()), 75)) if launches_12 else 0.0
     statuses: Counter[str] = Counter()
     totals = [sum(launches[i][m] + mentions[i][m] for i in range(k)) for m in months]
+    trends = [trend([launches[i][m] + mentions[i][m] for m in months], totals) for i in range(k)]
+    growths = np.array([g for _, g in trends])
+    # Rising and declining are relative to the other niches (top and bottom fifth),
+    # with a minimum size so noise in a tiny niche does not count.
+    rise_cut = max(0.15, float(np.percentile(growths, 80)))
+    fall_cut = min(-0.15, float(np.percentile(growths, 20)))
     for i in range(k):
-        series = [launches[i][m] + mentions[i][m] for m in months]
-        slope, growth = trend(series, totals)
-        if growth >= 0.2 and slope > 0:
+        slope, growth = trends[i]
+        if growth >= rise_cut and slope > 0:
             status = "rising"
-        elif growth <= -0.25 and slope < 0:
+        elif growth <= fall_cut and slope < 0:
             status = "declining"
         elif launches_12[i] >= sat_cut and launches_12[i] >= 12:
             status = "saturated"
