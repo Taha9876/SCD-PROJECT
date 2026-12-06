@@ -87,6 +87,9 @@ class OnnxEmbedder:
         self.tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = settings.env_int("ORT_THREADS", 2)
+        # Inputs change shape on every call; the default memory arena keeps every
+        # size it ever saw and grew the KB pod to ~3.9 GB under load.
+        opts.enable_cpu_mem_arena = False
         self.session = ort.InferenceSession(str(folder / "model.onnx"), opts, providers=["CPUExecutionProvider"])
         self.input_names = {i.name for i in self.session.get_inputs()}
         self.dim = 384
@@ -122,6 +125,9 @@ class OnnxCrossEncoder:
         self.tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = settings.env_int("ORT_THREADS", 2)
+        # Inputs change shape on every call; the default memory arena keeps every
+        # size it ever saw and grew the KB pod to ~3.9 GB under load.
+        opts.enable_cpu_mem_arena = False
         self.session = ort.InferenceSession(str(folder / "model.onnx"), opts, providers=["CPUExecutionProvider"])
         self.input_names = {i.name for i in self.session.get_inputs()}
         self.name = "ms-marco-minilm-l6-int8"

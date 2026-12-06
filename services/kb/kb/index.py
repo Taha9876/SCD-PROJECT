@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import logging
 import math
+import threading
 import time
 from collections import defaultdict
 from dataclasses import dataclass
@@ -34,7 +35,10 @@ log = logging.getLogger("kb.index")
 
 RRF_K = 60
 CANDIDATES = 100
-RERANK_POOL = 30
+RERANK_POOL = 20
+# At most two model runs at once: each cross-encoder pass allocates its own
+# activations, and unbounded concurrency pushed the pod to ~1.9 GB under load.
+MODEL_SLOTS = threading.BoundedSemaphore(2)
 
 
 @dataclass
@@ -157,7 +161,8 @@ class KBIndex:
     def dense(self, query: str) -> np.ndarray:
         if not self.dense_ok:
             return np.zeros(self.size, dtype=np.float32)
-        qvec = get_embedder().embed([query])[0]
+        with MODEL_SLOTS:
+            qvec = get_embedder().embed([query])[0]
         return self.matrix @ qvec
 
     def embed(self, texts: list[str]) -> np.ndarray:
@@ -235,7 +240,8 @@ class KBIndex:
         if rerank and pool:
             reranker = get_reranker()
             reranker_name = reranker.name
-            scores = reranker.score(query, [self.texts[i] for i in pool])
+            with MODEL_SLOTS:
+                scores = reranker.score(query, [self.texts[i] for i in pool])
             order = sorted(range(len(pool)), key=lambda j: (-scores[j], self.chunk_ids[pool[j]]))
             return [Hit(pool[j], float(scores[j])) for j in order[:top_k]], reranker_name
         base = {i: (1.0 / (r + 1)) for r, i in enumerate(pool)}
