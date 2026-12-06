@@ -1,0 +1,27 @@
+{
+ "examples": 318,
+ "ideas": 70,
+ "train": 239,
+ "test": 79,
+ "by_dimension": {
+  "competition": 70,
+  "feasibility": 68,
+  "learning": 68,
+  "risk": 69,
+  "demand_pain": 25,
+  "differentiation": 18
+ },
+ "by_score": {
+  "0.0": 72,
+  "0.5": 7,
+  "1.0": 48,
+  "1.5": 5,
+  "2.0": 11,
+  "3.0": 37,
+  "3.5": 12,
+  "4.0": 19,
+  "4.5": 8,
+  "5.0": 99
+ },
+ "test_ideas": 18
+}
