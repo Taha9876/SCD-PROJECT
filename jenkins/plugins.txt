@@ -3,4 +3,6 @@ git
 credentials-binding
 timestamper
 pipeline-stage-view
-docker-workflow
+pipeline-graph-view
+configuration-as-code
+job-dsl

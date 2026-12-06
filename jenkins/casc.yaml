@@ -1,0 +1,40 @@
+# Jenkins configuration as code for the IdeaGate delivery pipeline (local setup).
+# Secrets come from files mounted at run time, never from this repository.
+jenkins:
+  systemMessage: "IdeaGate delivery pipeline: builds SHA-tagged images, deploys to the cluster, smoke-tests, evaluates nightly."
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${readFile:/run/secrets/jenkins_admin_password}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: true
+unclassified:
+  location:
+    url: "http://localhost:8081/"
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - file:
+              scope: GLOBAL
+              id: ideagate-kubeconfig
+              description: "kubeconfig for the idea-validator cluster"
+              fileName: kubeconfig
+              secretBytes: "${readFileBase64:/run/secrets/kubeconfig}"
+jobs:
+  - script: >
+      pipelineJob('ideagate') {
+        description('Delivery pipeline for main (Jenkinsfile). Polls SCM every 2 minutes; full evaluation nightly.')
+        parameters { booleanParam('RUN_EVAL', false, 'Run the full evaluation now') }
+        properties { pipelineTriggers { triggers { pollSCM { scmpoll_spec('H/2 * * * *') } } } }
+        definition {
+          cpsScm {
+            scm { git { remote { url('file:///repo') }; branch('*/main') } }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }
