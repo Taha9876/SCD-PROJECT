@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import httpx
 import yaml
@@ -154,7 +155,7 @@ class Harness:
         checks["evidence_cited"] = all(s.get("abstained") or s.get("evidence_ids") for s in v["scores"])
         real = True
         for eid in cited[:12]:
-            r = c.get(f"/evidence/{eid}")
+            r = c.get(f"/evidence/{quote(eid, safe='')}")  # evidence ids contain "#"
             if r.status_code != 200 or "instruction-like" in r.json().get("flags", []):
                 real = False
                 break
