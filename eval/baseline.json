@@ -1,1 +1,12 @@
-{"agreement": 0.0, "false_go": 99, "note": "placeholder until the first labelled run; replaced by eval/results tuning"}
+{
+ "agreement": 0.548,
+ "false_go": 0,
+ "kappa": 0.399,
+ "values": {
+  "T_go": 67.5,
+  "T_no": 50.0,
+  "floor": 1.5,
+  "min_confidence": 0.5
+ },
+ "note": "baseline after tuning on the draft labelled set (2026-12-06); the nightly job may not fall more than 0.05 below it or add a false GO"
+}

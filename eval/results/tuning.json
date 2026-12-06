@@ -1,0 +1,112 @@
+{
+ "labelled_items": 31,
+ "before": {
+  "values": {
+   "T_go": 70.0,
+   "T_no": 50.0,
+   "floor": 1.5,
+   "min_confidence": 0.5
+  },
+  "n": 31,
+  "agreement": 0.516,
+  "kappa": 0.356,
+  "false_go": 0,
+  "missed_go": 7,
+  "confusion": {
+   "GO": {
+    "GO": 2,
+    "PIVOT": 6,
+    "NO-GO": 0,
+    "INSUFFICIENT_EVIDENCE": 1
+   },
+   "PIVOT": {
+    "GO": 2,
+    "PIVOT": 6,
+    "NO-GO": 1,
+    "INSUFFICIENT_EVIDENCE": 0
+   },
+   "NO-GO": {
+    "GO": 0,
+    "PIVOT": 2,
+    "NO-GO": 3,
+    "INSUFFICIENT_EVIDENCE": 3
+   },
+   "INSUFFICIENT_EVIDENCE": {
+    "GO": 0,
+    "PIVOT": 0,
+    "NO-GO": 0,
+    "INSUFFICIENT_EVIDENCE": 5
+   }
+  }
+ },
+ "after": {
+  "values": {
+   "T_go": 67.5,
+   "T_no": 50.0,
+   "floor": 1.5,
+   "min_confidence": 0.5
+  },
+  "n": 31,
+  "agreement": 0.548,
+  "kappa": 0.399,
+  "false_go": 0,
+  "missed_go": 6,
+  "confusion": {
+   "GO": {
+    "GO": 3,
+    "PIVOT": 5,
+    "NO-GO": 0,
+    "INSUFFICIENT_EVIDENCE": 1
+   },
+   "PIVOT": {
+    "GO": 2,
+    "PIVOT": 6,
+    "NO-GO": 1,
+    "INSUFFICIENT_EVIDENCE": 0
+   },
+   "NO-GO": {
+    "GO": 0,
+    "PIVOT": 2,
+    "NO-GO": 3,
+    "INSUFFICIENT_EVIDENCE": 3
+   },
+   "INSUFFICIENT_EVIDENCE": {
+    "GO": 0,
+    "PIVOT": 0,
+    "NO-GO": 0,
+    "INSUFFICIENT_EVIDENCE": 5
+   }
+  }
+ },
+ "objective": "agreed items - 2 x false GO; ties broken towards the starting values",
+ "grid": {
+  "t_go": [
+   60.0,
+   62.5,
+   65.0,
+   67.5,
+   70.0,
+   72.5,
+   75.0
+  ],
+  "t_no": [
+   40.0,
+   42.5,
+   45.0,
+   47.5,
+   50.0,
+   52.5,
+   55.0
+  ],
+  "floor": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "min_confidence": [
+   0.45,
+   0.5,
+   0.55
+  ]
+ }
+}
