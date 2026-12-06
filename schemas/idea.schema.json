@@ -1,0 +1,92 @@
+{
+ "properties": {
+  "id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Id"
+  },
+  "version": {
+   "default": 1,
+   "title": "Version",
+   "type": "integer"
+  },
+  "title": {
+   "maxLength": 140,
+   "minLength": 3,
+   "title": "Title",
+   "type": "string"
+  },
+  "one_liner": {
+   "default": "",
+   "maxLength": 400,
+   "title": "One Liner",
+   "type": "string"
+  },
+  "problem": {
+   "default": "",
+   "maxLength": 1500,
+   "title": "Problem",
+   "type": "string"
+  },
+  "customer": {
+   "default": "",
+   "maxLength": 200,
+   "title": "Customer",
+   "type": "string"
+  },
+  "core_features": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Core Features",
+   "type": "array"
+  },
+  "niche": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Niche"
+  },
+  "assumptions": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "title": "Assumptions",
+   "type": "object"
+  },
+  "gap_evidence_ids": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Gap Evidence Ids",
+   "type": "array"
+  },
+  "source": {
+   "default": "own",
+   "enum": [
+    "own",
+    "generated"
+   ],
+   "title": "Source",
+   "type": "string"
+  }
+ },
+ "required": [
+  "title"
+ ],
+ "title": "Idea",
+ "type": "object"
+}

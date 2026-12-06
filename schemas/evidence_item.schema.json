@@ -1,0 +1,90 @@
+{
+ "$defs": {
+  "CardKind": {
+   "enum": [
+    "product",
+    "repo",
+    "complaint"
+   ],
+   "title": "CardKind",
+   "type": "string"
+  }
+ },
+ "properties": {
+  "evidence_id": {
+   "title": "Evidence Id",
+   "type": "string"
+  },
+  "card_id": {
+   "title": "Card Id",
+   "type": "string"
+  },
+  "quote": {
+   "title": "Quote",
+   "type": "string"
+  },
+  "source": {
+   "title": "Source",
+   "type": "string"
+  },
+  "url": {
+   "default": "",
+   "title": "Url",
+   "type": "string"
+  },
+  "retrieved_at": {
+   "format": "date-time",
+   "title": "Retrieved At",
+   "type": "string"
+  },
+  "card_name": {
+   "default": "",
+   "title": "Card Name",
+   "type": "string"
+  },
+  "kind": {
+   "$ref": "#/$defs/CardKind",
+   "default": "product"
+  },
+  "published_at": {
+   "anyOf": [
+    {
+     "format": "date-time",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Published At"
+  },
+  "score": {
+   "default": 0.0,
+   "title": "Score",
+   "type": "number"
+  },
+  "flags": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Flags",
+   "type": "array"
+  },
+  "signals": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "title": "Signals",
+   "type": "object"
+  }
+ },
+ "required": [
+  "evidence_id",
+  "card_id",
+  "quote",
+  "source"
+ ],
+ "title": "EvidenceItem",
+ "type": "object"
+}

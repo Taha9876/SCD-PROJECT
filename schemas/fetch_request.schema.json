@@ -1,0 +1,38 @@
+{
+ "additionalProperties": false,
+ "properties": {
+  "url": {
+   "maxLength": 2000,
+   "minLength": 8,
+   "title": "Url",
+   "type": "string"
+  },
+  "format": {
+   "default": "json",
+   "enum": [
+    "json",
+    "text"
+   ],
+   "title": "Format",
+   "type": "string"
+  },
+  "purpose": {
+   "default": "scout",
+   "maxLength": 60,
+   "title": "Purpose",
+   "type": "string"
+  },
+  "max_bytes": {
+   "default": 5000000,
+   "maximum": 20000000,
+   "minimum": 1000,
+   "title": "Max Bytes",
+   "type": "integer"
+  }
+ },
+ "required": [
+  "url"
+ ],
+ "title": "FetchRequest",
+ "type": "object"
+}

@@ -1,0 +1,86 @@
+{
+ "$defs": {
+  "Compute": {
+   "enum": [
+    "laptop",
+    "free_gpu",
+    "paid"
+   ],
+   "title": "Compute",
+   "type": "string"
+  },
+  "Goal": {
+   "enum": [
+    "startup",
+    "portfolio",
+    "course_project"
+   ],
+   "title": "Goal",
+   "type": "string"
+  }
+ },
+ "properties": {
+  "user_id": {
+   "default": "",
+   "title": "User Id",
+   "type": "string"
+  },
+  "skills": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Skills",
+   "type": "array"
+  },
+  "hours_per_week": {
+   "default": 10,
+   "maximum": 100.0,
+   "minimum": 0.0,
+   "title": "Hours Per Week",
+   "type": "number"
+  },
+  "weeks_available": {
+   "default": 12,
+   "maximum": 104.0,
+   "minimum": 0.0,
+   "title": "Weeks Available",
+   "type": "number"
+  },
+  "team_size": {
+   "default": 1,
+   "maximum": 10,
+   "minimum": 1,
+   "title": "Team Size",
+   "type": "integer"
+  },
+  "compute": {
+   "$ref": "#/$defs/Compute",
+   "default": "laptop"
+  },
+  "goal": {
+   "$ref": "#/$defs/Goal",
+   "default": "portfolio"
+  },
+  "interests": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Interests",
+   "type": "array"
+  },
+  "learning_goals": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Learning Goals",
+   "type": "array"
+  },
+  "version": {
+   "default": 1,
+   "title": "Version",
+   "type": "integer"
+  }
+ },
+ "title": "StudentProfile",
+ "type": "object"
+}

@@ -1,0 +1,545 @@
+{
+ "$defs": {
+  "Compute": {
+   "enum": [
+    "laptop",
+    "free_gpu",
+    "paid"
+   ],
+   "title": "Compute",
+   "type": "string"
+  },
+  "Dimension": {
+   "enum": [
+    "demand_pain",
+    "competition",
+    "differentiation",
+    "feasibility",
+    "risk",
+    "learning"
+   ],
+   "title": "Dimension",
+   "type": "string"
+  },
+  "DimensionScore": {
+   "properties": {
+    "dimension": {
+     "$ref": "#/$defs/Dimension"
+    },
+    "score": {
+     "anyOf": [
+      {
+       "maximum": 5.0,
+       "minimum": 0.0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Score"
+    },
+    "confidence": {
+     "default": 0.0,
+     "maximum": 1.0,
+     "minimum": 0.0,
+     "title": "Confidence",
+     "type": "number"
+    },
+    "evidence_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Evidence Ids",
+     "type": "array"
+    },
+    "features": {
+     "title": "Features",
+     "type": "object"
+    },
+    "reason": {
+     "default": "",
+     "title": "Reason",
+     "type": "string"
+    },
+    "rubric_version": {
+     "default": "",
+     "title": "Rubric Version",
+     "type": "string"
+    },
+    "model": {
+     "default": "",
+     "title": "Model",
+     "type": "string"
+    },
+    "abstained": {
+     "default": false,
+     "title": "Abstained",
+     "type": "boolean"
+    },
+    "adjustments": {
+     "items": {
+      "$ref": "#/$defs/ScoreAdjustment"
+     },
+     "title": "Adjustments",
+     "type": "array"
+    }
+   },
+   "required": [
+    "dimension"
+   ],
+   "title": "DimensionScore",
+   "type": "object"
+  },
+  "GateInputs": {
+   "properties": {
+    "n_sources": {
+     "default": 0,
+     "title": "N Sources",
+     "type": "integer"
+    },
+    "n_platforms": {
+     "default": 0,
+     "title": "N Platforms",
+     "type": "integer"
+    },
+    "est_effort_hours": {
+     "default": 0.0,
+     "title": "Est Effort Hours",
+     "type": "number"
+    },
+    "available_hours": {
+     "default": 0.0,
+     "title": "Available Hours",
+     "type": "number"
+    },
+    "risk_blockers": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Risk Blockers",
+     "type": "array"
+    },
+    "duplicate_of": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Duplicate Of"
+    },
+    "duplicate_similarity": {
+     "default": 0.0,
+     "title": "Duplicate Similarity",
+     "type": "number"
+    }
+   },
+   "title": "GateInputs",
+   "type": "object"
+  },
+  "Goal": {
+   "enum": [
+    "startup",
+    "portfolio",
+    "course_project"
+   ],
+   "title": "Goal",
+   "type": "string"
+  },
+  "ScoreAdjustment": {
+   "properties": {
+    "reason": {
+     "title": "Reason",
+     "type": "string"
+    },
+    "delta_score": {
+     "title": "Delta Score",
+     "type": "number"
+    },
+    "delta_confidence": {
+     "title": "Delta Confidence",
+     "type": "number"
+    },
+    "objection_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Objection Id"
+    }
+   },
+   "required": [
+    "reason",
+    "delta_score",
+    "delta_confidence"
+   ],
+   "title": "ScoreAdjustment",
+   "type": "object"
+  },
+  "Sensitivity": {
+   "properties": {
+    "runs": {
+     "default": 0,
+     "title": "Runs",
+     "type": "integer"
+    },
+    "flipped": {
+     "default": 0,
+     "title": "Flipped",
+     "type": "integer"
+    },
+    "flips": {
+     "items": {
+      "$ref": "#/$defs/SensitivityFlip"
+     },
+     "title": "Flips",
+     "type": "array"
+    }
+   },
+   "title": "Sensitivity",
+   "type": "object"
+  },
+  "SensitivityFlip": {
+   "properties": {
+    "perturbation": {
+     "title": "Perturbation",
+     "type": "string"
+    },
+    "score": {
+     "title": "Score",
+     "type": "number"
+    },
+    "verdict": {
+     "$ref": "#/$defs/VerdictLabel"
+    }
+   },
+   "required": [
+    "perturbation",
+    "score",
+    "verdict"
+   ],
+   "title": "SensitivityFlip",
+   "type": "object"
+  },
+  "Stability": {
+   "enum": [
+    "STABLE",
+    "BORDERLINE"
+   ],
+   "title": "Stability",
+   "type": "string"
+  },
+  "StudentProfile": {
+   "properties": {
+    "user_id": {
+     "default": "",
+     "title": "User Id",
+     "type": "string"
+    },
+    "skills": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Skills",
+     "type": "array"
+    },
+    "hours_per_week": {
+     "default": 10,
+     "maximum": 100.0,
+     "minimum": 0.0,
+     "title": "Hours Per Week",
+     "type": "number"
+    },
+    "weeks_available": {
+     "default": 12,
+     "maximum": 104.0,
+     "minimum": 0.0,
+     "title": "Weeks Available",
+     "type": "number"
+    },
+    "team_size": {
+     "default": 1,
+     "maximum": 10,
+     "minimum": 1,
+     "title": "Team Size",
+     "type": "integer"
+    },
+    "compute": {
+     "$ref": "#/$defs/Compute",
+     "default": "laptop"
+    },
+    "goal": {
+     "$ref": "#/$defs/Goal",
+     "default": "portfolio"
+    },
+    "interests": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Interests",
+     "type": "array"
+    },
+    "learning_goals": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Learning Goals",
+     "type": "array"
+    },
+    "version": {
+     "default": 1,
+     "title": "Version",
+     "type": "integer"
+    }
+   },
+   "title": "StudentProfile",
+   "type": "object"
+  },
+  "VerdictLabel": {
+   "enum": [
+    "GO",
+    "PIVOT",
+    "NO-GO",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "title": "VerdictLabel",
+   "type": "string"
+  },
+  "WhatIfChange": {
+   "properties": {
+    "change": {
+     "title": "Change",
+     "type": "string"
+    },
+    "dimension": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Dimension"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "from_score": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "From Score"
+    },
+    "to_score": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "To Score"
+    },
+    "new_score": {
+     "title": "New Score",
+     "type": "number"
+    },
+    "new_verdict": {
+     "$ref": "#/$defs/VerdictLabel"
+    },
+    "stable": {
+     "default": false,
+     "title": "Stable",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "change",
+    "new_score",
+    "new_verdict"
+   ],
+   "title": "WhatIfChange",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "idea_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Idea Id"
+  },
+  "version": {
+   "default": 1,
+   "title": "Version",
+   "type": "integer"
+  },
+  "run_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Run Id"
+  },
+  "verdict": {
+   "$ref": "#/$defs/VerdictLabel"
+  },
+  "stability": {
+   "$ref": "#/$defs/Stability",
+   "default": "STABLE"
+  },
+  "score": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Score"
+  },
+  "confidence": {
+   "default": 0.0,
+   "title": "Confidence",
+   "type": "number"
+  },
+  "gates": {
+   "additionalProperties": {
+    "enum": [
+     "pass",
+     "fail",
+     "skipped"
+    ],
+    "type": "string"
+   },
+   "title": "Gates",
+   "type": "object"
+  },
+  "gate_notes": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "title": "Gate Notes",
+   "type": "object"
+  },
+  "weights": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "title": "Weights",
+   "type": "object"
+  },
+  "thresholds": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "title": "Thresholds",
+   "type": "object"
+  },
+  "scores": {
+   "items": {
+    "$ref": "#/$defs/DimensionScore"
+   },
+   "title": "Scores",
+   "type": "array"
+  },
+  "weakest_dimension": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Dimension"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "what_would_make_go": {
+   "items": {
+    "$ref": "#/$defs/WhatIfChange"
+   },
+   "title": "What Would Make Go",
+   "type": "array"
+  },
+  "sensitivity": {
+   "$ref": "#/$defs/Sensitivity"
+  },
+  "reasons": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Reasons",
+   "type": "array"
+  },
+  "missing": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Missing",
+   "type": "array"
+  },
+  "versions": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "title": "Versions",
+   "type": "object"
+  },
+  "gate_inputs": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/GateInputs"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "profile": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/StudentProfile"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  }
+ },
+ "required": [
+  "verdict"
+ ],
+ "title": "Verdict",
+ "type": "object"
+}

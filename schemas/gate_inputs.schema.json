@@ -1,0 +1,50 @@
+{
+ "properties": {
+  "n_sources": {
+   "default": 0,
+   "title": "N Sources",
+   "type": "integer"
+  },
+  "n_platforms": {
+   "default": 0,
+   "title": "N Platforms",
+   "type": "integer"
+  },
+  "est_effort_hours": {
+   "default": 0.0,
+   "title": "Est Effort Hours",
+   "type": "number"
+  },
+  "available_hours": {
+   "default": 0.0,
+   "title": "Available Hours",
+   "type": "number"
+  },
+  "risk_blockers": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Risk Blockers",
+   "type": "array"
+  },
+  "duplicate_of": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Duplicate Of"
+  },
+  "duplicate_similarity": {
+   "default": 0.0,
+   "title": "Duplicate Similarity",
+   "type": "number"
+  }
+ },
+ "title": "GateInputs",
+ "type": "object"
+}

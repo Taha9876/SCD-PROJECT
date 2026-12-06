@@ -1,0 +1,70 @@
+{
+ "$defs": {
+  "Dimension": {
+   "enum": [
+    "demand_pain",
+    "competition",
+    "differentiation",
+    "feasibility",
+    "risk",
+    "learning"
+   ],
+   "title": "Dimension",
+   "type": "string"
+  }
+ },
+ "properties": {
+  "objection_id": {
+   "title": "Objection Id",
+   "type": "string"
+  },
+  "idea_title": {
+   "default": "",
+   "title": "Idea Title",
+   "type": "string"
+  },
+  "dimension": {
+   "$ref": "#/$defs/Dimension"
+  },
+  "text": {
+   "title": "Text",
+   "type": "string"
+  },
+  "evidence_ids": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Evidence Ids",
+   "type": "array"
+  },
+  "severity": {
+   "default": "major",
+   "enum": [
+    "minor",
+    "major",
+    "fatal"
+   ],
+   "title": "Severity",
+   "type": "string"
+  },
+  "accepted": {
+   "anyOf": [
+    {
+     "type": "boolean"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Accepted"
+  }
+ },
+ "required": [
+  "objection_id",
+  "dimension",
+  "text"
+ ],
+ "title": "Objection",
+ "type": "object"
+}

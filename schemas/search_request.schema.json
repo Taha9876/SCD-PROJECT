@@ -1,0 +1,111 @@
+{
+ "$defs": {
+  "CardKind": {
+   "enum": [
+    "product",
+    "repo",
+    "complaint"
+   ],
+   "title": "CardKind",
+   "type": "string"
+  },
+  "SearchFilters": {
+   "properties": {
+    "since": {
+     "anyOf": [
+      {
+       "format": "date-time",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Since"
+    },
+    "until": {
+     "anyOf": [
+      {
+       "format": "date-time",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Until"
+    },
+    "sources": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Sources",
+     "type": "array"
+    },
+    "niches": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Niches",
+     "type": "array"
+    },
+    "kinds": {
+     "items": {
+      "$ref": "#/$defs/CardKind"
+     },
+     "title": "Kinds",
+     "type": "array"
+    },
+    "exclude_card_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Exclude Card Ids",
+     "type": "array"
+    }
+   },
+   "title": "SearchFilters",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "query": {
+   "maxLength": 1000,
+   "minLength": 2,
+   "title": "Query",
+   "type": "string"
+  },
+  "top_k": {
+   "default": 8,
+   "maximum": 50,
+   "minimum": 1,
+   "title": "Top K",
+   "type": "integer"
+  },
+  "filters": {
+   "$ref": "#/$defs/SearchFilters"
+  },
+  "mode": {
+   "default": "hybrid",
+   "enum": [
+    "hybrid",
+    "vector",
+    "keyword"
+   ],
+   "title": "Mode",
+   "type": "string"
+  },
+  "rerank": {
+   "default": true,
+   "title": "Rerank",
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "query"
+ ],
+ "title": "SearchRequest",
+ "type": "object"
+}

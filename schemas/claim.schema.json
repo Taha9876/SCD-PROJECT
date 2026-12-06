@@ -1,0 +1,52 @@
+{
+ "$defs": {
+  "Dimension": {
+   "enum": [
+    "demand_pain",
+    "competition",
+    "differentiation",
+    "feasibility",
+    "risk",
+    "learning"
+   ],
+   "title": "Dimension",
+   "type": "string"
+  }
+ },
+ "properties": {
+  "claim_id": {
+   "title": "Claim Id",
+   "type": "string"
+  },
+  "text": {
+   "maxLength": 2000,
+   "minLength": 3,
+   "title": "Text",
+   "type": "string"
+  },
+  "evidence_ids": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Evidence Ids",
+   "type": "array"
+  },
+  "dimension": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Dimension"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  }
+ },
+ "required": [
+  "claim_id",
+  "text"
+ ],
+ "title": "Claim",
+ "type": "object"
+}

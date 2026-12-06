@@ -1,0 +1,333 @@
+{
+ "$defs": {
+  "CardKind": {
+   "enum": [
+    "product",
+    "repo",
+    "complaint"
+   ],
+   "title": "CardKind",
+   "type": "string"
+  },
+  "Compute": {
+   "enum": [
+    "laptop",
+    "free_gpu",
+    "paid"
+   ],
+   "title": "Compute",
+   "type": "string"
+  },
+  "Dimension": {
+   "enum": [
+    "demand_pain",
+    "competition",
+    "differentiation",
+    "feasibility",
+    "risk",
+    "learning"
+   ],
+   "title": "Dimension",
+   "type": "string"
+  },
+  "EvidenceItem": {
+   "properties": {
+    "evidence_id": {
+     "title": "Evidence Id",
+     "type": "string"
+    },
+    "card_id": {
+     "title": "Card Id",
+     "type": "string"
+    },
+    "quote": {
+     "title": "Quote",
+     "type": "string"
+    },
+    "source": {
+     "title": "Source",
+     "type": "string"
+    },
+    "url": {
+     "default": "",
+     "title": "Url",
+     "type": "string"
+    },
+    "retrieved_at": {
+     "format": "date-time",
+     "title": "Retrieved At",
+     "type": "string"
+    },
+    "card_name": {
+     "default": "",
+     "title": "Card Name",
+     "type": "string"
+    },
+    "kind": {
+     "$ref": "#/$defs/CardKind",
+     "default": "product"
+    },
+    "published_at": {
+     "anyOf": [
+      {
+       "format": "date-time",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Published At"
+    },
+    "score": {
+     "default": 0.0,
+     "title": "Score",
+     "type": "number"
+    },
+    "flags": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Flags",
+     "type": "array"
+    },
+    "signals": {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "title": "Signals",
+     "type": "object"
+    }
+   },
+   "required": [
+    "evidence_id",
+    "card_id",
+    "quote",
+    "source"
+   ],
+   "title": "EvidenceItem",
+   "type": "object"
+  },
+  "Goal": {
+   "enum": [
+    "startup",
+    "portfolio",
+    "course_project"
+   ],
+   "title": "Goal",
+   "type": "string"
+  },
+  "Idea": {
+   "properties": {
+    "id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Id"
+    },
+    "version": {
+     "default": 1,
+     "title": "Version",
+     "type": "integer"
+    },
+    "title": {
+     "maxLength": 140,
+     "minLength": 3,
+     "title": "Title",
+     "type": "string"
+    },
+    "one_liner": {
+     "default": "",
+     "maxLength": 400,
+     "title": "One Liner",
+     "type": "string"
+    },
+    "problem": {
+     "default": "",
+     "maxLength": 1500,
+     "title": "Problem",
+     "type": "string"
+    },
+    "customer": {
+     "default": "",
+     "maxLength": 200,
+     "title": "Customer",
+     "type": "string"
+    },
+    "core_features": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Core Features",
+     "type": "array"
+    },
+    "niche": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Niche"
+    },
+    "assumptions": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "title": "Assumptions",
+     "type": "object"
+    },
+    "gap_evidence_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Gap Evidence Ids",
+     "type": "array"
+    },
+    "source": {
+     "default": "own",
+     "enum": [
+      "own",
+      "generated"
+     ],
+     "title": "Source",
+     "type": "string"
+    }
+   },
+   "required": [
+    "title"
+   ],
+   "title": "Idea",
+   "type": "object"
+  },
+  "StudentProfile": {
+   "properties": {
+    "user_id": {
+     "default": "",
+     "title": "User Id",
+     "type": "string"
+    },
+    "skills": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Skills",
+     "type": "array"
+    },
+    "hours_per_week": {
+     "default": 10,
+     "maximum": 100.0,
+     "minimum": 0.0,
+     "title": "Hours Per Week",
+     "type": "number"
+    },
+    "weeks_available": {
+     "default": 12,
+     "maximum": 104.0,
+     "minimum": 0.0,
+     "title": "Weeks Available",
+     "type": "number"
+    },
+    "team_size": {
+     "default": 1,
+     "maximum": 10,
+     "minimum": 1,
+     "title": "Team Size",
+     "type": "integer"
+    },
+    "compute": {
+     "$ref": "#/$defs/Compute",
+     "default": "laptop"
+    },
+    "goal": {
+     "$ref": "#/$defs/Goal",
+     "default": "portfolio"
+    },
+    "interests": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Interests",
+     "type": "array"
+    },
+    "learning_goals": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Learning Goals",
+     "type": "array"
+    },
+    "version": {
+     "default": 1,
+     "title": "Version",
+     "type": "integer"
+    }
+   },
+   "title": "StudentProfile",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "dimension": {
+   "$ref": "#/$defs/Dimension"
+  },
+  "rubric_version": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Rubric Version"
+  },
+  "idea": {
+   "$ref": "#/$defs/Idea"
+  },
+  "profile": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/StudentProfile"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "evidence": {
+   "items": {
+    "$ref": "#/$defs/EvidenceItem"
+   },
+   "title": "Evidence",
+   "type": "array"
+  },
+  "features": {
+   "title": "Features",
+   "type": "object"
+  },
+  "engine_only": {
+   "default": false,
+   "title": "Engine Only",
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "dimension",
+  "idea"
+ ],
+ "title": "ScoreRequest",
+ "type": "object"
+}

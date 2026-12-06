@@ -1,0 +1,131 @@
+{
+ "properties": {
+  "run_id": {
+   "title": "Run Id",
+   "type": "string"
+  },
+  "step_id": {
+   "title": "Step Id",
+   "type": "string"
+  },
+  "parent_step": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Parent Step"
+  },
+  "service": {
+   "default": "",
+   "title": "Service",
+   "type": "string"
+  },
+  "agent": {
+   "title": "Agent",
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "tool_call",
+    "llm_call",
+    "decision",
+    "agent_step",
+    "event"
+   ],
+   "title": "Kind",
+   "type": "string"
+  },
+  "tool": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Tool"
+  },
+  "input": {
+   "default": null,
+   "title": "Input"
+  },
+  "output": {
+   "default": null,
+   "title": "Output"
+  },
+  "tokens_in": {
+   "default": 0,
+   "title": "Tokens In",
+   "type": "integer"
+  },
+  "tokens_out": {
+   "default": 0,
+   "title": "Tokens Out",
+   "type": "integer"
+  },
+  "cost_usd": {
+   "default": 0.0,
+   "title": "Cost Usd",
+   "type": "number"
+  },
+  "latency_ms": {
+   "default": 0.0,
+   "title": "Latency Ms",
+   "type": "number"
+  },
+  "retries": {
+   "default": 0,
+   "title": "Retries",
+   "type": "integer"
+  },
+  "model": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Model"
+  },
+  "cache_hit": {
+   "default": false,
+   "title": "Cache Hit",
+   "type": "boolean"
+  },
+  "error": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Error"
+  },
+  "ts": {
+   "format": "date-time",
+   "title": "Ts",
+   "type": "string"
+  }
+ },
+ "required": [
+  "run_id",
+  "step_id",
+  "agent",
+  "kind"
+ ],
+ "title": "TraceRecord",
+ "type": "object"
+}

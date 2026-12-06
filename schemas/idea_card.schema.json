@@ -1,0 +1,158 @@
+{
+ "$defs": {
+  "CardKind": {
+   "enum": [
+    "product",
+    "repo",
+    "complaint"
+   ],
+   "title": "CardKind",
+   "type": "string"
+  },
+  "CardSourceRef": {
+   "properties": {
+    "platform": {
+     "title": "Platform",
+     "type": "string"
+    },
+    "url": {
+     "title": "Url",
+     "type": "string"
+    },
+    "fetched_at": {
+     "anyOf": [
+      {
+       "format": "date-time",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Fetched At"
+    }
+   },
+   "required": [
+    "platform",
+    "url"
+   ],
+   "title": "CardSourceRef",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "id": {
+   "title": "Id",
+   "type": "string"
+  },
+  "name": {
+   "title": "Name",
+   "type": "string"
+  },
+  "summary": {
+   "default": "",
+   "title": "Summary",
+   "type": "string"
+  },
+  "problem": {
+   "default": "",
+   "title": "Problem",
+   "type": "string"
+  },
+  "customer": {
+   "default": "",
+   "title": "Customer",
+   "type": "string"
+  },
+  "niche_tags": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Niche Tags",
+   "type": "array"
+  },
+  "stage": {
+   "default": "unknown",
+   "title": "Stage",
+   "type": "string"
+  },
+  "funding_usd": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Funding Usd"
+  },
+  "kind": {
+   "$ref": "#/$defs/CardKind",
+   "default": "product"
+  },
+  "source": {
+   "title": "Source",
+   "type": "string"
+  },
+  "url": {
+   "title": "Url",
+   "type": "string"
+  },
+  "published_at": {
+   "anyOf": [
+    {
+     "format": "date-time",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Published At"
+  },
+  "fetched_at": {
+   "anyOf": [
+    {
+     "format": "date-time",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Fetched At"
+  },
+  "text": {
+   "default": "",
+   "title": "Text",
+   "type": "string"
+  },
+  "signals": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "title": "Signals",
+   "type": "object"
+  },
+  "sources": {
+   "items": {
+    "$ref": "#/$defs/CardSourceRef"
+   },
+   "title": "Sources",
+   "type": "array"
+  }
+ },
+ "required": [
+  "id",
+  "name",
+  "source",
+  "url"
+ ],
+ "title": "IdeaCard",
+ "type": "object"
+}

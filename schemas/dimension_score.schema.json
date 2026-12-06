@@ -1,0 +1,120 @@
+{
+ "$defs": {
+  "Dimension": {
+   "enum": [
+    "demand_pain",
+    "competition",
+    "differentiation",
+    "feasibility",
+    "risk",
+    "learning"
+   ],
+   "title": "Dimension",
+   "type": "string"
+  },
+  "ScoreAdjustment": {
+   "properties": {
+    "reason": {
+     "title": "Reason",
+     "type": "string"
+    },
+    "delta_score": {
+     "title": "Delta Score",
+     "type": "number"
+    },
+    "delta_confidence": {
+     "title": "Delta Confidence",
+     "type": "number"
+    },
+    "objection_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Objection Id"
+    }
+   },
+   "required": [
+    "reason",
+    "delta_score",
+    "delta_confidence"
+   ],
+   "title": "ScoreAdjustment",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "dimension": {
+   "$ref": "#/$defs/Dimension"
+  },
+  "score": {
+   "anyOf": [
+    {
+     "maximum": 5.0,
+     "minimum": 0.0,
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Score"
+  },
+  "confidence": {
+   "default": 0.0,
+   "maximum": 1.0,
+   "minimum": 0.0,
+   "title": "Confidence",
+   "type": "number"
+  },
+  "evidence_ids": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Evidence Ids",
+   "type": "array"
+  },
+  "features": {
+   "title": "Features",
+   "type": "object"
+  },
+  "reason": {
+   "default": "",
+   "title": "Reason",
+   "type": "string"
+  },
+  "rubric_version": {
+   "default": "",
+   "title": "Rubric Version",
+   "type": "string"
+  },
+  "model": {
+   "default": "",
+   "title": "Model",
+   "type": "string"
+  },
+  "abstained": {
+   "default": false,
+   "title": "Abstained",
+   "type": "boolean"
+  },
+  "adjustments": {
+   "items": {
+    "$ref": "#/$defs/ScoreAdjustment"
+   },
+   "title": "Adjustments",
+   "type": "array"
+  }
+ },
+ "required": [
+  "dimension"
+ ],
+ "title": "DimensionScore",
+ "type": "object"
+}
