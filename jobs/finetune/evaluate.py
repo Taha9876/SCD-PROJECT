@@ -5,6 +5,8 @@
         --backend base=http://127.0.0.1:8081/v1 \
         --backend finetuned=http://127.0.0.1:8082/v1 \
         --backend hosted            # uses LLM_PROVIDER / LLM_BASE_URL / LLM_API_KEY / LLM_MODEL
+        --backend hf-base --backend hf-ft=jobs/finetune/outputs/<run>/adapter   # transformers on a local GPU
+        --labels human|draft        # draft = agreement with the teacher's labels (before people check them)
 
 For each backend: mean absolute error against the human score, share within
 1 point, valid-JSON rate, share of cited ids that are real (present in the
@@ -58,18 +60,46 @@ def call_openai(url: str, model: str, messages: list[dict[str, str]], key: str =
     return body["choices"][0]["message"]["content"] or "", usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
 
 
+class HFModel:
+    """Base model (and optional LoRA adapter) generating locally with transformers."""
+
+    def __init__(self, base: str, adapter: str | None) -> None:
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        self.torch = torch
+        self.tok = AutoTokenizer.from_pretrained(base)
+        model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.bfloat16, device_map={"": 0})
+        if adapter:
+            from peft import PeftModel
+
+            model = PeftModel.from_pretrained(model, adapter)
+        self.model = model.eval()
+
+    def __call__(self, messages: list[dict[str, str]]) -> tuple[str, int, int]:
+        ids = self.tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt").to(self.model.device)
+        with self.torch.no_grad():
+            out = self.model.generate(ids, max_new_tokens=200, do_sample=False, pad_token_id=self.tok.eos_token_id)
+        new = out[0][ids.shape[1]:]
+        return self.tok.decode(new, skip_special_tokens=True), int(ids.shape[1]), int(new.shape[0])
+
+
 def engine_score(example: dict[str, Any]) -> str:
     # The rubric engine's draft is stored as the assistant turn before any human edit.
     return example["draft"]
 
 
-def run_backend(name: str, target: str | None, examples: list[dict[str, Any]]) -> dict[str, Any]:
+def run_backend(name: str, target: str | None, examples: list[dict[str, Any]], label_key: str = "human_score",
+                base: str = "Qwen/Qwen2.5-1.5B-Instruct") -> dict[str, Any]:
     errs, within, valid, real_ids, total_ids, lat, cost = [], 0, 0, 0, 0, [], 0.0
+    local = HFModel(base, target if name == "hf-ft" else None) if name.startswith("hf") else None
     for ex in examples:
         prompt_msgs = ex["messages"][:-1]
         started = time.perf_counter()
         if name == "engine":
             text, tin, tout = engine_score(ex), 0, 0
+        elif local is not None:
+            text, tin, tout = local(prompt_msgs)
         elif name == "hosted":
             text, tin, tout = call_openai(os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1"),
                                           os.environ.get("LLM_MODEL", "gpt-4o-mini"), prompt_msgs,
@@ -86,7 +116,7 @@ def run_backend(name: str, target: str | None, examples: list[dict[str, Any]]) -
         cited = [i for i in out.get("evidence_ids", []) if isinstance(i, str)]
         total_ids += len(cited)
         real_ids += sum(1 for i in cited if i in allowed)
-        err = abs(float(out["score"]) - float(ex["human_score"]))
+        err = abs(float(out["score"]) - float(ex[label_key]))
         errs.append(err)
         within += err <= 1.0
     n = len(examples)
@@ -101,20 +131,29 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--backend", action="append", required=True, help="engine | hosted | name=openai_compatible_url")
     p.add_argument("--out", type=Path, default=Path("eval/results/finetune_comparison.json"))
+    p.add_argument("--labels", choices=["human", "draft"], default="human")
+    p.add_argument("--base", default="Qwen/Qwen2.5-1.5B-Instruct")
     a = p.parse_args()
     rows = [json.loads(line) for line in (DATA / "examples.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
-    examples = [r for r in rows if r["split"] == "test" and r.get("checked_by") and r.get("human_score") is not None]
-    for r in examples:
+    for r in rows:
         r["draft"] = r.get("draft") or r["messages"][-1]["content"]
+        r["draft_score"] = json.loads(r["draft"])["score"]
+    if a.labels == "human":
+        examples = [r for r in rows if r["split"] == "test" and r.get("checked_by") and r.get("human_score") is not None]
+        label_key = "human_score"
+    else:
+        examples = [r for r in rows if r["split"] == "test"]
+        label_key = "draft_score"
     if not examples:
-        print("no hand-checked test examples yet: run review.py first", file=sys.stderr)
+        print("no hand-checked test examples yet: run review.py first (or use --labels draft)", file=sys.stderr)
         return 1
     table = []
     for spec in a.backend:
         name, _, target = spec.partition("=")
-        table.append(run_backend(name, target or None, examples))
+        table.append(run_backend(name, target or None, examples, label_key, a.base))
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(json.dumps({"examples": len(examples), "table": table}, indent=1), encoding="utf-8")
+    a.out.write_text(json.dumps({"examples": len(examples), "labels": a.labels, "table": table}, indent=1),
+                     encoding="utf-8")
     print(f"{'backend':10s} {'MAE':>6s} {'<=1':>6s} {'JSON':>6s} {'ids':>6s} {'ms':>8s} {'$/score':>9s}")
     for t in table:
         print(f"{t['backend']:10s} {t['mae']!s:>6s} {t['within_1']!s:>6s} {t['valid_json']!s:>6s} "
