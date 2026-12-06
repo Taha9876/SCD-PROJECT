@@ -1,7 +1,8 @@
 # Hand-written retrieval queries (guide: at least 20). Each lists the card ids a
 # person judged relevant from the pooled top results of every search mode
 # (eval/retrieval/pool.py). Judgments: binary, "would this card be useful
-# evidence for a scorer asking this question?".
+# evidence for a scorer asking this question?". Drafted, then reviewed by an AI
+# reviewer with the instructor's permission: 6 cards removed (q06, q08, q13, q21).
 version: 1
 queries:
   - id: q01
@@ -26,7 +27,7 @@ queries:
     # inkstone; Olumino, a Markdown notes and ; otterly; Kraa.io; Octarine; tektite; reflect-open; Lumina-Note; git-writer; clin-rs
   - id: q06
     query: "study planner for university exams"
-    relevant: [card_0b3974af24, card_4412358519, card_91be3ec13d, card_3b39dbc9cc, card_5402c7c515, card_e2ef2ee5f5]
+    relevant: [card_0b3974af24, card_4412358519, card_91be3ec13d, card_3b39dbc9cc, card_5402c7c515]
     # Miyagi Labs; Alice.tech; Educato; scholar-board; good-learning; StudyStream
   - id: q07
     query: "AI coding agent that opens pull requests"
@@ -34,7 +35,7 @@ queries:
     # Optio; Plandex v2; OpenCode; Sandbox Agent SDK; We built an AI to review your ; Codeball; openqodex
   - id: q08
     query: "Kubernetes cost monitoring"
-    relevant: [card_c8edcd7d70, card_70f104e9d9, card_e530558fd1, card_270b50b957]
+    relevant: [card_270b50b957]
     # maintenant; Pulse; Middleware; Coroot
   - id: q09
     query: "run large language models locally on a laptop"
@@ -54,7 +55,7 @@ queries:
     # TaxHacker; Veryfi, Inc.; High-accuracy OCR API for rece; Versa; Abacus; Auto-Match; MyEksoda; ai-expense-tracker-n8n
   - id: q13
     query: "browser extension that blocks distracting websites"
-    relevant: [card_e6b5d5c298, card_6644f872a0, card_406f6fc4e2, card_0b49b1f088]
+    relevant: [card_e6b5d5c298, card_6644f872a0, card_406f6fc4e2]
     # 18yo first iOS app; A Chrome extension to give you; Monchromate; Weedout
   - id: q14
     query: "open source alternative to Notion"
@@ -86,7 +87,7 @@ queries:
     # SalaryBox; Zenefits; Runa; Eazipay Inc.; Humi; Deel; Central; malibou; SalaryBook; Onfolk; Every; Plane; Gusto; Shor; noHQ
   - id: q21
     query: "AI symptom checker for patients"
-    relevant: [card_76d4efb868, card_9abcc02d22, card_ae846213b5, card_18667850ec, card_870294b0f4]
+    relevant: [card_76d4efb868, card_9abcc02d22, card_ae846213b5, card_18667850ec]
     # Liyfe; Prana; Clara; AI-Health-Steward; InVision Medical Technology
   - id: q22
     query: "AI video editing"
